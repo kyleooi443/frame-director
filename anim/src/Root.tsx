@@ -1,7 +1,16 @@
 import {Composition} from 'remotion';
+import './style';
+import timing from './data/timing.json';
 import {Smoke} from './Smoke';
+import {ShotPreview, TOTAL, Video} from './Video';
 
 // 1920x1080 at 30 fps for every composition (AGENTS.md section 2).
+const base = {fps: 30, width: 1920, height: 1080};
 export const Root: React.FC = () => (
-  <Composition id="Smoke" component={Smoke} durationInFrames={60} fps={30} width={1920} height={1080} />
+  <>
+    <Composition id="Video" component={Video} durationInFrames={TOTAL} {...base} />
+    <Composition id="Shot" component={ShotPreview} durationInFrames={600} {...base} defaultProps={{id: 'O0'}}
+      calculateMetadata={({props}) => ({durationInFrames: timing.find((t) => t.id === props.id)?.frames ?? 60})} />
+    <Composition id="Smoke" component={Smoke} durationInFrames={60} {...base} />
+  </>
 );
