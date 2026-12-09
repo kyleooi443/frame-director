@@ -45,7 +45,7 @@ All four characters use the same part names, so one animation script works for a
 root (empty, at the feet; the origin of the whole character)
 └── hips
     ├── torso
-    │   ├── head            (+ hair, brows, eyes, mustache as children of head)
+    │   ├── head            (+ hair, eyes, mustache as children of head)
     │   ├── upper_arm_L ── forearm_L ── hand_L
     │   └── upper_arm_R ── forearm_R ── hand_R
     ├── thigh_L ── shin_L ── foot_L
@@ -63,12 +63,12 @@ root (empty, at the feet; the origin of the whole character)
 ### 3.1 Base body (shared)
 
 ```
-Subject: a neutral cartoon base body, 1.60 m tall, built as separate rigid low-poly parts named as in the body plan. An egg-shaped head one third of the total height. A short, slightly tapered torso. Simple cylinder arms and legs, each split at the elbow and knee. Round mitten hands. Rounded box feet. Every part's origin sits at the joint it turns around.
-Action: standing still in an A-pose, arms 35 degrees down from horizontal, feet slightly apart, facing front.
+Subject: a neutral cartoon base body, about 1.55 m tall, built as separate rigid low-poly parts named as in the body plan. An egg-shaped head about half the total height. A narrow small torso. Short rounded arms and legs, each split at the elbow and knee. Round mitten hands. Rounded box feet. Every part's origin sits at the joint it turns around.
+Action: standing still, arms slightly away from the body, feet slightly apart, facing front.
 Environment: nothing; a plain light-gray background.
 Camera: orthographic, full body in frame, at chest height. Three views: front, side (the character's left), back.
 Lighting: flat, even light with no cast shadows.
-Style: flat-colored cartoon after the style section. Light gray body parts, off-white head and hands, two small black oval eyes, short dark brows, no nose, no mouth. Dark outline around every part.
+Style: flat-colored cartoon after the style section. Light gray body parts, off-white head and hands, two short dark dash eyes, no brows, no nose, no mouth. Dark outline around every part.
 ```
 
 ### 3.2 José Rizal (adult; used in the 1882, Berlin and Dapitan scenes)
@@ -99,11 +99,11 @@ Reference: none. No photo of Rizal at 10 was found on Wikimedia Commons. Pepe ta
 
 ```
 Subject: a ten-year-old Filipino boy in 1871, 1.25 m tall, made from the base body with child proportions: the head is 38 percent of the height, the limbs shorter and thinner. Short near-black hair, neatly combed to one side. A loose plain white long-sleeved shirt worn untucked, and dark brown trousers. Bare feet in simple dark slippers.
-Action: standing still in an A-pose, facing front.
+Action: standing still, arms slightly away from the body, facing front.
 Environment: nothing; a plain light-gray background.
 Camera: orthographic, full body, chest height. Front, side, back.
 Lighting: flat, even light with no cast shadows.
-Style: flat-colored cartoon after the style section. Head and hands in the color chosen for Rizal, black oval eyes, short dark brows, no nose, no mouth. Dark outline around every part.
+Style: flat-colored cartoon after the style section. Off-white head and hands with lavender-grey shading, two short dark dash eyes, no brows, no nose, no mouth. Dark outline around every part.
 ```
 
 ### 3.4 Paciano (Rizal's older brother, about 20, Act I)
@@ -112,11 +112,11 @@ Reference: none usable. Commons has only a photo of his statue, as a general in 
 
 ```
 Subject: a twenty-year-old Filipino man in 1871, 1.65 m tall, made from the base body. Short near-black hair parted on the side. A plain white long-sleeved collarless shirt worn untucked, and dark gray trousers. Black shoes.
-Action: standing still in an A-pose, facing front.
+Action: standing still, arms slightly away from the body, facing front.
 Environment: nothing; a plain light-gray background.
 Camera: orthographic, full body, chest height. Front, side, back.
 Lighting: flat, even light with no cast shadows.
-Style: flat-colored cartoon after the style section. Head and hands in the color chosen for Rizal, black oval eyes, short dark brows (slightly heavier than Rizal's, so the two read apart), no nose, no mouth. Dark outline around every part.
+Style: flat-colored cartoon after the style section. Off-white head and hands with lavender-grey shading, two short dark dash eyes, no brows, no nose, no mouth. Dark outline around every part.
 ```
 
 ### 3.5 Doña Teodora Alonso (Rizal's mother, in her mid-forties, Act I)
@@ -129,28 +129,30 @@ Both photos show her older than in 1871-72, so her hair is kept dark.
 
 ```
 Subject: a Filipina woman in her mid-forties in 1871, 1.50 m tall, made from the base body. Near-black hair with a center part, pulled tight into a small bun at the back. A dark brown blouse with wide bell sleeves. A wide off-white shawl folded into a triangle over the shoulders. A long dark skirt hanging from the hips to the ankles, hiding the legs. Dark slippers.
-Action: standing still in an A-pose, facing front.
+Action: standing still, arms slightly away from the body, facing front.
 Environment: nothing; a plain light-gray background.
 Camera: orthographic, full body, chest height. Front, side, back.
 Lighting: flat, even light with no cast shadows.
-Style: flat-colored cartoon after the style section. Head and hands in the color chosen for Rizal, black oval eyes, short dark brows, no nose, no mouth. Dark outline around every part.
+Style: flat-colored cartoon after the style section. Off-white head and hands with lavender-grey shading, two short dark dash eyes, no brows, no nose, no mouth. Dark outline around every part.
 ```
 
 ## 4. Colors
 
 | Part | Color |
 |------|-------|
-| Head and hands (reference style) | `#EDE8DD` off-white |
-| Head and hands (gate variant) | `#B07A55` warm medium brown |
-| Eyes, outline | `#1A1714` |
-| Hair, brows, mustache | `#231C17` near-black |
-| Rizal coat | `#2E2B2F` charcoal |
-| Trousers | `#3A3633` dark gray |
-| Shirts, collar, shawl | `#F2EEE4` off-white |
-| Shoes | `#151312` black |
+| Head and hands | `#EDE8DD` off-white |
+| Eyes, outline | `#1E1612` dark brown-black |
+| Hair, mustache | `#1F1915` near-black |
+| Hair highlight bands | `#4A403A` |
+| Rizal suit (coat, trousers) | `#4A3A2F` dark brown |
+| Rizal lapel edges | `#6A5544` |
+| Rizal waistcoat | `#8C7B5B` khaki |
+| Shirts, collar, cuffs, shawl | `#EDE4CF` cream |
+| Tie, shoes | `#2E2B2F` charcoal |
+| Paciano trousers | `#3A3633` dark gray |
+| Pepe trousers | `#4A3A2C` dark brown |
 | Teodora blouse | `#5A3E2E` dark brown |
 | Teodora skirt | `#3B2F2A` dark brown-gray |
-| Pepe trousers | `#4A3A2C` dark brown |
 
 The photos are black and white, so every color is a choice, not a fact.
 
@@ -159,13 +161,16 @@ The photos are black and white, so every color is a choice, not a fact.
 `scripts/blender/build_character.py` builds each character from these prompts, headless, and renders the three views with the Workbench engine (flat light, outlines). From the repo root:
 
 ```
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/blender/build_character.py -- --name rizal [--head skin] [--glb media/smoke/figure.glb]
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/blender/build_character.py -- --name rizal
 ```
 
-Outputs go to `media/characters/<name>/` (not in git).
+Outputs go to `media/characters/<name>/` (not in git): `<name>_blockout.blend`, `<name>_blockout.glb` and Workbench views. The final look is rendered in three.js by the `CharacterSheet` composition:
+
+```
+cd anim && npx remotion still CharacterSheet ../renders/characters/rizal_sheet.png --props='{"name":"rizal"}'
+```
 
 ## 6. Open flags for the team
 
 - **Pepe and Paciano have no photo reference.** Send one if you have a public-domain image, or approve the guesses.
-- **Head color:** off-white (as in the reference) or skin tone. Decide at the gate.
 - **Clothes for 1871** (Pepe, Paciano, Teodora) are plausible guesses, not checked against a source.
