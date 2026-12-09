@@ -37,4 +37,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show each character's three views side by side. Ask: "Approve stage 2?" On approval, add every sheet image to `approvals.jsonl`, update `PROGRESS.md` and commit.
+Show each character's three views side by side. Ask: "Approve stage 2?" On approval, add every sheet image to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

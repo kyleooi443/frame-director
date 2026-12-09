@@ -46,4 +46,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show the turnaround and test-pose stills, plus a still of the `.glb` loaded in three.js. Ask: "Approve stage 3?" On approval, add each `<name>_rig.blend` and `<name>.glb` to `approvals.jsonl`. From then on both files are locked: never regenerate them per shot. Any change needs a new approval.
+Show the turnaround and test-pose stills, plus a still of the `.glb` loaded in three.js. Ask: "Approve stage 3?" On approval, add each `<name>_rig.blend` and `<name>.glb` to `approvals.jsonl`. From then on both files are locked: never regenerate them per shot. Any change needs a new approval. Update `PROGRESS.md`, then commit and push.

@@ -6,7 +6,7 @@
 ## Done
 
 - 2026-12-09: Answered the open questions (see `AGENTS.md` section 2).
-- 2026-12-09: Created the repo scaffold and committed it locally.
+- 2026-12-09: Created the repo scaffold.
 - 2026-12-09: Chose Blender for elements and three.js for animation. Updated `AGENTS.md`, the skill and the stage runbooks.
 
 ## Next
