@@ -13,6 +13,7 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 | `lessons.md` | Dated rules learned from failures. |
 | `approvals.jsonl` | One line per approved artifact: stage, path, sha256, date. |
 | `licenses.csv` | Source and license of every asset and sound we use. |
+| `docs/PLAN.md` | Overview plan for the team: stages, who does what, schedule. Start here. |
 | `docs/RESEARCH.md` | Research on tools and patterns, with links. |
 | `.claude/skills/frame-director/SKILL.md` | The orchestrator: stage order, gate rule, chain rule. |
 | `.claude/skills/frame-director/stages/` | One runbook per stage. |
