@@ -1,7 +1,9 @@
 # Progress
 
-**Current stage:** 0: setup and smoke test. Next: stage 1 (shot list and fact check).
-**Last updated:** 2026-12-09
+**Current stage:** 1: brief and shot list, waiting for gate 1a. No stage is approved yet.
+**Last updated:** 2026-12-10
+
+**Branch `edit-ni-pj` (draft cut, not approved):** on 2026-12-10 the AI director built an end-to-end draft of the whole film, on the human director's request, without passing any gate. Nothing from it is in `approvals.jsonl`. It uses scratch narration (espeak-ng), no music and no sound effects. See "Draft cut" below.
 
 ## Done
 
@@ -9,6 +11,22 @@
 - 2026-12-09: Chose Blender for elements and three.js for animation.
 - 2026-12-09: Received the script (`script/GEd 103 Semestral Project Script - Option B.pdf`).
 - 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
+
+## Draft cut (branch `edit-ni-pj`, 2026-12-10)
+
+| Part | State | Where |
+|------|-------|-------|
+| Fact check, shot list, assets list | Draft for gate 1a | `docs/pilot/` |
+| Narration | espeak-ng scratch, 7:25 total | `scripts/narration.py`, `media/narration/`, `anim/src/data/timing.json` |
+| Archival images | 26 public-domain or CC-BY files from Wikimedia Commons, logged | `scripts/fetch_commons.py`, `media/archival/` |
+| Maps | Natural Earth: Laguna walk, 1882 voyage, Dapitan | `scripts/build_maps.py`, `anim/src/maps/` |
+| Characters | Rizal, Pepe, Paciano, Teodora: low-poly, rigid parts on an armature, 6 hand-keyed clips each (no Mixamo) | `scripts/blender/characters.py`, `media/characters/` |
+| Sets | steamer, Calamba room, Berlin attic, Dapitan | `scripts/blender/props.py`, `media/props/` |
+| 3D scenes | The four ★ scenes, three.js toon shading | `anim/src/scenes/` |
+| Edit | Every shot, captions, credits | `anim/src/Video.tsx`, `anim/src/shots.tsx` |
+| Draft video | 1920x1080, 30 fps | `renders/final/the-accidental-radical_DRAFT.mp4` |
+
+Rebuild everything: `blender -b --factory-startup --python scripts/blender/characters.py`, then `.../props.py`, then `python3 scripts/narration.py`, `python3 scripts/build_maps.py`, then in `anim/`: `npx remotion render Video ../renders/final/the-accidental-radical_DRAFT.mp4`.
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -42,6 +60,8 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 ## Open items
 
 - [ ] Voice links for Narrator 1 and Narrator 2 (team). Needed for gate 1b.
+- [ ] Fact-check flags in `docs/pilot/factcheck.md` (team): passport name, Teodora's charge and distance, lottery prize.
+- [ ] Fonts are Noto (SIL OFL 1.1), not CC0/CC-BY: confirm they are acceptable (rule 6 covers media assets).
 - [ ] AI disclosure: decide at the stage 7 gate.
 - [ ] Notes on the reference video (team, optional).
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.

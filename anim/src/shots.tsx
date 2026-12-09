@@ -127,7 +127,7 @@ export const SHOTS: Record<string, React.FC> = {
       <Pan src="archival/act4/dapitan_shrine.jpg" iw={2976} ih={3968} from={{x: 1488, y: 2300, w: 2900}} to={{x: 1488, y: 2000, w: 2200}} />
       <Vignette />
       <Label x={960} y={150} text="Talisay, Dapitan" size={54} delay={10} />
-      <Credit text="Rizal Shrine, Dapitan · Wikimedia Commons, CC BY 4.0 (see licenses.csv)" />
+      <Credit text="Rizal Shrine, Dapitan · photo by QuianCagandahan, CC BY 4.0, via Wikimedia Commons" />
     </AbsoluteFill>
   ),
   'A4-4': DapitanScene,

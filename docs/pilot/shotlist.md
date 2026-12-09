@@ -1,0 +1,64 @@
+# Shot list: "The Accidental Radical" (draft, 2026-12-10)
+
+**Status: draft for gate 1a. Not approved.** Durations follow the espeak-ng **scratch** narration (`scripts/narration.py`); re-time when the real voices arrive. Source of truth for the narration text and shot order: `anim/src/data/shots.json`; timing: `anim/src/data/timing.json`; visuals: `anim/src/shots.tsx`.
+
+Total: 45 shots, 7:25.
+
+## Look
+
+From frames of the reference video: warm parchment backgrounds, pastel map fills with dark outlines, bold condensed uppercase labels, a yellow year tag in the top right, constant slow motion on every still. Our tone stays respectful: no jokes.
+
+| Shot | Act | Narr. | Start | Dur. | Visual | Still to collect (track A) | Sound / music cue | Narration |
+|---|---|---|---|---|---|---|---|---|
+| O0 | open | — | 0:00.0 | 4.0s | Title card | — | SFX: muffled ship horn (placeholder: silent) | — |
+| O1 | open | 1 | 0:04.0 | 8.1s | 3D ★ Rizal walks the Manila dock and boards the steamer | — | SFX: ship horn (placeholder) | In May 1882, a twenty-year-old student boarded a Spanish steamer in Manila using a fake name on his travel papers. |
+| O2 | open | 1 | 0:12.1 | 8.8s | Recreated passport, name "José Mercado", ink stamp | — | SFX: passport stamp (placeholder) | His real family name was Mercado, but his older brother bought him a passport under 'Rizal' so port inspectors wouldn't detain him. |
+| O3 | open | 1 | 0:20.9 | 6.6s | Recreated police surveillance files, fast pass (illegible) | Real Spanish police records scan (BNE / NHCP) | — | He wasn't running away to start an army. He was going to Madrid to finish medical school. |
+| O4 | open | 1 | 0:27.5 | 7.3s | Rizal portrait, 1890s, slow push | — | — | But fourteen years later, the Spanish government lined him up against a firing squad anyway. |
+| A1-0 | 1 | — | 0:34.8 | 2.5s | Act card I | — | MUSIC: dry, low acoustic guitar (placeholder) | — |
+| A1-1 | 1 | 2 | 0:37.3 | 12.9s | Murillo Velarde map 1734, push into Laguna de Bay | Map showing the Dominican hacienda borders at Calamba | — | The family was reasonably well-off. They rented large tracts of sugar land from the Dominican estate in Calamba, owned a home library of over a thousand books, and sent the kids to school in Manila. |
+| A1-2 | 1 | 2 | 0:50.2 | 11.0s | Teodora Alonso portrait | Higher-res sketch of Teodora Alonso | — | Then two things happened that stripped away any illusion about how the colony worked. First, in 1871, his mother was caught in a neighborhood land dispute. |
+| A1-3 | 1 | 2 | 1:01.1 | 11.3s | Natural Earth map: red line Calamba to Santa Cruz | — | — | The local mayor, settling a personal score, forced her to walk fifty kilometers on foot to the provincial jail in Santa Cruz, where she was kept for two and a half years. |
+| A1-4 | 1 | 2 | 1:12.5 | 11.4s | Gomburza portrait print | 1872 print of the execution (script asks; draft avoids it as too graphic) | — | The second was February 1872. Following the Cavite mutiny, three secular priests—Gomez, Burgos, and Zamora—were executed by garrote. |
+| A1-5 | 1 | 2 | 1:23.9 | 9.4s | Fr. José Burgos portrait | PD photo of Paciano Rizal | — | Burgos was a personal mentor to Rizal’s older brother, Paciano. Paciano quit his studies at San Jose in disgust and went home. |
+| A1-6 | 1 | 2 | 1:33.3 | 6.4s | 3D ★ Paciano and ten-year-old Pepe, sitting | — | — | He sat ten-year-old Pepe down and told him plainly what had happened. |
+| A1-7 | 1 | 2 | 1:39.7 | 9.2s | Intramuros c. 1880 photo + recreated register card "José Rizal" | Engraving of Ateneo Municipal classrooms | — | When Pepe went to Ateneo Municipal months later, he was registered as 'Jose Rizal' to protect him from police attention. |
+| A2-0 | 2 | — | 1:49.0 | 2.5s | Act card II | — | MUSIC: muted cello, slow (placeholder) | — |
+| A2-1 | 2 | 1 | 1:51.5 | 5.9s | Natural Earth route map Manila–Singapore–Suez–Barcelona–Madrid | — | — | In Spain, Rizal studied medicine, philosophy, and languages. |
+| A2-2 | 2 | 1 | 1:57.3 | 12.7s | Rizal portrait 1883 | Scans of Rizal letters to his family about rent and food | — | But the expatriate community wasn't some romantic brotherhood. A lot of the wealthy Filipino students sent to Madrid spent their allowances gambling, drinking, and arguing over leadership. |
+| A2-3 | 2 | 1 | 2:10.1 | 10.8s | Ilustrados group photo c. 1890, then del Pilar and López Jaena | Café-table photo of the Madrid group | — | Rizal pushed them to get organized. Along with Marcelo H. del Pilar and Graciano López Jaena, they set up the newspaper La Solidaridad in 1889. |
+| A2-4 | 2 | 1 | 2:20.8 | 17.1s | La Solidaridad masthead + the four demands | — | — | Their program wasn't radical separatism. They asked for specific, legal reforms: make the Philippines an official province of Spain, replace friars with local secular priests, establish freedom of assembly, and give Filipinos seats in the Spanish parliament. |
+| A2-5 | 2 | 1 | 2:38.0 | 5.0s | Demands crossed out, "IGNORED" stamp | — | — | The Madrid government ignored every single petition. |
+| A3-0 | 3 | — | 2:43.0 | 2.5s | Act card III | — | SFX: flatbed printing press (placeholder) | — |
+| A3-1 | 3 | 2 | 2:45.5 | 6.0s | Rizal portrait | — | — | Realizing that political lobbying in Spain was going nowhere, Rizal turned to fiction. |
+| A3-2 | 3 | 2 | 2:51.5 | 10.6s | 3D ★ Rizal writing the Noli by candlelight, Berlin | — | — | He finished Noli Me Tángere in Berlin in the winter of 1886. He was broke, rationing meals, and showed early signs of tuberculosis. |
+| A3-3 | 3 | 2 | 3:02.1 | 7.5s | Recreated ledger: Viola, 300 pesos, 2,000 copies | — | — | Maximo Viola stepped in, loaned him 300 pesos, and paid for the first 2,000 copies. |
+| A3-4 | 3 | 2 | 3:09.5 | 14.0s | Noli 1887 cover + three target labels | Better scan of the 1887 Berlin cover | — | The novel reached Manila through merchant cargo. It wasn't an abstract critique. The characters were identifiable caricatures of specific civil guards, corrupt provincial governors, and parish priests. |
+| A3-5 | 3 | 2 | 3:23.5 | 8.6s | Terrero engraving + recreated censorship report | Real Permanent Commission on Censorship report | — | Governor-General Emilio Terrero summoned Rizal to Malacañang to explain himself, while the Archbishop of Manila formally banned the book. |
+| A3-6 | 3 | 2 | 3:32.1 | 14.0s | El Filibusterismo 1891 cover (dedicated to Gomburza) | Dedication page scan | — | By 1891, he published the sequel in Ghent, El Filibusterismo, financed by Valentin Ventura. The tone had changed completely. In the dedication, Rizal openly named Gomburza. |
+| A3-7 | 3 | 2 | 3:46.1 | 10.6s | Slow push into the Fili cover | — | — | The book depicted a failed bombing plot, basically arguing that if the colonial government blocked peaceful avenues, an explosion was inevitable. |
+| A4-0 | 4 | — | 3:56.8 | 2.5s | Act card IV | — | MUSIC: low tense drone (placeholder) | — |
+| A4-1 | 4 | 1 | 3:59.3 | 13.1s | Statutes of La Liga Filipina, 1892 | — | — | In July 1892, Rizal came back to Manila and founded La Liga Filipina, a mutual-aid society intended to fund small businesses and schools. Three days later, he was arrested. |
+| A4-2 | 4 | 1 | 4:12.4 | 7.1s | Natural Earth map: Manila to Dapitan + Despujol portrait | — | — | Governor-General Eulogio Despujol ordered him deported to Dapitan in northwestern Mindanao without a trial. |
+| A4-3 | 4 | 1 | 4:19.5 | 8.7s | Rizal Shrine, Dapitan (CC BY 4.0) | Archival photos of the waterworks, school and clinic in Talisay | — | He stayed in Dapitan for four years. He won third prize in the lottery, bought sixteen hectares in Talisay, ran a farm, |
+| A4-4 | 4 | 1 | 4:28.2 | 9.7s | 3D ★ Rizal teaching local boys (still silhouettes) | — | — | operated on local cataract patients, built a clean water conduit, and taught sixteen local boys languages and carpentry. |
+| A4-5 | 4 | 1 | 4:37.9 | 17.0s | Bonifacio and Valenzuela portraits | — | — | In August 1896, the Katipunan started the revolution. Andres Bonifacio had sent Pio Valenzuela to Dapitan to consult Rizal months earlier; Rizal argued against an armed uprising because they lacked weapons, naval control, and funds. |
+| A4-6 | 4 | 1 | 4:54.9 | 19.7s | Fort Santiago c. 1940, then the published trial record + charges | Court-martial record scan | — | It didn't matter. The colonial administration needed a figurehead to blame. On his way to Cuba to serve as a military doctor, he was arrested, brought back to Fort Santiago, subjected to a military court where he wasn't allowed to cross-examine prosecution witnesses, and sentenced to death. |
+| A4-7 | 4 | — | 5:14.6 | 5.0s | Black screen: "December 30, 1896 • Bagumbayan" | — | SFX: single rifle volley, then silence (placeholder) | — |
+| A4-8 | 4 | 1 | 5:19.6 | 4.3s | Black screen | — | — | He was thirty-five. |
+| A5-0 | 5 | — | 5:23.9 | 2.5s | Act card V | — | MUSIC: calm piano (placeholder) | — |
+| A5-1 | 5 | 2 | 5:26.4 | 16.2s | Rizal Day wreath-laying at the Rizal Monument | — | — | Every year on December 30th, government offices lay wreaths at Rizal monuments across the country. But looking back at his writing, his primary concern wasn't national pride. It was whether people were educated enough to maintain a free society. |
+| A5-2 | 5 | 2 | 5:42.6 | 22.4s | La Solidaridad + essay title and its argument | Scan of the 1890 essay page | — | In his 1890 essay, The Indolence of the Filipinos, Rizal addressed the Spanish claim that locals were inherently lazy and unproductive. He went through historical tax records, pre-colonial trade accounts, and friar estate leases to prove that economic stagnation was the result of bad policy, monopolies, and deliberate neglect of public schools. |
+| A5-3 | 5 | 1 | 6:05.0 | 10.4s | Classroom photo, then PISA reading chart (2018, 2022, 2025) | Classroom with crowded benches (own footage or CC0/CC-BY) | — | Look at the Philippines today. In international learning assessments like PISA, Filipino students consistently rank near the bottom in reading comprehension. |
+| A5-4 | 5 | 1 | 6:15.5 | 9.2s | Three phone feeds, fictional accounts, paraphrased hoaxes, labeled | — | — | Meanwhile, social media platforms are saturated with historical denialism, recycled myths, and politically motivated distortion. |
+| A5-5 | 5 | 1 | 6:24.7 | 20.1s | Split screen: then (restricted schooling) / now (outrage feed) | — | — | It is easy to blame individual people for falling for bad information online. But Rizal’s approach was different: he examined the system that allowed ignorance to thrive in the first place. When educational institutions fail to teach rigorous reading and source verification, bad information fills the void automatically. |
+| A5-6 | 5 | 2 | 6:44.8 | 16.2s | Our own network diagram: what gets amplified | — | — | As computer science students, we deal directly with the architecture that distributes this information. Building systems without understanding how they handle bias, factual accuracy, and manipulation misses the point of technical education. |
+| A5-7 | 5 | 2 | 7:00.9 | 9.9s | The Noli under a glass case; the glass lifts | — | — | Rizal didn't write his books to be placed inside glass display cases. He wrote them to force his contemporaries to look at uncomfortable facts. |
+| A5-8 | 5 | 2 | 7:10.8 | 14.5s | Rizal portrait fades; closing text "Verification is civic work." | — | — | The minimum standard for honoring that work isn't memorizing his dates; it is applying the same scrutiny to what we read, build, and share today. |
+
+## 3D scene prompts (subject / action / environment / camera / lighting / style)
+
+- **O1**: Rizal (adult, dark frock coat, valise) / walks along a wooden dock, turns, climbs a gangplank / Manila harbour, black steamer with red-banded funnel, town towers in haze / wide side-on dolly from left to right / low warm morning sun from screen-left, soft blue sky fill / low-poly flat colours, toon shading
+- **A1-6**: Paciano (21, brown vest) and Pepe (10, white camisa) / Paciano leans in and gestures; Pepe listens, nods / Calamba house interior: capiz window, book shelves, bench and chair / medium two-shot, slow push in / daylight through the capiz window behind them, warm fill from front-left, oil lamp glow / low-poly flat colours, toon shading
+- **A3-2**: Rizal / writes at a desk, head down, pen moving / Berlin attic room in winter: candle, manuscript stack, bread on a plate, night window with snow / 3/4 front from his left, slow push / one candle as key light (orange, soft, flickering), faint blue moonlight, deep shadows / low-poly flat colours, toon shading
+- **A4-4**: Rizal and six local boys as dark still silhouettes / Rizal teaches at a blackboard, gesturing / Dapitan shore: nipa hut on stilts, palms, sea and hills / from behind the pupils toward Rizal, slow push / bright midday sun from screen-right, sky-blue fill / low-poly flat colours, toon shading
