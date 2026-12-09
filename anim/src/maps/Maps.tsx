@@ -109,10 +109,11 @@ const Card: React.FC<{x: number; y: number; title: string; sub: string; f: numbe
 
 /** Region name in map space: it moves with the camera. */
 const Region: React.FC<{cam: Cam; p: Pt; text: string; f: number; color: string}> = ({cam, p, text, f, color}) => {
-  const [x0, y0] = toScreen(cam, p);
-  const x = Math.min(1700, Math.max(220, x0)), y = Math.min(1000, Math.max(110, y0));
+  const [x, y] = toScreen(cam, p);
+  // fade out near the frame edge: names pinned to the edge collided with pinned stop labels (MANILA / LUZON)
+  const edge = Math.min(x - 160, 1760 - x, y - 70, 1040 - y);
   return <text x={x} y={y} textAnchor="middle" style={{fontFamily: F.label, fontWeight: 900, fontSize: 40, fill: color, letterSpacing: 1.5}}
-    opacity={tween(f, 6, 24, 0, 0.85)}>{text.toUpperCase()}</text>;
+    opacity={tween(f, 6, 24, 0, 0.85) * interpolate(edge, [0, 50], [0, 1], clamp)}>{text.toUpperCase()}</text>;
 };
 
 type Stop = {name: string; label?: string; at?: number; side?: 'left' | 'right' | 'above' | 'below'; minS?: number; size?: number};
