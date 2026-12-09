@@ -48,4 +48,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show the contact sheets for every shot. Ask: "Approve stage 4?" On approval, add the clip files and shot scene files to `approvals.jsonl`, update `PROGRESS.md` and commit.
+Show the contact sheets for every shot. Ask: "Approve stage 4?" On approval, add the clip files and shot scene files to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

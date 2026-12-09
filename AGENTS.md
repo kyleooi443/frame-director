@@ -57,7 +57,7 @@ One orchestrator skill (`skills/frame-director/SKILL.md`) acts as the director. 
 1. Explain things simply, step by step. The team is new to this pipeline.
 2. Do not install anything (including npm packages) or call a paid API without asking first. This includes the Blender MCP tools `generate_3d`, `generate_image`, `generate_video` and `generate_gaussian_world`: they may cost money or credits.
 3. Never invent facts, sources or tool features. If unsure, say so and verify. Every historical fact in the script needs a source.
-4. Commit locally in small commits. Do not push. Do not add Co-Authored-By or "generated with" lines.
+4. Commit in small commits and push each one to `origin`. Do not add Co-Authored-By or "generated with" lines.
 5. Keep secrets, API keys, large renders and Blender caches out of the repo. The GitHub repo is public.
 6. Check the license of every asset and sound. Log each one in `licenses.csv` before using it.
 7. Stop at every gate. Do not advance a stage without explicit human approval.

@@ -49,4 +49,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show the final video, the render check reports and the credits. Ask: "Approve stage 7?" On approval, add the final video to `approvals.jsonl`, update `PROGRESS.md` and commit. Publishing is a separate decision for the human.
+Show the final video, the render check reports and the credits. Ask: "Approve stage 7?" On approval, add the final video to `approvals.jsonl`, update `PROGRESS.md`, then commit and push. Publishing is a separate decision for the human.

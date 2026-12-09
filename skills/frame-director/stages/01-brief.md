@@ -41,4 +41,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show the brief, script and shot list. Ask: "Approve stage 1?" On approval, add the three files to `approvals.jsonl`, update `PROGRESS.md` and commit.
+Show the brief, script and shot list. Ask: "Approve stage 1?" On approval, add the three files to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

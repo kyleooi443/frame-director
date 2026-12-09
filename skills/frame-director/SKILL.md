@@ -55,7 +55,7 @@ Get the hash the same way on Mac and Windows (use `python` or `py` if `python3` 
 python3 -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" <file>
 ```
 
-Then update `PROGRESS.md` (current stage, done list) and commit locally. Do not push.
+Then update `PROGRESS.md` (current stage, done list) then commit and push.
 
 ## When something goes wrong
 

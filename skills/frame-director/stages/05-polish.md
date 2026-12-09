@@ -42,4 +42,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Show the test stills and contact sheets. Ask: "Approve stage 5?" On approval, add the polished scene files, new `.glb` files and stills to `approvals.jsonl`, update `PROGRESS.md` and commit.
+Show the test stills and contact sheets. Ask: "Approve stage 5?" On approval, add the polished scene files, new `.glb` files and stills to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

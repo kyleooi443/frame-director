@@ -44,4 +44,4 @@ Stop and ask the human when:
 
 ## Human gate
 
-Play the preview with sound, or describe each cue if playback is not possible. Show the cue sheet. Ask: "Approve stage 6?" On approval, add the sound files and cue sheet to `approvals.jsonl`, update `PROGRESS.md` and commit.
+Play the preview with sound, or describe each cue if playback is not possible. Show the cue sheet. Ask: "Approve stage 6?" On approval, add the sound files and cue sheet to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.
