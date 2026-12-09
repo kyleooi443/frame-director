@@ -49,4 +49,4 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
 - [x] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10). Done 2026-12-10: add-on 2.3, protocol 19.
 - [ ] Public-domain photos of Pepe (as a boy) and Paciano, if the team has any.
-- [ ] Head color for the characters: off-white (reference style) or skin tone. Decide at the stage 2 gate.
+- [x] Head color: off-white for all four (2026-12-10, from the human director's Rizal prompt).

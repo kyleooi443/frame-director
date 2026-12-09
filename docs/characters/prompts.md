@@ -19,18 +19,19 @@ What the four frames show:
 - Thick, dark, slightly uneven outlines; flat colors; halftone dots for shading.
 - Backgrounds are warm, worn paper, maps and photo collages on a cork board. One frame is a realistic painting instead.
 
-How we make that style in 3D (an AI director choice, open to change at the gate):
+How we make that style in 3D. Updated 2026-12-10 to follow the human director's Rizal prompt (section 3.2):
 
 | 2D style | Our 3D version |
 |----------|----------------|
-| Big round head | An egg-shaped head, one third of the character's height (adults). Pepe's head is a larger share. |
-| Dot eyes, short brows | Flat black ovals and short dark slabs, set slightly into the head. No nose. No mouth by default. |
+| Big round head | An egg-shaped head, about half the character's height. Narrow small torso, short limbs. |
+| Dot eyes | Two short dark dashes, half-lidded and calm. No brows, no nose, no mouth. |
 | Likeness from hair | Hair and mustache are separate low-poly shapes, sized to match the photos. |
 | Mitten hands | Off-white, slightly flattened spheres. No fingers. |
 | Flat color | One flat color per part. Principled BSDF, no textures. |
-| Thick outline | Workbench outline for the blockout. In three.js: toon material plus an outline pass, tested at stage 4. |
+| Thick outline | In three.js (`anim/src/look/ink.ts`): a thick, slightly uneven dark brown-black outline on every part, thinner on interior lines. |
+| Shading | Flat colors, a soft lavender-grey gradient on the shadow side (lower left), a soft warm rim light upper right, and a subtle paper grain (`anim/src/look/PaperGrain.tsx`). |
 
-**Head color.** The reference uses off-white heads for everyone. For the stage 2 gate, Rizal is shown twice: off-white head (as in the reference) and a warm skin-tone head. The human director picks one for all four characters.
+**Head color:** off-white for all four, as in the reference and the human director's Rizal prompt (2026-12-10).
 
 **Respect rule.** Calm faces, normal proportions for the style, and no exaggerated features. The style simplifies; it never mocks (`AGENTS.md` section 2).
 
@@ -74,16 +75,23 @@ Style: flat-colored cartoon after the style section. Light gray body parts, off-
 
 Reference: `File:Jose Rizal full.jpg` (Wikimedia Commons, public domain, about 1890s). What it shows: thick black hair, short at the sides, combed up and swept to one side in a wave on top; a very thin, short mustache; a dark coat with wide lapels edged with trim; a high white stand-up collar; a dark tie.
 
+The human director's prompt (2026-12-10), followed as written:
+
 ```
-Subject: José Rizal as a young man, 1.61 m tall, made from the base body. Thick near-black hair: short at the sides, a full wave on top swept to his right. A very thin, short near-black mustache. A dark charcoal coat reaching the upper thigh, with a white V of shirt front. A high white stand-up collar and a short dark tie. Dark gray trousers and black shoes.
-Action: standing still in an A-pose, facing front.
-Environment: nothing; a plain light-gray background.
-Camera: orthographic, full body, chest height. Front, side, back.
-Lighting: flat, even light with no cast shadows.
-Style: flat-colored cartoon after the style section. Off-white head and mitten hands, black oval eyes, short dark brows, no nose, no mouth. Dark outline around every part.
+Character model sheet for José Rizal (1861-1896), Filipino national hero, shown as an adult in his early thirties, calm and dignified. Three full-body views in a row (front, side, back), same neutral standing pose, arms slightly away from the body, even spacing, plain light grey background, no scenery.
+
+Proportions: oversized egg-shaped head about half the total height, narrow small torso, short limbs, simple mitten-like hands. Slim build.
+Face: smooth off-white head with soft lavender-grey shading on the lower-left edge. Eyes are two short dark dashes, half-lidded and calm. No nose line. Signature feature: a neat, thin, dark mustache drawn as a single solid curved shape.
+Hair: thick black hair parted to one side, one solid mass with two lighter highlight bands and a couple of loose strands at the part.
+Clothing: dark brown 1890s formal suit with waistcoat, white high-collared shirt and a dark necktie. Simple readable silhouette, solid fabric colours, thin interior fold lines, subtle highlight edges on lapels and collar.
+Palette: muted dark brown, charcoal, cream and khaki; no saturated accent on the character.
+Line work: thick, rounded, dark brown-black outline around every shape, slightly uneven like hand inking, thinner lines for interior folds.
+Shading: flat colour blocks with a soft airbrushed gradient on the shadow side (lower left) and a soft rim light on the upper right.
+Finish: clean edges with a very subtle paper grain.
+Consistency: identical proportions, colours and outline thickness in every view.
 ```
 
-Variant for the gate: the same, with a warm medium-brown head and hands instead of off-white.
+How it is built: a khaki waistcoat V and cream shirt V under the open brown coat, lighter lapel edges, a cream high collar and cuffs, a charcoal tie. The mustache is one shape with two shallow lobes, so it does not read as a mouth. Not built yet: the interior fold lines.
 
 ### 3.3 Pepe (José as a boy, about 10, Act I)
 

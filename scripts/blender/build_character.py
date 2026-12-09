@@ -1,10 +1,10 @@
-"""Build one jointed blockout character from docs/characters/prompts.md and render front, side, back.
+"""Build one jointed blockout character from docs/characters/prompts.md, render front, side, back, export .glb.
 
 Run headless from the repo root:
   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \
-    -P scripts/blender/build_character.py -- --name rizal [--head skin] [--glb out.glb]
+    -P scripts/blender/build_character.py -- --name rizal [--head skin]
 
-Writes media/characters/<name>/<name>_blockout[_skin].blend and blockout_{front,side,back}[_skin].png.
+Writes media/characters/<name>/<name>_blockout[_skin].{blend,glb} and blockout_{front,side,back}[_skin].png.
 """
 import argparse
 import math
@@ -13,40 +13,41 @@ import sys
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# Colors from docs/characters/prompts.md section 4 (sRGB hex).
+# Colors from docs/characters/prompts.md (sRGB hex).
 HEX = {
-    "head_offwhite": "EDE8DD", "head_skin": "B07A55", "ink": "1A1714", "hair": "231C17",
-    "coat": "2E2B2F", "trousers": "3A3633", "white": "F2EEE4", "shoes": "151312",
-    "blouse": "5A3E2E", "skirt": "3B2F2A", "pepe_trousers": "4A3A2C", "base": "B8B5AE",
+    "head_offwhite": "EDE8DD", "head_skin": "B07A55", "ink": "1E1612", "hair": "1F1915", "hair_light": "4A403A",
+    "suit": "4A3A2F", "lapel": "6A5544", "waistcoat": "8C7B5B", "cream": "EDE4CF", "charcoal": "2E2B2F",
+    "trousers": "3A3633", "blouse": "5A3E2E", "skirt": "3B2F2A", "pepe_trousers": "4A3A2C", "base": "B8B5AE",
     "background": "D9D6CF",
 }
 
-# Adult proportions in meters (s = 1). Pepe has his own set.
-ADULT = dict(thigh=0.25, shin=0.24, ankle=0.06, waist=0.06, torso=0.40, torso_r=0.16,
-             head_h=0.55, head_w=0.44, head_d=0.40, shoulder_x=0.17, hip_x=0.08,
-             upper_arm=0.22, forearm=0.20, arm_r=0.045, leg_r=0.065, hand=0.10, foot=0.19)
-CHILD = dict(thigh=0.17, shin=0.17, ankle=0.06, waist=0.05, torso=0.30, torso_r=0.125,
-             head_h=0.47, head_w=0.40, head_d=0.37, shoulder_x=0.13, hip_x=0.065,
-             upper_arm=0.15, forearm=0.14, arm_r=0.036, leg_r=0.052, hand=0.085, foot=0.15)
+# Proportions in meters at s = 1: the head is about half the height, with a narrow torso and short limbs.
+ADULT = dict(thigh=0.18, shin=0.17, ankle=0.06, waist=0.05, torso=0.32, torso_r=0.13,
+             head_h=0.80, head_w=0.60, head_d=0.54, shoulder_x=0.13, hip_x=0.065,
+             upper_arm=0.16, forearm=0.15, arm_r=0.038, leg_r=0.052, hand=0.09, foot=0.16)
+CHILD = dict(thigh=0.12, shin=0.12, ankle=0.05, waist=0.04, torso=0.23, torso_r=0.10,
+             head_h=0.66, head_w=0.52, head_d=0.47, shoulder_x=0.10, hip_x=0.05,
+             upper_arm=0.11, forearm=0.10, arm_r=0.03, leg_r=0.042, hand=0.075, foot=0.12)
 
-# Per character: scale, proportions, part colors, hair style, extras.
 SPECS = {
     "base": dict(s=1.0, p=ADULT, top="base", arms="base", legs="base", feet="base", hair=None),
-    "rizal": dict(s=1.0, p=ADULT, top="coat", arms="coat", legs="trousers", feet="shoes",
-                  hair="rizal", mustache=True, suit=True, coat_skirt=True),
-    "paciano": dict(s=1.025, p=ADULT, top="white", arms="white", legs="trousers", feet="shoes",
-                    hair="short", heavy_brows=True, shirt_hem=True),
-    "pepe": dict(s=1.0, p=CHILD, top="white", arms="white", legs="pepe_trousers", feet="shoes",
-                 hair="short", shirt_hem=True),
-    "teodora": dict(s=0.93, p=ADULT, top="blouse", arms="blouse", legs="skirt", feet="shoes",
-                    hair="bun", shawl=True, bell_sleeves=True, long_skirt=True),
+    "rizal": dict(s=1.0, p=ADULT, top="suit", arms="suit", legs="suit", feet="charcoal", hair="rizal",
+                  part_x=0.33, mustache=True, suit=True, coat_skirt=True),
+    "paciano": dict(s=1.025, p=ADULT, top="cream", arms="cream", legs="trousers", feet="charcoal", hair="short",
+                    part_x=0.3, shirt_hem=True),
+    "pepe": dict(s=1.0, p=CHILD, top="cream", arms="cream", legs="pepe_trousers", feet="charcoal", hair="short",
+                 part_x=0.3, shirt_hem=True),
+    "teodora": dict(s=0.93, p=ADULT, top="blouse", arms="blouse", legs="skirt", feet="charcoal", hair="bun",
+                    part_x=0.0, shawl=True, bell_sleeves=True, long_skirt=True),
 }
 
 JOINTS = ["hips", "torso", "head", "upper_arm_L", "forearm_L", "hand_L", "upper_arm_R",
           "forearm_R", "hand_R", "thigh_L", "shin_L", "foot_L", "thigh_R", "shin_R", "foot_R"]
+HEAD_TAPER = 0.06  # egg shape: the head narrows slightly toward the top
 
 
 def lin(h):
@@ -67,7 +68,7 @@ def material(key):
     return m
 
 
-def obj(name, bm, mat_key, parent, loc, smooth=True):
+def obj(name, bm, mat_key, parent, loc=(0, 0, 0), smooth=True):
     for f in bm.faces:
         f.smooth = smooth
     me = bpy.data.meshes.new(name)
@@ -81,11 +82,12 @@ def obj(name, bm, mat_key, parent, loc, smooth=True):
     return o
 
 
-def ellipsoid(size, center=(0, 0, 0), seg=24, rings=12):
+def ellipsoid(size, center=(0, 0, 0), seg=24, rings=12, taper=0.0):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=0.5)
     for v in bm.verts:
-        v.co = (v.co.x * size[0] + center[0], v.co.y * size[1] + center[1], v.co.z * size[2] + center[2])
+        f = 1 - taper * (v.co.z / 0.5)
+        v.co = (v.co.x * size[0] * f + center[0], v.co.y * size[1] * f + center[1], v.co.z * size[2] + center[2])
     return bm
 
 
@@ -108,33 +110,52 @@ def frustum(r_top, r_bottom, z_top, z_bottom, ry=1.0, seg=20):
     return bm
 
 
-def box(size, center=(0, 0, 0)):
+def ribbon(pts, nrms, widths, thick):
+    """A thin closed strip along a path that lies on a surface (normals point out): parts, bands, strands, lapels."""
     bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts:
-        v.co = (v.co.x * size[0] + center[0], v.co.y * size[1] + center[1], v.co.z * size[2] + center[2])
-    return bm
-
-
-def triangle(width, height, depth, center):
-    """A flat triangle plate facing -Y, point down (a shirt front)."""
-    bm = bmesh.new()
-    cx, cy, cz = center
-    pts = [(-width / 2, height / 2), (width / 2, height / 2), (0, -height / 2)]
-    front = [bm.verts.new((cx + x, cy - depth / 2, cz + z)) for x, z in pts]
-    back = [bm.verts.new((cx + x, cy + depth / 2, cz + z)) for x, z in pts]
-    bm.faces.new(front[::-1])
-    bm.faces.new(back)
-    for i in range(3):
-        j = (i + 1) % 3
-        bm.faces.new((front[i], front[j], back[j], back[i]))
+    secs = []
+    for i, (p, n, w) in enumerate(zip(pts, nrms, widths)):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        side = t.cross(n).normalized() * (max(w, 0.003) / 2)
+        out, inn = n * (thick / 2), -n * (thick / 2)
+        secs.append([bm.verts.new(p + side + out), bm.verts.new(p - side + out),
+                     bm.verts.new(p - side + inn), bm.verts.new(p + side + inn)])
+    for a, b in zip(secs, secs[1:]):
+        for k in range(4):
+            bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+    bm.faces.new(secs[0])
+    bm.faces.new(secs[-1][::-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
 
 
-def surface_y(a, b, c, x, dz):
-    """Front surface (-Y) of an ellipsoid with semi-axes a, b, c at x and height dz from its center."""
-    return -b * math.sqrt(max(0.0, 1 - (x / a) ** 2 - (dz / c) ** 2))
+def head_front(a, b, c, zc, x, dz, off=0.0):
+    """Point and normal on the front of the egg-shaped head, at x and height dz above its center."""
+    f = 1 - HEAD_TAPER * (dz / c)
+    y = -b * f * math.sqrt(max(1e-6, 1 - (x / (a * f)) ** 2 - (dz / c) ** 2))
+    n = Vector((x / (a * f) ** 2, y / (b * f) ** 2, dz / c ** 2)).normalized()
+    return Vector((x, y, zc + dz)) + n * off, n
+
+
+def ellipsoid_top(center, axes, x, y, off=0.0):
+    """Point and normal on the top of an ellipsoid, above (x, y)."""
+    cx, cy, cz = center
+    A, B, C = axes
+    z = cz + C * math.sqrt(max(1e-6, 1 - ((x - cx) / A) ** 2 - ((y - cy) / B) ** 2))
+    n = Vector(((x - cx) / A ** 2, (y - cy) / B ** 2, (z - cz) / C ** 2)).normalized()
+    return Vector((x, y, z)) + n * off, n
+
+
+def torso_front(r, length, ry, x, z, off=0.0):
+    """Point and normal on the front of the bean torso (a capsule from 0 to length)."""
+    dzc = z - (length - r) if z > length - r else (z - r if z < r else 0.0)
+    y = -ry * math.sqrt(max(1e-6, r * r - dzc * dzc - x * x))
+    n = Vector((x, y / (ry * ry), dzc)).normalized()
+    return Vector((x, y, z)) + n * off, n
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
 
 
 def build(name, head_key):
@@ -142,71 +163,101 @@ def build(name, head_key):
     s = spec["s"]
     p = {k: v * s for k, v in spec["p"].items()}
     head_mat = "head_offwhite" if head_key == "offwhite" else "head_skin"
+    N = 12
 
     root = bpy.data.objects.new("root", None)
     bpy.context.scene.collection.objects.link(root)
     hip_z = p["thigh"] + p["shin"] + p["ankle"]
-    hips = obj("hips", ellipsoid((p["torso_r"] * 1.75, p["torso_r"] * 1.3, 0.16 * s), (0, 0, 0.02 * s)),
-               spec["legs"], root, (0, 0, hip_z))
+    hips = obj("hips", ellipsoid((p["torso_r"] * 1.75, p["torso_r"] * 1.3, 0.13 * s), (0, 0, 0.02 * s)), spec["legs"], root, (0, 0, hip_z))
 
-    # Torso: a rounded bean, origin at the waist.
-    torso = obj("torso", capsule(p["torso_r"], p["torso"], up=True, ry=0.7), spec["top"], hips, (0, 0, p["waist"]))
+    # Torso: a narrow bean, origin at the waist.
+    tr, tl, ry = p["torso_r"], p["torso"], 0.7
+    torso = obj("torso", capsule(tr, tl, up=True, ry=ry), spec["top"], hips, (0, 0, p["waist"]))
 
-    # Head: origin at the neck base.
+    # Head: an egg about half the height, origin at the neck base. Face: two dash eyes, no nose, no brows.
     a, b, c = p["head_w"] / 2, p["head_d"] / 2, p["head_h"] / 2
-    zc = c - 0.02 * s
-    head = obj("head", ellipsoid((p["head_w"], p["head_d"], p["head_h"]), (0, 0, zc), 32, 16), head_mat, torso, (0, 0, p["torso"]))
-    ex, ez = 0.075 * s, 0.02 * s
+    zc = c - 0.03 * s
+    head = obj("head", ellipsoid((p["head_w"], p["head_d"], p["head_h"]), (0, 0, zc), 32, 16, HEAD_TAPER), head_mat, torso, (0, 0, tl))
+    ex = 0.37 * a
     for side, sx in (("L", 1), ("R", -1)):
-        y = surface_y(a, b, c, ex, ez)
-        obj(f"head_eye_{side}", ellipsoid((0.04 * s, 0.03 * s, 0.065 * s), (sx * ex, y + 0.006 * s, zc + ez), 12, 8), "ink", head, (0, 0, 0))
-        bz = ez + 0.085 * s
-        bt = 0.03 * s if spec.get("heavy_brows") else 0.02 * s
-        obj(f"head_brow_{side}", box((0.08 * s, 0.03 * s, bt), (sx * ex, surface_y(a, b, c, ex, bz) + 0.008 * s, zc + bz)), "hair" if spec["hair"] else "ink", head, (0, 0, 0), smooth=False)
+        pt, _ = head_front(a, b, c, zc, sx * ex, 0.0, off=-0.004 * s)
+        obj(f"head_eye_{side}", ellipsoid((0.075 * s, 0.025 * s, 0.026 * s), tuple(pt), 12, 8), "ink", head)
     if spec.get("mustache"):
-        mz = ez - 0.06 * s
-        for side, sx in (("L", 1), ("R", -1)):
-            m = obj(f"head_mustache_{side}", ellipsoid((0.055 * s, 0.02 * s, 0.016 * s), (0, 0, 0), 12, 6), "hair", head,
-                    (sx * 0.026 * s, surface_y(a, b, c, 0.026 * s, mz) + 0.006 * s, zc + mz))
-            m.rotation_euler = (0, math.radians(-sx * 6), 0)  # tips turned slightly up, so it does not read as a frown
+        # One solid, thin shape: two shallow lobes joined at a dip in the middle, so it reads as a mustache, not a mouth.
+        w, N2 = 0.07 * s, 2 * N
+        xs = [lerp(-w, w, i / N2) for i in range(N2 + 1)]
+        lobe = [math.sin(math.pi * abs(x) / w) for x in xs]
+        pts, nrms = zip(*[head_front(a, b, c, zc, x, (-0.075 + 0.010 * l - 0.016 * (x / w) ** 2) * s, off=0.002 * s) for x, l in zip(xs, lobe)])
+        widths = [(0.007 + 0.014 * l) * s for l in lobe]
+        obj("head_mustache", ribbon(list(pts), list(nrms), widths, 0.012 * s), "hair", head)
 
     hair = spec["hair"]
     if hair:
-        # (scale z, offset x, offset y, offset z, tilt about Y in degrees)
-        sh = {"rizal": (0.9, -0.01, 0.05, 0.12, 6), "short": (0.85, 0, 0.05, 0.10, 0), "bun": (0.85, 0, 0.045, 0.10, 0)}[hair]
-        hh = obj("head_hair", ellipsoid((p["head_w"], p["head_d"] * 1.04, p["head_h"] * sh[0]), (0, 0, 0), 32, 16), "hair", head,
-                 (sh[1] * s, sh[2] * s, zc + sh[3] * s))
-        hh.rotation_euler = (0, math.radians(sh[4]), 0)
-        if hair == "rizal":  # the wave over the forehead, high on his right (-X)
-            w = obj("head_hair_wave", ellipsoid((0.24 * s, 0.22 * s, 0.13 * s)), "hair", head, (-0.05 * s, -0.05 * s, zc + c - 0.01 * s))
-            w.rotation_euler = (math.radians(-15), math.radians(14), 0)
+        # Hair ellipsoid: axes and center as fractions of the head's half-sizes.
+        ax, cen = {"rizal": ((1.0, 1.04, 0.80), (-0.03, 0.185, 0.425)),
+                   "short": ((1.0, 1.04, 0.76), (0.0, 0.185, 0.42)),
+                   "bun": ((0.98, 1.03, 0.74), (0.0, 0.17, 0.42))}[hair]
+        axes = (a * ax[0], b * ax[1], c * ax[2])
+        center = (a * cen[0], b * cen[1], zc + c * cen[2])
+        obj("head_hair", ellipsoid(tuple(2 * v for v in axes), center, 32, 16), "hair", head)
+        # The part: a thin scalp-colored line along the top of the hair.
+        px = a * spec["part_x"]
+        ys = [lerp(-0.72 * b, 0.35 * b, i / N) for i in range(N + 1)]
+        pts, nrms = zip(*[ellipsoid_top(center, axes, px, y, off=0.002 * s) for y in ys])
+        obj("head_hair_part", ribbon(list(pts), list(nrms), [0.012 * s] * len(ys), 0.006 * s), head_mat, head)
+        if hair == "rizal":
+            # Two lighter highlight bands, swept from the part toward his right (-X).
+            for i, y0 in enumerate((-0.42 * b, 0.02 * b)):
+                xs = [lerp(px - 0.03 * s, -0.8 * a, k / N) for k in range(N + 1)]
+                pts, nrms = zip(*[ellipsoid_top(center, axes, x, y0 + 0.08 * b * math.sin(k / N * math.pi), off=0.002 * s)
+                                  for k, x in enumerate(xs)])
+                widths = [0.03 * s * math.sin(math.pi * (0.1 + 0.8 * k / N)) for k in range(N + 1)]
+                obj(f"head_hair_highlight_{i}", ribbon(list(pts), list(nrms), widths, 0.006 * s), "hair_light", head)
+            # A couple of loose strands rising from the part.
+            for i, (y0, d) in enumerate(((-0.55 * b, (0.045, -0.03, 0.035)), (-0.3 * b, (-0.04, -0.02, 0.03)))):
+                p0, _ = ellipsoid_top(center, axes, px, y0)
+                pts = [p0 + Vector(d) * (s * k / 6) + Vector((0, 0, 0.012 * s * math.sin(k / 6 * math.pi))) for k in range(7)]
+                nrms = [Vector((0, -1, 0.4)).normalized()] * len(pts)
+                obj(f"head_hair_strand_{i}", ribbon(pts, nrms, [0.01 * s * (1 - k / 7) for k in range(7)], 0.005 * s), "hair", head)
         elif hair == "bun":
-            obj("head_hair_bun", ellipsoid((0.15 * s, 0.13 * s, 0.14 * s)), "hair", head, (0, b + 0.03 * s, zc + 0.08 * s))
+            obj("head_hair_bun", ellipsoid((0.5 * a, 0.42 * b, 0.4 * c)), "hair", head, (0, b * 1.12, zc))
 
-    # Suit details (Rizal), shirt hem (Pepe, Paciano), shawl and skirt (Teodora).
-    fy = -p["torso_r"] * 0.7
+    # Rizal's suit: an open coat over a khaki waistcoat, cream shirt and dark tie, with light lapel edges.
     if spec.get("suit"):
-        obj("torso_collar", frustum(0.10 * s, 0.10 * s, p["torso"] + 0.04 * s, p["torso"] - 0.04 * s), "white", torso, (0, 0, 0))
-        obj("torso_shirt", triangle(0.13 * s, 0.13 * s, 0.02 * s, (0, fy + 0.016 * s, p["torso"] - 0.115 * s)), "white", torso, (0, 0, 0), smooth=False)
-        obj("torso_tie", box((0.03 * s, 0.02 * s, 0.07 * s), (0, fy + 0.004 * s, p["torso"] - 0.09 * s)), "ink", torso, (0, 0, 0), smooth=False)
+        obj("torso_collar", frustum(0.075 * s, 0.075 * s, tl + 0.04 * s, tl - 0.04 * s), "cream", torso)
+        top, bottom = tl - 0.03 * s, tl - 0.20 * s
+
+        def v_plate(nm, width, z_low, off, mat):
+            zs = [lerp(top, z_low, k / N) for k in range(N + 1)]
+            pts, nrms = zip(*[torso_front(tr, tl, ry, 0.0, z, off) for z in zs])
+            obj(nm, ribbon(list(pts), list(nrms), [width * (1 - k / N) for k in range(N + 1)], 0.006 * s), mat, torso)
+
+        v_plate("torso_waistcoat", 0.16 * s, bottom, 0.004 * s, "waistcoat")
+        v_plate("torso_shirt", 0.09 * s, tl - 0.11 * s, 0.009 * s, "cream")
+        zs = [lerp(top, tl - 0.10 * s, k / N) for k in range(N + 1)]
+        pts, nrms = zip(*[torso_front(tr, tl, ry, 0.0, z, 0.013 * s) for z in zs])
+        obj("torso_tie", ribbon(list(pts), list(nrms), [0.022 * s] * len(zs), 0.006 * s), "charcoal", torso)
+        for side, sx in (("L", 1), ("R", -1)):
+            pts, nrms = zip(*[torso_front(tr, tl, ry, sx * 0.08 * s * (1 - k / N), lerp(top, bottom, k / N), 0.011 * s) for k in range(N + 1)])
+            obj(f"torso_lapel_{side}", ribbon(list(pts), list(nrms), [0.016 * s] * (N + 1), 0.006 * s), "lapel", torso)
     if spec.get("coat_skirt"):
-        obj("hips_coat", frustum(p["torso_r"] * 0.99, p["torso_r"] * 1.12, p["waist"] + p["torso_r"], -0.12 * s, ry=0.71), "coat", hips, (0, 0, 0))
+        obj("hips_coat", frustum(tr * 0.99, tr * 1.12, p["waist"] + tr, -0.08 * s, ry=0.71), "suit", hips)
     if spec.get("shirt_hem"):
-        obj("hips_shirt", frustum(p["torso_r"] * 0.99, p["torso_r"] * 1.06, p["waist"] + p["torso_r"], -0.08 * s, ry=0.71), spec["top"], hips, (0, 0, 0))
+        obj("hips_shirt", frustum(tr * 0.99, tr * 1.06, p["waist"] + tr, -0.06 * s, ry=0.71), spec["top"], hips)
     if spec.get("shawl"):
-        obj("torso_shawl", frustum(0.08 * s, p["torso_r"] * 1.18, p["torso"] + 0.02 * s, p["torso"] - 0.18 * s, ry=0.8), "white", torso, (0, 0, 0))
+        obj("torso_shawl", frustum(0.06 * s, tr * 1.2, tl + 0.02 * s, tl - 0.14 * s, ry=0.8), "cream", torso)
     if spec.get("long_skirt"):
-        obj("hips_skirt", frustum(p["torso_r"] * 0.99, 0.23 * s, p["waist"] + p["torso_r"], -hip_z + 0.09 * s, ry=0.71), "skirt", hips, (0, 0, 0))
+        obj("hips_skirt", frustum(tr * 0.99, 0.19 * s, p["waist"] + tr, -hip_z + 0.07 * s, ry=0.71), "skirt", hips)
 
     # Arms and legs.
     for side, sx in (("L", 1), ("R", -1)):
-        ua = obj(f"upper_arm_{side}", capsule(p["arm_r"], p["upper_arm"]), spec["arms"], torso, (sx * p["shoulder_x"], 0, p["torso"] - 0.07 * s))
+        ua = obj(f"upper_arm_{side}", capsule(p["arm_r"], p["upper_arm"]), spec["arms"], torso, (sx * p["shoulder_x"], 0, tl - 0.06 * s))
         if spec.get("bell_sleeves"):
             fa = obj(f"forearm_{side}", frustum(p["arm_r"], p["arm_r"] * 1.45, 0, -p["forearm"]), spec["arms"], ua, (0, 0, -p["upper_arm"]))
         else:
             fa = obj(f"forearm_{side}", capsule(p["arm_r"] * 0.93, p["forearm"]), spec["arms"], ua, (0, 0, -p["upper_arm"]))
         if spec.get("suit"):
-            obj(f"forearm_{side}_cuff", frustum(p["arm_r"] * 1.02, p["arm_r"] * 1.02, -p["forearm"] + 0.03 * s, -p["forearm"] + 0.005 * s), "white", fa, (0, 0, 0))
+            obj(f"forearm_{side}_cuff", frustum(p["arm_r"] * 1.02, p["arm_r"] * 1.02, -p["forearm"] + 0.025 * s, -p["forearm"] + 0.004 * s), "cream", fa)
         h = p["hand"]
         obj(f"hand_{side}", ellipsoid((h * 0.85, h * 0.6, h), (0, 0, -h * 0.42)), head_mat, fa, (0, 0, -p["forearm"]))
 
@@ -249,8 +300,8 @@ def render(name, suffix):
     cam.data.ortho_scale = 1.9
     sc.camera = cam
 
-    # A-pose for the pictures only: arms 35 degrees below horizontal.
-    poses = {"upper_arm_L": -55, "upper_arm_R": 55}
+    # Arms slightly away from the body, for the pictures only. The saved rest pose keeps them straight down.
+    poses = {"upper_arm_L": -15, "upper_arm_R": 15}
     for j, deg in poses.items():
         bpy.data.objects[j].rotation_euler.y = math.radians(deg)
     out = os.path.join(REPO, "media", "characters", name)
@@ -269,7 +320,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True, choices=sorted(SPECS))
     ap.add_argument("--head", default="offwhite", choices=["offwhite", "skin"])
-    ap.add_argument("--glb")
     a = ap.parse_args(argv)
 
     for o in list(bpy.data.objects):  # factory-startup scene: default cube, camera, light
@@ -278,17 +328,15 @@ def main():
     suffix = "" if a.head == "offwhite" else "_skin"
     render(a.name, suffix)
 
-    mins = [min((o.matrix_world @ v.co).z for v in o.data.vertices) for o in bpy.data.objects if o.type == "MESH"]
-    maxs = [max((o.matrix_world @ v.co).z for v in o.data.vertices) for o in bpy.data.objects if o.type == "MESH"]
-    tris = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
-    print(f"@@ {a.name}: height {max(maxs) - min(mins):.3f} m, feet at z={min(mins):.3f}, "
-          f"{sum(o.type == 'MESH' for o in bpy.data.objects)} parts, {tris} faces")
+    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    zs = [(o.matrix_world @ v.co).z for o in meshes for v in o.data.vertices]
+    head = bpy.data.objects["head"].dimensions.z
+    print(f"@@ {a.name}: height {max(zs) - min(zs):.3f} m (head {head:.2f} m), feet at z={min(zs):.3f}, "
+          f"{len(meshes)} parts, {sum(len(o.data.polygons) for o in meshes)} faces")
 
-    blend = os.path.join(REPO, "media", "characters", a.name, f"{a.name}_blockout{suffix}.blend")
-    bpy.ops.wm.save_as_mainfile(filepath=blend)
-    if a.glb:
-        bpy.ops.export_scene.gltf(filepath=os.path.join(REPO, a.glb), export_format="GLB")
-        print(f"@@ glb {a.glb}")
+    out = os.path.join(REPO, "media", "characters", a.name, f"{a.name}_blockout{suffix}")
+    bpy.ops.wm.save_as_mainfile(filepath=out + ".blend")
+    bpy.ops.export_scene.gltf(filepath=out + ".glb", export_format="GLB")
 
 
 main()
