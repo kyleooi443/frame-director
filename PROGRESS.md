@@ -1,41 +1,48 @@
 # Progress
 
-**Current stage:** 0: setup and smoke test. Stage 1 (brief) has not started.
+**Current stage:** 0: setup and smoke test. Next: stage 1 (shot list and fact check).
 **Last updated:** 2026-12-09
 
 ## Done
 
-- 2026-12-09: Answered the open questions (see `AGENTS.md` section 2).
-- 2026-12-09: Created the repo scaffold.
-- 2026-12-09: Chose Blender for elements and three.js for animation. Updated `AGENTS.md`, the skill and the stage runbooks.
+- 2026-12-09: Repo scaffold.
+- 2026-12-09: Chose Blender for elements and three.js for animation.
+- 2026-12-09: Received the script (`script/GEd 103 Semestral Project Script - Option B.pdf`).
+- 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
 
-## Next
+## Schedule (deadline 2026-12-11, hard)
 
-**Setup only for now (team decision, 2026-12-09).** Do not start or finalize any stage. The team will send a new script and plan. Wait for them.
+| When | Work |
+|------|------|
+| Dec 9, tonight | Smoke test. Stage 1: shot list and fact check (gate 1a). Teammates start collecting archival images. |
+| Dec 10 | Narration (gate 1b). Stages 2-3: characters. Track A: archival scenes. Stage 4: 3D scenes. |
+| Dec 11 | Stage 5 (if time allows). Stage 6: sound. Stage 7: edit, render, export. |
 
-1. Run the one-hour smoke test.
-2. Answer the remaining open questions below.
-3. Wait for the team's script and plan before starting stage 1.
+If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track A always ships.
+
+## Smoke test (about one hour)
+
+1. Open Blender 5.2.0. Save an empty file at `media/smoke/smoke.blend`.
+2. Start the Blender MCP add-on's server inside Blender. Ask the AI to run `get_scene_info`. If the first call errors, retry once. Note whether it failed.
+3. Decide whether to call the MCP's `disable_telemetry` tool.
+4. Ask the AI to build a simple low-poly figure from shapes and export it as `media/smoke/figure.glb`.
+5. In `anim/`, render one still of the smoke composition: `npx remotion still Smoke ../renders/smoke/smoke.png --frame=30`. The first render downloads a headless browser.
+6. Ask the AI to load `figure.glb` in the smoke composition and render a still again.
+7. Write every failure as a dated rule in `lessons.md`.
 
 ## Risks
 
-- **Deadline.** The pilot is due 2026-12-11, two days after setup. Seven gated stages, on tools nobody has tested yet, with free tools only, is very tight. The team needs to decide what to cut. Possible cuts: fewer shots, one character, or more maps and titles in place of character animation.
-- **Untested tools.** Every tool in `docs/RESEARCH.md` is untested by us.
-- **Unaudited skill pack.** EL4CTEO/blender-skills was installed before anyone read it. Some of its skills mention Blender 5.3, and this Mac runs 5.2.0.
-- **Render quality.** three.js renders in real time. Lighting and motion blur will be weaker than Blender's Cycles unless post-processing closes the gap.
-- **Public repo.** The GitHub repo is public. Keep keys and private files out of git.
+- **Deadline.** A 7:30 video in two days. The 3D scenes are where time runs out.
+- **Untested tools.** Blender MCP, Mixamo, Remotion and the glTF hand-off are untested here.
+- **8 GB RAM.** Blender and a Remotion render at the same time may be slow. Close one while using the other.
+- **Unaudited skill pack.** Audit each EL4CTEO skill before first use.
+- **Script facts.** The script has at least one contradiction (the passport name). Stage 1 flags; the team fixes.
+- **Public repo.** Keep keys and private files out of git.
 
-## Open questions
+## Open items
 
-- [ ] Describe what to match from the reference video: visual look, narration, pacing and editing, maps and titles. Needed before the stage 1 gate.
-- [ ] Narration: who records it, and in which language? An AI voice would count as AI use for the disclosure.
-- [ ] AI disclosure: how do we disclose? This blocks publishing, not production.
-- [ ] Windows machines: which Blender version? Which GPU? (Local image generation and Hunyuan3D need a capable GPU.)
-- [ ] Where do large files live (`.blend` files, models, audio)? They are not in git. Options: a shared drive or Git LFS (an install, so ask first).
-- [ ] Blender connector: keep ahujasid's MCP (already configured) or try the official Blender Lab connector? Only one can run at a time.
-- [ ] Skill pack: keep EL4CTEO/blender-skills (already installed) or switch to roble3/cc-blender-skill? Pick one, not both.
-- [ ] Will the video be monetized? This decides whether NC-licensed sounds can be used.
-- [ ] Approve creating `anim/` and installing three.js and Remotion (`@remotion/three`) with npm. This is an install.
-- [ ] Remotion license: confirm the team qualifies for the free license.
-- [ ] Frame rate and resolution for the pilot (for example 24 or 30 fps, 1920x1080).
-- [ ] Does the team want the frame-director skill loaded by Claude Code automatically? Claude Code loads project skills from `.claude/skills/`, not `skills/`.
+- [ ] Voice links for Narrator 1 and Narrator 2 (team). Needed for gate 1b.
+- [ ] AI disclosure: decide at the stage 7 gate.
+- [ ] Notes on the reference video (team, optional).
+- [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
+- [ ] A free Adobe account for Mixamo (team).
