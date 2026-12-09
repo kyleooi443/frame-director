@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F} from '../style';
-import {Credit, Label, Paper, Print, Recreation, YearTag, ease, useFade, useProgress} from '../ui';
+import {Credit, Label, Paper, Print, Recreation, Rise, YearTag, ease, tween, useFade, useLinear, useProgress} from '../ui';
 
 const Sheet: React.FC<{w: number; h: number; x?: number; y?: number; rot?: number; children: React.ReactNode; color?: string}> = ({w, h, x = 960, y = 520, rot = -1, children, color = '#efe3c4'}) => {
   const p = useProgress();
@@ -181,6 +181,29 @@ export const Bagumbayan: React.FC<{text?: string}> = ({text = 'December 30, 1896
   return (
     <AbsoluteFill style={{backgroundColor: '#000', justifyContent: 'center', alignItems: 'center'}}>
       <div style={{opacity: a, fontFamily: F.title, fontStyle: 'italic', fontSize: 64, color: '#e9e2d0', letterSpacing: 2}}>{text}</div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * "He was thirty-five." The 1890s portrait emerges from the dark in low warm side light and
+ * pushes in slowly; his years settle under it. Quiet, no motion beyond the push.
+ */
+export const ThirtyFive: React.FC = () => {
+  const frame = useCurrentFrame();
+  const p = useLinear();
+  const a = tween(frame, 0, 36, 0, 1, ease);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#0c0a09', overflow: 'hidden'}}>
+      <AbsoluteFill style={{opacity: a, transform: `scale(${1.04 + 0.08 * p})`}}>
+        <Img src={staticFile('archival/open/rizal_1890s.jpg')} style={{position: 'absolute', left: 960 - 330, top: 40, width: 660, height: 938, objectFit: 'cover',
+          filter: 'grayscale(1) contrast(1.15) brightness(0.72)',
+          maskImage: 'radial-gradient(ellipse 48% 52% at 50% 42%, black 45%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 48% 52% at 50% 42%, black 45%, transparent 100%)'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{mixBlendMode: 'soft-light', background: 'radial-gradient(ellipse 30% 50% at 41% 38%, rgba(255,180,110,0.85), rgba(0,0,0,0) 70%)'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 96, textAlign: 'center', fontFamily: F.title, fontStyle: 'italic', fontSize: 52, color: '#e9dfca', letterSpacing: 2}}>
+        <Rise text="José Rizal · 1861 – 1896" delay={18} stagger={3} dur={26} />
+      </div>
     </AbsoluteFill>
   );
 };

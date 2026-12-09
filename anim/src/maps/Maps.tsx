@@ -109,7 +109,8 @@ const Card: React.FC<{x: number; y: number; title: string; sub: string; f: numbe
 
 /** Region name in map space: it moves with the camera. */
 const Region: React.FC<{cam: Cam; p: Pt; text: string; f: number; color: string}> = ({cam, p, text, f, color}) => {
-  const [x, y] = toScreen(cam, p);
+  const [x0, y0] = toScreen(cam, p);
+  const x = Math.min(1700, Math.max(220, x0)), y = Math.min(1000, Math.max(110, y0));
   return <text x={x} y={y} textAnchor="middle" style={{fontFamily: F.label, fontWeight: 900, fontSize: 40, fill: color, letterSpacing: 1.5}}
     opacity={tween(f, 6, 24, 0, 0.85)}>{text.toUpperCase()}</text>;
 };
@@ -166,10 +167,13 @@ const RouteMap: React.FC<{
       {stops.filter((s) => !(card && s === last)).map((s) => {
         const [x, y] = toScreen(cam, m.places[s.name]);
         const side = s.side ?? 'above';
-        const lx = side === 'left' ? x - 24 : side === 'right' ? x + 24 : x;
-        const ly = side === 'above' ? y - 62 : side === 'below' ? y + 42 : y - 22;
+        // keep labels inside the safe area: a centred label needs half its width clear of the edge
+        const half = side === 'above' || side === 'below' ? 0.3 * (s.size ?? 40) * (s.label ?? s.name).length : 0;
+        const lx = Math.min(1830 - half, Math.max(90 + half, side === 'left' ? x - 24 : side === 'right' ? x + 24 : x));
+        const ly = Math.min(990, Math.max(80, side === 'above' ? y - 62 : side === 'below' ? y + 42 : y - 22));
+        const onScreen = x > 0 && x < 1920 && y > 0 && y < 1080 ? 1 : 0;
         return <Label key={s.name} x={lx} y={ly} text={s.label ?? s.name} size={s.size ?? 40} delay={reach(s.at ?? fracOf(pts, m.places[s.name])) + 6}
-          align={side === 'left' ? 'right' : side === 'right' ? 'left' : 'center'} opacity={interpolate(cam.s, [(s.minS ?? 0) - 0.15, s.minS ?? 0], [0, 1], clamp)} />;
+          align={side === 'left' ? 'right' : side === 'right' ? 'left' : 'center'} opacity={onScreen * interpolate(cam.s, [(s.minS ?? 0) - 0.15, s.minS ?? 0], [0, 1], clamp)} />;
       })}
       {overlay?.(cam)}
       {card && <Card x={lastAt[0]} y={lastAt[1]} f={frame - reach(1) - 14} {...card} />}

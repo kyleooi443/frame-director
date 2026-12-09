@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useVideoConfig} from 'remotion';
 import {Closing, Feed, GlassCase, Indolence, Network, PisaChart, Split} from './actv/ActV';
-import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, Surveillance} from './docs/Docs';
-import {DapitanMap, LagunaMap, RouteMap} from './maps/Maps';
+import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, Surveillance, ThirtyFive} from './docs/Docs';
+import {DapitanMap, LagunaMap, VoyageMap} from './maps/Maps';
 import {BerlinScene, BrothersScene, DapitanScene, SteamerScene} from './scenes/scenes';
 import {C} from './style';
 import {ActCard, Credit, Label, Pan, Paper, Print, TitleCard, Vignette, YearTag} from './ui';
@@ -54,7 +54,7 @@ export const SHOTS: Record<string, React.FC> = {
   'A1-7': Registry,
 
   'A2-0': () => <ActCard num="ACT II" title="The Madrid Reality" />,
-  'A2-1': RouteMap,
+  'A2-1': VoyageMap,
   'A2-2': () => <Portrait src="archival/open/rizal_1883.jpg" w={560} h={786} name="José Rizal, 1883" credit={`Portrait of José Rizal, 1883 · ${PD}`} />,
   'A2-3': () => (
     <Two split={0.35}
@@ -119,7 +119,7 @@ export const SHOTS: Record<string, React.FC> = {
     <AbsoluteFill>
       <DapitanMap />
       <Print src="archival/act4/despujol.jpg" w={240} h={380} x={250} y={560} rot={-2} border={10} delay={10} />
-      <Label x={250} y={785} text="Gov.-Gen. Despujol" size={30} delay={10} />
+      <Label x={250} y={785} text="Gov.-Gen. Despujol" size={30} delay={28} />
     </AbsoluteFill>
   ),
   'A4-3': () => (
@@ -148,7 +148,7 @@ export const SHOTS: Record<string, React.FC> = {
     />
   ),
   'A4-7': () => <Bagumbayan />,
-  'A4-8': () => <AbsoluteFill style={{backgroundColor: '#000'}} />,
+  'A4-8': ThirtyFive,
 
   'A5-0': () => <ActCard num="ACT V · EPILOGUE" title="Rizal Today" />,
   'A5-1': () => (
