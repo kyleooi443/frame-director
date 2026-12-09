@@ -27,6 +27,10 @@ SKIN = (0.72, 0.52, 0.36)
 HAIR = (0.07, 0.055, 0.05)
 WHITE = (0.93, 0.91, 0.85)
 BLACK = (0.035, 0.035, 0.04)
+IRIS = (0.16, 0.09, 0.05)
+LIP = (0.52, 0.3, 0.24)
+# material names three.js reads: "skin" gets a soft sheen, "eye" a glossy coat
+NAMES = {SKIN: "skin", WHITE: "cloth_white"}
 
 # Joint heights (z) and half-widths (x) in metres. Adult Rizal was about 1.60 m tall.
 ADULT = dict(ankle=0.08, knee=0.46, hip=0.84, waist=0.99, chest=1.20, shoulder=1.33, neck=1.37,
@@ -54,7 +58,7 @@ _mats = {}
 def mat(rgb, name=None, emit=0.0):
     key = (rgb, emit)
     if key not in _mats:
-        m = bpy.data.materials.new(name or "flat_%02x%02x%02x" % tuple(int(c * 255) for c in rgb))
+        m = bpy.data.materials.new(name or NAMES.get(rgb) or "flat_%02x%02x%02x" % tuple(int(c * 255) for c in rgb))
         bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         bsdf.inputs["Base Color"].default_value = (*rgb, 1)
         bsdf.inputs["Roughness"].default_value = 0.85
@@ -70,13 +74,17 @@ def new_obj(name, bm, color, coll):
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
+    # rounded look: smooth shading, hard edges kept only where faces meet at a sharp angle
+    for poly in me.polygons:
+        poly.use_smooth = True
+    me.set_sharp_from_angle(angle=math.radians(40))
     ob = bpy.data.objects.new(name, me)
     ob.data.materials.append(mat(color))
     coll.objects.link(ob)
     return ob
 
 
-def frustum(name, p0, p1, r0, r1, color, coll, seg=8, sy=1.0):
+def frustum(name, p0, p1, r0, r1, color, coll, seg=16, sy=1.0):
     """Tapered cylinder from p0 (radius r0) to p1 (radius r1); sy squashes its depth."""
     p0, p1 = Vector(p0), Vector(p1)
     d = p1 - p0
@@ -91,7 +99,7 @@ def frustum(name, p0, p1, r0, r1, color, coll, seg=8, sy=1.0):
 
 def ball(name, c, r, color, coll, u=10, v=7):
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=u, v_segments=v, radius=1)
+    bmesh.ops.create_uvsphere(bm, u_segments=u * 2, v_segments=v * 2, radius=1)
     bmesh.ops.scale(bm, vec=r if isinstance(r, tuple) else (r, r, r), verts=bm.verts)
     bmesh.ops.translate(bm, vec=c, verts=bm.verts)
     return new_obj(name, bm, color, coll)
@@ -168,7 +176,8 @@ def build(name, spec):
         add(frustum(f"{name}_coat_skirt", (0, 0, J["waist"]), (0, 0.01, J["knee"] + 0.12 * s), tr * 1.0, tr * 1.22, coat, coll, seg=10, sy=0.72), "hips")
     add(frustum(f"{name}_belly", (0, 0, J["waist"]), (0, 0, J["chest"]), tr * 0.9, tr * 1.02, coat, coll, sy=0.68), "spine")
     add(frustum(f"{name}_ribcage", (0, 0, J["chest"]), (0, 0, J["shoulder"] + 0.02 * s), tr * 1.02, tr * 1.08, coat, coll, sy=0.66), "chest")
-    add(frustum(f"{name}_shoulders", (-(sx + 0.01), 0, J["shoulder"]), (sx + 0.01, 0, J["shoulder"]), lr * 1.35, lr * 1.35, coat, coll, seg=8), "chest")
+    for x in (1, -1):  # rounded shoulders
+        add(ball(f"{name}_shoulder{x}", (x * (sx - 0.01 * s), 0, J["shoulder"] - 0.01 * s), (lr * 1.2, lr * 1.25, lr * 1.1), coat, coll), "chest")
     if spec.get("vest"):
         add(frustum(f"{name}_vest", (0, -0.004, J["waist"] - 0.02 * s), (0, -0.004, J["shoulder"] - 0.03 * s), tr * 0.95, tr * 1.04, (0.2, 0.15, 0.11), coll, sy=0.7), "chest")
     if spec.get("shawl"):
@@ -197,26 +206,31 @@ def build(name, spec):
     hc = Vector((0, 0, J["head_base"] + hr * 1.0))
     add(frustum(f"{name}_neck", (0, 0, J["neck"] - 0.02 * s), (0, 0, J["head_base"] + 0.03 * s), lr * 0.85, lr * 0.8, SKIN, coll), "neck")
     add(ball(f"{name}_head", hc, (hr * 0.86, hr * 0.95, hr * 1.08), SKIN, coll, 14, 9), "head")
-    add(box(f"{name}_nose", hc + Vector((0, -hr * 0.93, -hr * 0.12)), (hr * 0.16, hr * 0.22, hr * 0.3), SKIN, coll, (0.35, 0, 0)), "head")
+    add(ball(f"{name}_nose", hc + Vector((0, -hr * 0.93, -hr * 0.14)), (hr * 0.12, hr * 0.13, hr * 0.15), SKIN, coll, 8, 6), "head")
     for x in (1, -1):
         add(ball(f"{name}_ear{x}", hc + Vector((x * hr * 0.86, 0.0, -hr * 0.05)), (hr * 0.1, hr * 0.17, hr * 0.24), SKIN, coll, 6, 4), "head")
-        add(ball(f"{name}_eye{x}", hc + Vector((x * hr * 0.33, -hr * 0.84, hr * 0.08)), (hr * 0.09, hr * 0.05, hr * 0.12), BLACK, coll, 6, 4), "head")
-        add(box(f"{name}_brow{x}", hc + Vector((x * hr * 0.34, -hr * 0.86, hr * 0.27)), (hr * 0.3, hr * 0.06, hr * 0.06), HAIR, coll, (0, x * -0.12, 0)), "head")
+        # eye: white, iris, pupil, and an upper lid that rests over the top of the eye (calm look)
+        ec = hc + Vector((x * hr * 0.32, -hr * 0.8, hr * 0.06))
+        add(ball(f"{name}_eyewhite{x}", ec, (hr * 0.15, hr * 0.1, hr * 0.15), WHITE, coll, 8, 6), "head")
+        add(ball(f"{name}_iris{x}", ec + Vector((0, -hr * 0.085, -hr * 0.015)), (hr * 0.085, hr * 0.03, hr * 0.095), IRIS, coll, 8, 6), "head")
+        add(ball(f"{name}_pupil{x}", ec + Vector((0, -hr * 0.108, -hr * 0.015)), (hr * 0.04, hr * 0.015, hr * 0.045), BLACK, coll, 6, 4), "head")
+        add(ball(f"{name}_lid{x}", ec + Vector((0, -hr * 0.005, hr * 0.14)), (hr * 0.165, hr * 0.125, hr * 0.08), SKIN, coll, 8, 6), "head")
+        add(ball(f"{name}_brow{x}", hc + Vector((x * hr * 0.33, -hr * 0.86, hr * 0.33)), (hr * 0.17, hr * 0.045, hr * 0.04), HAIR, coll, 8, 4), "head")
         if spec.get("mustache"):
-            add(box(f"{name}_mustache{x}", hc + Vector((x * hr * 0.17, -hr * 0.9, -hr * 0.36)), (hr * 0.34, hr * 0.08, hr * 0.09), HAIR, coll, (0, x * 0.28, 0)), "head")
-    add(box(f"{name}_mouth", hc + Vector((0, -hr * 0.86, -hr * 0.5)), (hr * 0.22, hr * 0.04, hr * 0.035), (0.45, 0.25, 0.2), coll), "head")
+            add(ball(f"{name}_mustache{x}", hc + Vector((x * hr * 0.15, -hr * 0.9, -hr * 0.36)), (hr * 0.19, hr * 0.06, hr * 0.055), HAIR, coll, 8, 5), "head")
+    add(ball(f"{name}_mouth", hc + Vector((0, -hr * 0.85, -hr * 0.52)), (hr * 0.12, hr * 0.035, hr * 0.025), LIP, coll, 8, 4), "head")
 
     style = spec["hair"]
     if style in ("side_part", "swept_back", "fringe"):
-        add(ball(f"{name}_hair", hc + Vector((0, hr * 0.06, hr * 0.2)), (hr * 0.93, hr * 1.0, hr * 0.98), HAIR, coll, 14, 9), "head")
+        add(ball(f"{name}_hair", hc + Vector((0, hr * 0.1, hr * 0.36)), (hr * 0.93, hr * 1.0, hr * 0.92), HAIR, coll, 18, 12), "head")
     if style == "side_part":  # Rizal: volume swept to his left, parted on his right
         add(ball(f"{name}_hairlock", hc + Vector((hr * 0.2, -hr * 0.42, hr * 0.78)), (hr * 0.72, hr * 0.5, hr * 0.32), HAIR, coll, 10, 6), "head")
     if style == "swept_back":
         add(ball(f"{name}_hairlock", hc + Vector((0, -hr * 0.2, hr * 0.85)), (hr * 0.8, hr * 0.7, hr * 0.25), HAIR, coll, 10, 6), "head")
     if style == "fringe":
-        add(box(f"{name}_fringe", hc + Vector((0, -hr * 0.78, hr * 0.62)), (hr * 1.4, hr * 0.25, hr * 0.28), HAIR, coll), "head")
+        add(ball(f"{name}_fringe", hc + Vector((0, -hr * 0.74, hr * 0.6)), (hr * 0.72, hr * 0.24, hr * 0.2), HAIR, coll, 10, 6), "head")
     if style == "bun":
-        add(ball(f"{name}_hair", hc + Vector((0, hr * 0.08, hr * 0.18)), (hr * 0.92, hr * 0.98, hr * 0.95), HAIR, coll, 14, 9), "head")
+        add(ball(f"{name}_hair", hc + Vector((0, hr * 0.1, hr * 0.36)), (hr * 0.93, hr * 1.0, hr * 0.92), HAIR, coll, 18, 12), "head")
         add(ball(f"{name}_bun", hc + Vector((0, hr * 0.95, hr * 0.15)), hr * 0.42, HAIR, coll, 10, 7), "head")
 
     # --- bone-parent every part, keeping its world placement
