@@ -59,7 +59,7 @@ export const LagunaMap: React.FC = () => {
         <Label x={P['Manila'][0] + 60} y={P['Manila'][1] - 30} text="Manila" size={34} />
         <Label x={1010} y={380} text="Laguna de Bay" size={40} color="#405a6e" />
       </Camera>
-      <Print src="archival/act1/teodora.jpg" w={250} h={330} x={1690} y={760} rot={2.5} zoom={[1, 1.03]} border={12} />
+      <Print src="archival/act1/teodora.jpg" w={250} h={330} x={1700} y={600} rot={2.5} zoom={[1, 1.03]} border={12} />
       <YearTag text="1871" />
       <Credit text="Map data: Natural Earth (public domain) · Portrait: Teodora Alonso, Wikimedia Commons (PD)" />
     </Paper>
@@ -91,7 +91,7 @@ export const RouteMap: React.FC = () => {
         {at(0.12) && <Label x={P['Singapore'][0]} y={P['Singapore'][1] + 42} text="Singapore" size={36} />}
         {at(0.6) && <Label x={P['Suez'][0] + 20} y={P['Suez'][1] + 44} text="Suez Canal" size={36} align="left" />}
         {at(0.99) && <Label x={P['Barcelona'][0] + 18} y={P['Barcelona'][1] - 36} text="Barcelona" size={36} align="left" />}
-        {tr > 0.98 && <Label x={P['Madrid'][0] - 16} y={P['Madrid'][1] + 40} text="Madrid" size={40} align="right" />}
+        {tr > 0.98 && <Label x={P['Madrid'][0] - 10} y={P['Madrid'][1] + 46} text="Madrid" size={40} align="left" />}
       </Camera>
       <YearTag text="1882" />
       <Credit text="Map data: Natural Earth (public domain) · Route simplified" />
