@@ -133,3 +133,29 @@ Large files live in the private Google Drive folder `frame-director-media`, whic
 - Blender MCP: `uvx blender-mcp` v2.0.0 (ahujasid). Skill pack: EL4CTEO/blender-skills v1.3.3 (plugin `blender-agent-skills`). Audit a skill before its first use. Some of its skills describe Blender 5.3.
 - Windows teammates handle research, image collection, sound and reviews.
 - Remotion's free license covers individuals and companies of up to 3 people. A school as an institution needs written permission (https://www.remotion.dev/docs/license, read 2026-12-09).
+
+## 11. Skills (decided 2026-12-09)
+
+Load a skill with the Skill tool before the task it covers. Names are written `plugin:skill`.
+
+**Every session**
+
+| Skill | Use |
+|-------|-----|
+| `frame-director` (this repo) | The AI director. It runs the stages and stops at the gates. |
+| `caveman:caveman` | Chat replies are short and plain. Rule 4.1 still applies: explain step by step. Files, docs, code comments and commit messages stay in full sentences. |
+| `ponytail:ponytail` | Make the smallest change that fully works. Do not add features, options or code that nobody asked for. |
+
+**By task**
+
+| Skill | When |
+|-------|------|
+| `blender-agent-skills:blender-core` | First, for any Blender or MCP task (stages 2, 3, 5). |
+| `blender-agent-skills:blender-asset-qa` | Before showing any model at a gate (stages 2, 3). |
+| `blender-agent-skills:blender-export-pipelines` | Exporting `.glb` files for three.js (stage 3). |
+| `blender-agent-skills:blender-animation` | Only if we keep Mixamo: importing its clips and exporting them as named animations (stage 3). The Mixamo decision is still open. |
+| `ponytail:ponytail-review` | Reviewing code in `anim/` and `scripts/` before a gate. |
+| `superpowers:systematic-debugging` | When a render, export or MCP call fails. |
+| `superpowers:verification-before-completion` | Before saying that anything is done or ready for a gate. |
+
+**Do not use** the HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`). They build videos in HyperFrames; we use Remotion. `media-use` also makes AI sound and music, which this project forbids.
