@@ -1,0 +1,765 @@
+[
+ {
+  "id": "O0",
+  "act": "open",
+  "narrator": null,
+  "start": 0,
+  "frames": 120,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "O1",
+  "act": "open",
+  "narrator": 1,
+  "start": 120,
+  "frames": 244,
+  "audio": "narration/O1.wav",
+  "segs": [
+   {
+    "text": "In May 1882, a twenty-year-old student boarded a Spanish steamer in Manila using a fake name on his travel papers.",
+    "from": 10,
+    "to": 230
+   }
+  ]
+ },
+ {
+  "id": "O2",
+  "act": "open",
+  "narrator": 1,
+  "start": 364,
+  "frames": 263,
+  "audio": "narration/O2.wav",
+  "segs": [
+   {
+    "text": "His real family name was Mercado, but his older brother bought him a passport under 'Rizal' so port inspectors wouldn't detain him.",
+    "from": 10,
+    "to": 250
+   }
+  ]
+ },
+ {
+  "id": "O3",
+  "act": "open",
+  "narrator": 1,
+  "start": 627,
+  "frames": 198,
+  "audio": "narration/O3.wav",
+  "segs": [
+   {
+    "text": "He wasn't running away to start an army.",
+    "from": 10,
+    "to": 86
+   },
+   {
+    "text": "He was going to Madrid to finish medical school.",
+    "from": 95,
+    "to": 184
+   }
+  ]
+ },
+ {
+  "id": "O4",
+  "act": "open",
+  "narrator": 1,
+  "start": 825,
+  "frames": 218,
+  "audio": "narration/O4.wav",
+  "segs": [
+   {
+    "text": "But fourteen years later, the Spanish government lined him up against a firing squad anyway.",
+    "from": 10,
+    "to": 180
+   }
+  ]
+ },
+ {
+  "id": "A1-0",
+  "act": "1",
+  "narrator": null,
+  "start": 1043,
+  "frames": 75,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A1-1",
+  "act": "1",
+  "narrator": 2,
+  "start": 1118,
+  "frames": 387,
+  "audio": "narration/A1-1.wav",
+  "segs": [
+   {
+    "text": "The family was reasonably well-off.",
+    "from": 10,
+    "to": 74
+   },
+   {
+    "text": "They rented large tracts of sugar land from the Dominican estate in Calamba, owned a home library of over a thousand books, and sent the kids to school in Manila.",
+    "from": 83,
+    "to": 373
+   }
+  ]
+ },
+ {
+  "id": "A1-2",
+  "act": "1",
+  "narrator": 2,
+  "start": 1505,
+  "frames": 329,
+  "audio": "narration/A1-2.wav",
+  "segs": [
+   {
+    "text": "Then two things happened that stripped away any illusion about how the colony worked.",
+    "from": 10,
+    "to": 155
+   },
+   {
+    "text": "First, in 1871, his mother was caught in a neighborhood land dispute.",
+    "from": 164,
+    "to": 315
+   }
+  ]
+ },
+ {
+  "id": "A1-3",
+  "act": "1",
+  "narrator": 2,
+  "start": 1834,
+  "frames": 340,
+  "audio": "narration/A1-3.wav",
+  "segs": [
+   {
+    "text": "The local mayor, settling a personal score, forced her to walk fifty kilometers on foot to the provincial jail in Santa Cruz, where she was kept for two and a half years.",
+    "from": 10,
+    "to": 326
+   }
+  ]
+ },
+ {
+  "id": "A1-4",
+  "act": "1",
+  "narrator": 2,
+  "start": 2174,
+  "frames": 342,
+  "audio": "narration/A1-4.wav",
+  "segs": [
+   {
+    "text": "The second was February 1872.",
+    "from": 10,
+    "to": 97
+   },
+   {
+    "text": "Following the Cavite mutiny, three secular priests—Gomez, Burgos, and Zamora—were executed by garrote.",
+    "from": 106,
+    "to": 329
+   }
+  ]
+ },
+ {
+  "id": "A1-5",
+  "act": "1",
+  "narrator": 2,
+  "start": 2516,
+  "frames": 283,
+  "audio": "narration/A1-5.wav",
+  "segs": [
+   {
+    "text": "Burgos was a personal mentor to Rizal’s older brother, Paciano.",
+    "from": 10,
+    "to": 129
+   },
+   {
+    "text": "Paciano quit his studies at San Jose in disgust and went home.",
+    "from": 138,
+    "to": 269
+   }
+  ]
+ },
+ {
+  "id": "A1-6",
+  "act": "1",
+  "narrator": 2,
+  "start": 2799,
+  "frames": 193,
+  "audio": "narration/A1-6.wav",
+  "segs": [
+   {
+    "text": "He sat ten-year-old Pepe down and told him plainly what had happened.",
+    "from": 10,
+    "to": 150
+   }
+  ]
+ },
+ {
+  "id": "A1-7",
+  "act": "1",
+  "narrator": 2,
+  "start": 2992,
+  "frames": 277,
+  "audio": "narration/A1-7.wav",
+  "segs": [
+   {
+    "text": "When Pepe went to Ateneo Municipal months later, he was registered as 'Jose Rizal' to protect him from police attention.",
+    "from": 10,
+    "to": 240
+   }
+  ]
+ },
+ {
+  "id": "A2-0",
+  "act": "2",
+  "narrator": null,
+  "start": 3269,
+  "frames": 75,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A2-1",
+  "act": "2",
+  "narrator": 1,
+  "start": 3344,
+  "frames": 176,
+  "audio": "narration/A2-1.wav",
+  "segs": [
+   {
+    "text": "In Spain, Rizal studied medicine, philosophy, and languages.",
+    "from": 10,
+    "to": 145
+   }
+  ]
+ },
+ {
+  "id": "A2-2",
+  "act": "2",
+  "narrator": 1,
+  "start": 3520,
+  "frames": 382,
+  "audio": "narration/A2-2.wav",
+  "segs": [
+   {
+    "text": "But the expatriate community wasn't some romantic brotherhood.",
+    "from": 10,
+    "to": 129
+   },
+   {
+    "text": "A lot of the wealthy Filipino students sent to Madrid spent their allowances gambling, drinking, and arguing over leadership.",
+    "from": 138,
+    "to": 369
+   }
+  ]
+ },
+ {
+  "id": "A2-3",
+  "act": "2",
+  "narrator": 1,
+  "start": 3902,
+  "frames": 323,
+  "audio": "narration/A2-3.wav",
+  "segs": [
+   {
+    "text": "Rizal pushed them to get organized.",
+    "from": 10,
+    "to": 78
+   },
+   {
+    "text": "Along with Marcelo H. del Pilar and Graciano López Jaena, they set up the newspaper La Solidaridad in 1889.",
+    "from": 87,
+    "to": 310
+   }
+  ]
+ },
+ {
+  "id": "A2-4",
+  "act": "2",
+  "narrator": 1,
+  "start": 4225,
+  "frames": 514,
+  "audio": "narration/A2-4.wav",
+  "segs": [
+   {
+    "text": "Their program wasn't radical separatism.",
+    "from": 10,
+    "to": 94
+   },
+   {
+    "text": "They asked for specific, legal reforms: make the Philippines an official province of Spain, replace friars with local secular priests, establish freedom of assembly, and give Filipinos seats in the Spanish parliament.",
+    "from": 103,
+    "to": 501
+   }
+  ]
+ },
+ {
+  "id": "A2-5",
+  "act": "2",
+  "narrator": 1,
+  "start": 4739,
+  "frames": 151,
+  "audio": "narration/A2-5.wav",
+  "segs": [
+   {
+    "text": "The Madrid government ignored every single petition.",
+    "from": 10,
+    "to": 107
+   }
+  ]
+ },
+ {
+  "id": "A3-0",
+  "act": "3",
+  "narrator": null,
+  "start": 4890,
+  "frames": 75,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A3-1",
+  "act": "3",
+  "narrator": 2,
+  "start": 4965,
+  "frames": 180,
+  "audio": "narration/A3-1.wav",
+  "segs": [
+   {
+    "text": "Realizing that political lobbying in Spain was going nowhere, Rizal turned to fiction.",
+    "from": 10,
+    "to": 167
+   }
+  ]
+ },
+ {
+  "id": "A3-2",
+  "act": "3",
+  "narrator": 2,
+  "start": 5145,
+  "frames": 317,
+  "audio": "narration/A3-2.wav",
+  "segs": [
+   {
+    "text": "He finished Noli Me Tángere in Berlin in the winter of 1886.",
+    "from": 10,
+    "to": 134
+   },
+   {
+    "text": "He was broke, rationing meals, and showed early signs of tuberculosis.",
+    "from": 143,
+    "to": 286
+   }
+  ]
+ },
+ {
+  "id": "A3-3",
+  "act": "3",
+  "narrator": 2,
+  "start": 5462,
+  "frames": 224,
+  "audio": "narration/A3-3.wav",
+  "segs": [
+   {
+    "text": "Maximo Viola stepped in, loaned him 300 pesos, and paid for the first 2,000 copies.",
+    "from": 10,
+    "to": 210
+   }
+  ]
+ },
+ {
+  "id": "A3-4",
+  "act": "3",
+  "narrator": 2,
+  "start": 5686,
+  "frames": 420,
+  "audio": "narration/A3-4.wav",
+  "segs": [
+   {
+    "text": "The novel reached Manila through merchant cargo.",
+    "from": 10,
+    "to": 93
+   },
+   {
+    "text": "It wasn't an abstract critique.",
+    "from": 102,
+    "to": 169
+   },
+   {
+    "text": "The characters were identifiable caricatures of specific civil guards, corrupt provincial governors, and parish priests.",
+    "from": 178,
+    "to": 406
+   }
+  ]
+ },
+ {
+  "id": "A3-5",
+  "act": "3",
+  "narrator": 2,
+  "start": 6106,
+  "frames": 257,
+  "audio": "narration/A3-5.wav",
+  "segs": [
+   {
+    "text": "Governor-General Emilio Terrero summoned Rizal to Malacañang to explain himself, while the Archbishop of Manila formally banned the book.",
+    "from": 10,
+    "to": 244
+   }
+  ]
+ },
+ {
+  "id": "A3-6",
+  "act": "3",
+  "narrator": 2,
+  "start": 6363,
+  "frames": 421,
+  "audio": "narration/A3-6.wav",
+  "segs": [
+   {
+    "text": "By 1891, he published the sequel in Ghent, El Filibusterismo, financed by Valentin Ventura.",
+    "from": 10,
+    "to": 217
+   },
+   {
+    "text": "The tone had changed completely.",
+    "from": 226,
+    "to": 294
+   },
+   {
+    "text": "In the dedication, Rizal openly named Gomburza.",
+    "from": 303,
+    "to": 407
+   }
+  ]
+ },
+ {
+  "id": "A3-7",
+  "act": "3",
+  "narrator": 2,
+  "start": 6784,
+  "frames": 319,
+  "audio": "narration/A3-7.wav",
+  "segs": [
+   {
+    "text": "The book depicted a failed bombing plot, basically arguing that if the colonial government blocked peaceful avenues, an explosion was inevitable.",
+    "from": 10,
+    "to": 276
+   }
+  ]
+ },
+ {
+  "id": "A4-0",
+  "act": "4",
+  "narrator": null,
+  "start": 7103,
+  "frames": 75,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A4-1",
+  "act": "4",
+  "narrator": 1,
+  "start": 7178,
+  "frames": 394,
+  "audio": "narration/A4-1.wav",
+  "segs": [
+   {
+    "text": "In July 1892, Rizal came back to Manila and founded La Liga Filipina, a mutual-aid society intended to fund small businesses and schools.",
+    "from": 10,
+    "to": 299
+   },
+   {
+    "text": "Three days later, he was arrested.",
+    "from": 308,
+    "to": 380
+   }
+  ]
+ },
+ {
+  "id": "A4-2",
+  "act": "4",
+  "narrator": 1,
+  "start": 7572,
+  "frames": 213,
+  "audio": "narration/A4-2.wav",
+  "segs": [
+   {
+    "text": "Governor-General Eulogio Despujol ordered him deported to Dapitan in northwestern Mindanao without a trial.",
+    "from": 10,
+    "to": 199
+   }
+  ]
+ },
+ {
+  "id": "A4-3",
+  "act": "4",
+  "narrator": 1,
+  "start": 7785,
+  "frames": 262,
+  "audio": "narration/A4-3.wav",
+  "segs": [
+   {
+    "text": "He stayed in Dapitan for four years.",
+    "from": 10,
+    "to": 85
+   },
+   {
+    "text": "He won third prize in the lottery, bought sixteen hectares in Talisay, ran a farm,",
+    "from": 94,
+    "to": 248
+   }
+  ]
+ },
+ {
+  "id": "A4-4",
+  "act": "4",
+  "narrator": 1,
+  "start": 8047,
+  "frames": 291,
+  "audio": "narration/A4-4.wav",
+  "segs": [
+   {
+    "text": "operated on local cataract patients, built a clean water conduit, and taught sixteen local boys languages and carpentry.",
+    "from": 10,
+    "to": 260
+   }
+  ]
+ },
+ {
+  "id": "A4-5",
+  "act": "4",
+  "narrator": 1,
+  "start": 8338,
+  "frames": 509,
+  "audio": "narration/A4-5.wav",
+  "segs": [
+   {
+    "text": "In August 1896, the Katipunan started the revolution.",
+    "from": 10,
+    "to": 137
+   },
+   {
+    "text": "Andres Bonifacio had sent Pio Valenzuela to Dapitan to consult Rizal months earlier; Rizal argued against an armed uprising because they lacked weapons, naval control, and funds.",
+    "from": 146,
+    "to": 496
+   }
+  ]
+ },
+ {
+  "id": "A4-6",
+  "act": "4",
+  "narrator": 1,
+  "start": 8847,
+  "frames": 591,
+  "audio": "narration/A4-6.wav",
+  "segs": [
+   {
+    "text": "It didn't matter.",
+    "from": 10,
+    "to": 52
+   },
+   {
+    "text": "The colonial administration needed a figurehead to blame.",
+    "from": 61,
+    "to": 166
+   },
+   {
+    "text": "On his way to Cuba to serve as a military doctor, he was arrested, brought back to Fort Santiago, subjected to a military court where he wasn't allowed to cross-examine prosecution witnesses, and sentenced to death.",
+    "from": 175,
+    "to": 578
+   }
+  ]
+ },
+ {
+  "id": "A4-7",
+  "act": "4",
+  "narrator": null,
+  "start": 9438,
+  "frames": 150,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A4-8",
+  "act": "4",
+  "narrator": 1,
+  "start": 9588,
+  "frames": 129,
+  "audio": "narration/A4-8.wav",
+  "segs": [
+   {
+    "text": "He was thirty-five.",
+    "from": 10,
+    "to": 55
+   }
+  ]
+ },
+ {
+  "id": "A5-0",
+  "act": "5",
+  "narrator": null,
+  "start": 9717,
+  "frames": 75,
+  "audio": null,
+  "segs": []
+ },
+ {
+  "id": "A5-1",
+  "act": "5",
+  "narrator": 2,
+  "start": 9792,
+  "frames": 486,
+  "audio": "narration/A5-1.wav",
+  "segs": [
+   {
+    "text": "Every year on December 30th, government offices lay wreaths at Rizal monuments across the country.",
+    "from": 10,
+    "to": 191
+   },
+   {
+    "text": "But looking back at his writing, his primary concern wasn't national pride.",
+    "from": 200,
+    "to": 344
+   },
+   {
+    "text": "It was whether people were educated enough to maintain a free society.",
+    "from": 353,
+    "to": 472
+   }
+  ]
+ },
+ {
+  "id": "A5-2",
+  "act": "5",
+  "narrator": 2,
+  "start": 10278,
+  "frames": 673,
+  "audio": "narration/A5-2.wav",
+  "segs": [
+   {
+    "text": "In his 1890 essay, The Indolence of the Filipinos, Rizal addressed the Spanish claim that locals were inherently lazy and unproductive.",
+    "from": 10,
+    "to": 263
+   },
+   {
+    "text": "He went through historical tax records, pre-colonial trade accounts, and friar estate leases to prove that economic stagnation was the result of bad policy, monopolies, and deliberate neglect of public schools.",
+    "from": 272,
+    "to": 660
+   }
+  ]
+ },
+ {
+  "id": "A5-3",
+  "act": "5",
+  "narrator": 1,
+  "start": 10951,
+  "frames": 313,
+  "audio": "narration/A5-3.wav",
+  "segs": [
+   {
+    "text": "Look at the Philippines today.",
+    "from": 10,
+    "to": 70
+   },
+   {
+    "text": "In international learning assessments like PISA, Filipino students consistently rank near the bottom in reading comprehension.",
+    "from": 79,
+    "to": 299
+   }
+  ]
+ },
+ {
+  "id": "A5-4",
+  "act": "5",
+  "narrator": 1,
+  "start": 11264,
+  "frames": 276,
+  "audio": "narration/A5-4.wav",
+  "segs": [
+   {
+    "text": "Meanwhile, social media platforms are saturated with historical denialism, recycled myths, and politically motivated distortion.",
+    "from": 10,
+    "to": 262
+   }
+  ]
+ },
+ {
+  "id": "A5-5",
+  "act": "5",
+  "narrator": 1,
+  "start": 11540,
+  "frames": 603,
+  "audio": "narration/A5-5.wav",
+  "segs": [
+   {
+    "text": "It is easy to blame individual people for falling for bad information online.",
+    "from": 10,
+    "to": 146
+   },
+   {
+    "text": "But Rizal’s approach was different: he examined the system that allowed ignorance to thrive in the first place.",
+    "from": 155,
+    "to": 343
+   },
+   {
+    "text": "When educational institutions fail to teach rigorous reading and source verification, bad information fills the void automatically.",
+    "from": 352,
+    "to": 590
+   }
+  ]
+ },
+ {
+  "id": "A5-6",
+  "act": "5",
+  "narrator": 2,
+  "start": 12143,
+  "frames": 485,
+  "audio": "narration/A5-6.wav",
+  "segs": [
+   {
+    "text": "As computer science students, we deal directly with the architecture that distributes this information.",
+    "from": 10,
+    "to": 204
+   },
+   {
+    "text": "Building systems without understanding how they handle bias, factual accuracy, and manipulation misses the point of technical education.",
+    "from": 213,
+    "to": 472
+   }
+  ]
+ },
+ {
+  "id": "A5-7",
+  "act": "5",
+  "narrator": 2,
+  "start": 12628,
+  "frames": 296,
+  "audio": "narration/A5-7.wav",
+  "segs": [
+   {
+    "text": "Rizal didn't write his books to be placed inside glass display cases.",
+    "from": 10,
+    "to": 140
+   },
+   {
+    "text": "He wrote them to force his contemporaries to look at uncomfortable facts.",
+    "from": 149,
+    "to": 282
+   }
+  ]
+ },
+ {
+  "id": "A5-8",
+  "act": "5",
+  "narrator": 2,
+  "start": 12924,
+  "frames": 435,
+  "audio": "narration/A5-8.wav",
+  "segs": [
+   {
+    "text": "The minimum standard for honoring that work isn't memorizing his dates; it is applying the same scrutiny to what we read, build, and share today.",
+    "from": 10,
+    "to": 271
+   }
+  ]
+ }
+]
