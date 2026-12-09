@@ -1,0 +1,7 @@
+import {Composition} from 'remotion';
+import {Smoke} from './Smoke';
+
+// 1920x1080 at 30 fps for every composition (AGENTS.md section 2).
+export const Root: React.FC = () => (
+  <Composition id="Smoke" component={Smoke} durationInFrames={60} fps={30} width={1920} height={1080} />
+);

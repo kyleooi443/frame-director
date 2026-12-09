@@ -26,7 +26,7 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 2. Start the Blender MCP add-on's server inside Blender. Ask the AI to run `get_scene_info`. If the first call errors, retry once. Note whether it failed.
 3. Decide whether to call the MCP's `disable_telemetry` tool.
 4. Ask the AI to build a simple low-poly figure from shapes and export it as `media/smoke/figure.glb`.
-5. In `anim/`, render one still of the smoke composition: `npx remotion still Smoke ../renders/smoke/smoke.png --frame=30`. The first render downloads a headless browser.
+5. ~~In `anim/`, render one still of the smoke composition.~~ Done 2026-12-09: `npx remotion still Smoke ../renders/smoke/smoke.png --frame=30` works, and two renders of the same frame are identical.
 6. Ask the AI to load `figure.glb` in the smoke composition and render a still again.
 7. Write every failure as a dated rule in `lessons.md`.
 
