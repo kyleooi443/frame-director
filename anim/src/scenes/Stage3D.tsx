@@ -17,8 +17,12 @@ const FILES = ['props/steamer.glb', 'props/room.glb', 'props/berlin.glb', 'props
   'characters/rizal/rizal.glb', 'characters/pepe/pepe.glb', 'characters/paciano/paciano.glb'];
 const loaded: Record<string, GLTF> = {};
 const preload = delayRender('preload .glb files');
-const ready = Promise.all(FILES.map((f) => new GLTFLoader().loadAsync(staticFile(f)).then((g) => { loaded[f] = g; })))
-  .then(() => continueRender(preload))
+const ready: Promise<void> = Promise.all(FILES.map((f) => new GLTFLoader().loadAsync(staticFile(f)).then((g) => { loaded[f] = g; })))
+  .then(() => {
+    // use() reads `status`: without it the first 3D shot of each tab suspended once and captured black frames
+    Object.assign(ready, {status: 'fulfilled', value: undefined});
+    continueRender(preload);
+  })
   .catch((e) => cancelRender(e));
 
 /**
