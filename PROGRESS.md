@@ -17,13 +17,14 @@
 | Part | State | Where |
 |------|-------|-------|
 | Fact check, shot list, assets list | Draft for gate 1a | `docs/pilot/` |
-| Narration | espeak-ng scratch, 7:25 total | `scripts/narration.py`, `media/narration/`, `anim/src/data/timing.json` |
+| Narration | espeak-ng scratch, 7:21 total | `scripts/narration.py`, `media/narration/`, `anim/src/data/timing.json` |
 | Archival images | 26 public-domain or CC-BY files from Wikimedia Commons, logged | `scripts/fetch_commons.py`, `media/archival/` |
-| Maps | Natural Earth: Laguna walk, 1882 voyage, Dapitan | `scripts/build_maps.py`, `anim/src/maps/` |
-| Characters | Rizal, Pepe, Paciano, Teodora: low-poly, rigid parts on an armature, 6 hand-keyed clips each (no Mixamo) | `scripts/blender/characters.py`, `media/characters/` |
+| Maps | Natural Earth: Laguna walk (on land), 1882 voyage (at sea), Dapitan. Spline routes checked against land and water; the camera follows the line | `scripts/build_maps.py`, `anim/src/maps/` |
+| Characters | Rizal, Pepe, Paciano, Teodora: rounded smooth-shaded parts with faces (eyes, lids, brows, nose), rigid on an armature, 6 hand-keyed clips each (no Mixamo) | `scripts/blender/characters.py`, `media/characters/` |
 | Sets | steamer, Calamba room, Berlin attic, Dapitan | `scripts/blender/props.py`, `media/props/` |
-| 3D scenes | The four ★ scenes, three.js toon shading | `anim/src/scenes/` |
-| Edit | Every shot, captions, credits | `anim/src/Video.tsx`, `anim/src/shots.tsx` |
+| 3D scenes | The four ★ scenes: physical materials, soft shadows, rim lights, lens blur (depth of field), light bloom | `anim/src/scenes/` |
+| Edit | Every shot, credits, film grain, black fade in and out. Motion rules: `docs/pilot/motion.md` | `anim/src/Video.tsx`, `anim/src/shots.tsx` |
+| Captions | Not burned in. SRT and VTT files for the editing software | `scripts/captions.py`, `renders/final/the-accidental-radical.srt` and `.vtt` |
 | Draft video | 1920x1080, 30 fps | `renders/final/the-accidental-radical_DRAFT.mp4` |
 
 Rebuild everything: `blender -b --factory-startup --python scripts/blender/characters.py`, then `.../props.py`, then `python3 scripts/narration.py`, `python3 scripts/build_maps.py`, then in `anim/`: `npx remotion render Video ../renders/final/the-accidental-radical_DRAFT.mp4`.
@@ -61,6 +62,7 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 
 - [ ] Voice links for Narrator 1 and Narrator 2 (team). Needed for gate 1b.
 - [ ] Fact-check flags in `docs/pilot/factcheck.md` (team): passport name, Teodora's charge and distance, lottery prize.
+- [ ] The iPhone frame in Act V comes from a teammate's Canva design (`licenses.csv`, FLAG): confirm it may be used in the video, or replace it.
 - [ ] Fonts are Noto (SIL OFL 1.1), not CC0/CC-BY: confirm they are acceptable (rule 6 covers media assets).
 - [ ] AI disclosure: decide at the stage 7 gate.
 - [ ] Notes on the reference video (team, optional).
