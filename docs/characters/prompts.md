@@ -75,7 +75,7 @@ Style: flat-colored cartoon after the style section. Light gray body parts, off-
 Reference: `File:Jose Rizal full.jpg` (Wikimedia Commons, public domain, about 1890s). What it shows: thick black hair, short at the sides, combed up and swept to one side in a wave on top; a very thin, short mustache; a dark coat with wide lapels edged with trim; a high white stand-up collar; a dark tie.
 
 ```
-Subject: José Rizal as a young man, 1.61 m tall, made from the base body. Thick near-black hair: short at the sides, a full wave on top swept to his right. A very thin, short near-black mustache. A dark charcoal frock coat with wide lapels, knee length, hanging from the hips. A high white stand-up collar and a dark tie. Dark gray trousers and black shoes.
+Subject: José Rizal as a young man, 1.61 m tall, made from the base body. Thick near-black hair: short at the sides, a full wave on top swept to his right. A very thin, short near-black mustache. A dark charcoal coat reaching the upper thigh, with a white V of shirt front. A high white stand-up collar and a short dark tie. Dark gray trousers and black shoes.
 Action: standing still in an A-pose, facing front.
 Environment: nothing; a plain light-gray background.
 Camera: orthographic, full body, chest height. Front, side, back.
@@ -146,7 +146,17 @@ Style: flat-colored cartoon after the style section. Head and hands in the color
 
 The photos are black and white, so every color is a choice, not a fact.
 
-## 5. Open flags for the team
+## 5. Build
+
+`scripts/blender/build_character.py` builds each character from these prompts, headless, and renders the three views with the Workbench engine (flat light, outlines). From the repo root:
+
+```
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/blender/build_character.py -- --name rizal [--head skin] [--glb media/smoke/figure.glb]
+```
+
+Outputs go to `media/characters/<name>/` (not in git).
+
+## 6. Open flags for the team
 
 - **Pepe and Paciano have no photo reference.** Send one if you have a public-domain image, or approve the guesses.
 - **Head color:** off-white (as in the reference) or skin tone. Decide at the gate.

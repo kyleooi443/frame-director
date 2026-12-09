@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** 1 (shot list and fact check) and 2 (character blockout), in parallel by the human director's order. The smoke test is still open.
+**Current stage:** 2 (character blockout) is at its gate. Stage 1 (shot list and fact check) runs in parallel, by the human director's order.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -10,6 +10,7 @@
 - 2026-12-09: Received the script (`script/GEd 103 Semestral Project Script - Option B.pdf`).
 - 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
 - 2026-12-10: Dropped Mixamo: characters are jointed rigid parts. Took the character style from the reference video. Wrote the character prompts (`docs/characters/prompts.md`).
+- 2026-12-10: Smoke test passed. Stage 2 blockout built: base body and 4 characters, in both head colors, with asset QA passing.
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -21,15 +22,15 @@
 
 If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track A always ships.
 
-## Smoke test (about one hour)
+## Smoke test (passed 2026-12-10)
 
-1. Open Blender 5.2.0. Save an empty file at `media/smoke/smoke.blend`.
-2. Start the Blender MCP add-on's server inside Blender. Ask the AI to run `get_scene_info`. If the first call errors, retry once. Note whether it failed.
-3. Decide whether to call the MCP's `disable_telemetry` tool.
-4. Ask the AI to build a simple low-poly figure from shapes and export it as `media/smoke/figure.glb`.
-5. ~~In `anim/`, render one still of the smoke composition.~~ Done 2026-12-09: `npx remotion still Smoke ../renders/smoke/smoke.png --frame=30` works, and two renders of the same frame are identical.
-6. Ask the AI to load `figure.glb` in the smoke composition and render a still again.
-7. Write every failure as a dated rule in `lessons.md`.
+1. Blender 5.2.0 opened by the AI. The MCP add-on was updated to 2.3 first (`lessons.md`).
+2. MCP `get_scene_info` worked on the first call.
+3. Telemetry is off: the MCP config sets `DISABLE_TELEMETRY=true`, and the add-on reports `telemetry_consent: false`.
+4. The base body was built and exported as `media/smoke/figure.glb` (100 KB, 19 parts).
+5. Remotion still: works (2026-12-09).
+6. `figure.glb` loads in the `Smoke` composition; its `upper_arm_L` joint turns at the shoulder by name. Two renders of frame 15 are identical.
+7. Failures are in `lessons.md`.
 
 ## Risks
 
