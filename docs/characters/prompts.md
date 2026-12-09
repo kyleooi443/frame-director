@@ -93,6 +93,37 @@ Consistency: identical proportions, colours and outline thickness in every view.
 
 How it is built: a khaki waistcoat V and cream shirt V under the open brown coat, lighter lapel edges, a cream high collar and cuffs, a charcoal tie. The mustache is one shape with two shallow lobes, so it does not read as a mouth. Not built yet: the interior fold lines.
 
+#### Second prompt: flat 2D sheet (2026-12-10)
+
+The human director sent a second Rizal prompt with five frames of the reference video. It asks for a flat 2D drawing, so it is drawn as vector art in `anim/src/characters/Rizal.tsx`, not built in Blender. The frames set the drawing style only: the face, hair and mustache are our own. They are not stored in the repo.
+
+```
+Style reference: the attached image. Match its drawing style only (flat 2D ink-and-airbrush cartoon look, line weight, shading, matte surfaces). Do not copy its character, face, hair shape or mustache. The character is José Rizal.
+
+Character model sheet of José Rizal (1861-1896), an adult in his early thirties, calm and dignified. Flat hand-drawn 2D cartoon illustration, digital ink and soft airbrush, matte surfaces only. Three full-body views in a row (front, side, back), same neutral standing pose, arms hanging naturally at the sides, even spacing, plain light grey background, no scenery.
+
+Proportions: head about 40% of total height, wide and rounded, nearly as wide as it is tall. Shoulders as wide as the head. Long suit coat, short legs mostly covered by coat and trousers. No visible neck: the chin overlaps the shirt collar.
+
+Face: a smooth white mask-shaped face inset into the hair, with its own thick outline. Soft lavender-grey airbrushed shading across the lower half and under the jaw. Two small half-closed eyes, close together, just above the middle of the face, each a short dark oval with a heavy upper lid line. Directly below them, a medium-thick softly curved mustache tapering to rounded ends, filled dark brown-grey with a darker outline. It is the largest feature on the face. The rest of the lower face is blank white.
+
+Hair: warm very dark brown, reads as black, with two or three lighter painted brown highlight bands. Parted to one side. The hair wraps the sides and back of the head like a bowl and comes down to jaw level at the sides, with the face inset in front. Two or three short loose strands stick up at the part. In the back view the hair covers the whole back of the head down to the collar.
+
+Clothing: 1890s dark charcoal-brown suit jacket with notched lapels, waistcoat, white high-collared shirt, muted khaki necktie. Built from real fabric shapes: shoulder seams, creases at the elbows, lapel edges, thin dark fold lines at the waist and sleeves. Dark trousers and shoes. Small simple cream-white mitten hands with the shirt cuffs showing.
+
+Line work: thick dark brown-black outline around every shape, slightly uneven like hand inking, heavier on the shadow side and bottom edges, thinner on interior folds and lapel edges.
+Shading: flat colour blocks, a soft airbrushed gradient on the lower-left shadow side of each shape, painted highlight bands on the upper-right edges of the hair, lapels and shoulders.
+Finish: clean edges, very subtle paper grain.
+Consistency: identical proportions, colours and outline thickness in every view.
+```
+
+Render the sheet from `anim/`:
+
+```
+npx remotion still RizalSheet ../renders/characters/rizal_2d_sheet.png
+```
+
+Open decision for the human director: whether all characters in the video become 2D drawings like this one, or stay 3D.
+
 ### 3.3 Pepe (José as a boy, about 10, Act I)
 
 Reference: none. No photo of Rizal at 10 was found on Wikimedia Commons. Pepe takes adult Rizal's hair, made shorter and plainer. The clothes are an AI director guess, flagged for the team.

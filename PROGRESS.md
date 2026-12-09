@@ -49,4 +49,5 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
 - [x] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10). Done 2026-12-10: add-on 2.3, protocol 19.
 - [ ] Public-domain photos of Pepe (as a boy) and Paciano, if the team has any.
+- [ ] 2D or 3D characters: the human director's second Rizal prompt asks for flat 2D. Rizal is drawn in 2D (`anim/src/characters/Rizal.tsx`); the other three exist only in 3D. The human director decides.
 - [x] Head color: off-white for all four (2026-12-10, from the human director's Rizal prompt).

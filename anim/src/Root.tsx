@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {CharacterSheet} from './CharacterSheet';
+import {RizalSheet} from './characters/Rizal';
 import {Smoke} from './Smoke';
 
 // 1920x1080 at 30 fps for every composition (AGENTS.md section 2).
@@ -15,5 +16,6 @@ export const Root: React.FC = () => (
       height={1080}
       defaultProps={{name: 'rizal'}}
     />
+    <Composition id="RizalSheet" component={RizalSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );
