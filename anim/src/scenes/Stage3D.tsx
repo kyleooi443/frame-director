@@ -1,32 +1,28 @@
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useMemo} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {GLTF, GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 
-const cache = new Map<string, Promise<GLTF>>();
+// Every .glb the film uses. All are loaded once per render tab, before the first frame.
+const FILES = ['props/steamer.glb', 'props/room.glb', 'props/berlin.glb', 'props/dapitan.glb',
+  'characters/rizal/rizal.glb', 'characters/pepe/pepe.glb', 'characters/paciano/paciano.glb'];
+const loaded: Record<string, GLTF> = {};
+const preload = delayRender('preload .glb files');
+Promise.all(FILES.map((f) => new GLTFLoader().loadAsync(staticFile(f)).then((g) => { loaded[f] = g; })))
+  .then(() => continueRender(preload))
+  .catch((e) => cancelRender(e));
 
 /**
- * Loads every .glb a scene needs before the canvas mounts, holding the frame meanwhile.
- * (Loading inside the canvas let Remotion capture frames before three.js drew the models.)
+ * The models a scene needs, already loaded. A hook-level delayRender released the frame before
+ * React committed the loaded state, so some tabs captured black frames at shot starts (lessons.md).
  */
 export const useAssets = (files: string[]) => {
-  const [g, setG] = useState<Record<string, GLTF> | null>(null);
-  const [handle] = useState(() => delayRender(`load ${files.join(', ')}`));
-  useEffect(() => {
-    Promise.all(files.map((f) => {
-      if (!cache.has(f)) cache.set(f, new GLTFLoader().loadAsync(staticFile(f)));
-      return cache.get(f)!;
-    }))
-      .then((all) => {
-        setG(Object.fromEntries(files.map((f, i) => [f, all[i]])));
-        continueRender(handle);
-      })
-      .catch((e) => cancelRender(e));
-  }, [files.join('|'), handle]); // eslint-disable-line react-hooks/exhaustive-deps
-  return g;
+  const missing = files.filter((f) => !loaded[f]);
+  if (missing.length) throw new Error(`not preloaded: ${missing.join(', ')}`);
+  return Object.fromEntries(files.map((f) => [f, loaded[f]])) as Record<string, GLTF>;
 };
 
 // Three-step toon ramp: flat colour bands like the reference's 2D shading.

@@ -38,7 +38,7 @@ export const SteamerScene: React.FC = () => {
   const pos: THREE.Vector3Tuple = t < 5.6 ? mix3([-5.2, 0, 1.6], [1.0, 0, 1.6], a) : mix3([1.0, 0.02, 1.65], [1.0, 1.3, -0.75], b);
   const rot = lerp(Math.PI / 2, Math.PI, ease(clamp01((t - 5.2) / 0.7)));
   const cam = mix3([-5.5, 1.6, 10.5], [0.8, 2.0, 9.2], ease(clamp01(t / 8)));
-  if (!A) return null;
+
   return (
     <AbsoluteFill>
       <Stage>
@@ -66,7 +66,7 @@ export const BrothersScene: React.FC = () => {
   const A = useAssets(['props/room.glb', PEPE, PACIANO]);
   const t = useSeconds();
   const k = ease(clamp01(t / 7));
-  if (!A) return null;
+
   return (
     <AbsoluteFill>
       <Stage>
@@ -94,7 +94,7 @@ export const BerlinScene: React.FC = () => {
   const t = useSeconds();
   const flicker = 1 + 0.07 * Math.sin(t * 13.1) + 0.05 * Math.sin(t * 29.3 + 1.2) + 0.03 * Math.sin(t * 47.9);
   const k = ease(clamp01(t / 10));
-  if (!A) return null;
+
   return (
     <AbsoluteFill>
       <Stage>
@@ -121,7 +121,7 @@ export const DapitanScene: React.FC = () => {
   const t = useSeconds();
   const k = ease(clamp01(t / 9.5));
   const boys: [number, number, number][] = [[0.3, 0.6, 3.14], [1.2, 0.6, 3.0], [2.1, 0.6, 2.9], [0.3, 1.6, 3.2], [1.2, 1.6, 3.1], [2.1, 1.6, 2.95]];
-  if (!A) return null;
+
   return (
     <AbsoluteFill>
       <Stage>
