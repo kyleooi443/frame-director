@@ -4,120 +4,132 @@ Every AI agent working in this repo reads this file first. Then it reads `PROGRE
 
 ## 1. Goal
 
-Make a high-quality animated video with AI-driven tools: **Blender makes the elements, three.js does the animation.**
+Make "The Accidental Radical", a 7:30 narrative history video about José Rizal for GEd 103 (Life and Works of Rizal), Option B. **Blender makes the elements. three.js and Remotion animate, edit and render.**
 
-- **Quality bar:** "The Gulf Wars [No AI]" by the Historically channel: https://www.youtube.com/watch?v=W-ESFApYxvA
-- Agents cannot watch the video. The team describes what to match. All four areas are in scope: visual look, narration, pacing and editing, maps and titles. The descriptions are still to come (see `PROGRESS.md`).
-- **Title conflict:** the reference says "No AI", and our pipeline is AI-assisted. How we disclose AI use is still undecided. Publishing is blocked until it is decided.
+- **Script:** `script/GEd 103 Semestral Project Script - Option B.pdf`. Follow it in full. It is the team's final text: agents flag problems, never rewrite it.
+- **Quality bar:** "The Gulf Wars [No AI]" by the Historically channel: https://www.youtube.com/watch?v=W-ESFApYxvA. Agents cannot watch it. The team may send notes on what to match.
+- **Deadline:** 2026-12-11. Hard.
+- **AI disclosure:** the form is still undecided. It must be decided at the stage 7 gate, before export.
 
-## 2. Current project
+## 2. The video (decided 2026-12-09)
 
-| Item | Decision (2026-12-09) |
-|------|------------------------|
-| Pilot topic | A short video about José Rizal, the national hero of the Philippines |
-| Pilot length | 60-90 seconds |
-| Full video length | Decide after the pilot |
-| Pilot deadline | 2026-12-11 |
-| Character style | Stylized |
-| Elements | Blender: characters, props, environments and character motion clips. Exported as `.glb` (glTF). |
-| Animation | three.js: staging, camera, clip timing, lighting, maps and titles, all in code. |
-| Video renderer | Remotion with `@remotion/three` (proposed, not installed; needs approval) |
-| Team machines | Mac and Windows. Scripts must run on both. |
-| Budget | Free tools only. No paid APIs, credits or subscriptions. |
-| AI disclosure | Decide later. Blocks publishing. |
+| Item | Decision |
+|------|----------|
+| Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
+| Format | 1920x1080, 30 fps, MP4 |
+| Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
+| 3D characters | Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
+| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Low-poly, flat colors, all built from one shared base body. Anyone else is a still silhouette. |
+| Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
+| Tone | Respectful explainer. No jokes about his suffering or death. |
+| Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
+| Narration | Two AI voices: Narrator 1 and Narrator 2. Voice links pending from the team. |
+| Music | One human-made CC0 or CC-BY track per script music cue. No AI music. |
+| Sound effects | Real recordings only, from the Freesound website, downloaded by hand. |
+| Captions | Narration text burned into the video, made in Remotion. |
+| Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; our own or CC0/CC-BY classroom footage. |
+| Maps | Natural Earth (public domain), drawn and animated in Remotion |
+| Edit and render | Remotion with `@remotion/three` |
+
+### 3D character scenes
+
+| Act | Scene | Characters | Plan |
+|-----|-------|------------|------|
+| Opening | Rizal boards the steamer, 1882 | Rizal | ★ |
+| I | Paciano sits ten-year-old Pepe down | Paciano, Pepe | ★ |
+| I | Doña Teodora's walk to Santa Cruz, along the red map line | Teodora | if time allows |
+| II | Rizal pushes the Madrid group to organize | Rizal, silhouettes | if time allows |
+| III | Rizal writing the Noli in Berlin, broke, by candlelight | Rizal | ★ |
+| IV | Rizal in Dapitan, teaching or operating | Rizal, silhouettes | ★ |
+| V | none | none | none |
+
+If the schedule slips, cut the 3D scenes first, starting with the optional ones. The archival track always ships.
 
 ## 3. Pipeline
 
-One orchestrator skill (`.claude/skills/frame-director/SKILL.md`) acts as the director. It runs these stages in order, with a human approval gate after each one:
+The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI director. It runs the stages, picks among options and shows the alternatives at the gate. The human director (the repo owner) is the only one who approves a gate.
 
-1. Brief and shot list
-2. Character mockups: model sheets (front, side, back)
-3. Character models (Blender): image-to-3D, clean-up, textures, rig, test pose, `.glb` export
-4. Animation (three.js), blocking first: camera, staging and clip timing. Character motion clips come from Blender or Mixamo.
-5. Polish (three.js): lighting, motion blur, movement polish, environment details, small details
-6. Sound: real recordings, never generated
-7. Render (frame by frame), edit, export
+1. **Brief and shot list:** script to shot list, fact check, then the narration tracks.
+2. **Character blockout:** base body plus the 4 characters, rough, rendered front, side and back.
+3. **Character models:** finished low-poly models, Mixamo rig, `.glb` export.
+4. **3D animation:** the ★ scenes in three.js, blocking first.
+5. **3D polish:** lighting, motion blur, details on those scenes.
+6. **Sound:** sound effects and music.
+7. **Edit, render, export:** everything assembled in Remotion.
 
-**Chain rule:** the approved output of stage N is the input of stage N+1.
+**Track A, archival and graphics,** runs in parallel with stages 2-5, after stage 1 is approved. Teammates collect public-domain images. The AI builds the Remotion scenes: zooms, maps, text, Act V mock-ups.
 
-**Gate rule:** never start stage N+1 until a human has explicitly approved stage N in this conversation, and that approval is recorded in `approvals.jsonl`. Silence, "looks fine?" or "probably" is not approval.
+**Chain rule:** the approved output of a stage is the input of the next. Stage 7 needs stages 5 and 6 and track A approved.
 
-## 4. Decisions so far
+**Gate rule:** never start a stage until the stage before it has been explicitly approved by the human director and recorded in `approvals.jsonl`. Silence, "looks fine?" or "probably" is not approval.
 
-- Repo name: frame-director. The GitHub repo `kyleooi443/frame-director` exists, is empty and is **public**.
-- Blender for elements, three.js for animation (2026-12-09).
-- A human approval gate after every stage.
-- Once a character is approved, lock it: the rigged `.blend` and its exported `.glb`. Never regenerate a character per shot.
-- Render test stills and low-sample previews before any full render.
-- Start with a 60-90 second pilot, not the full video.
-- Sound effects: real recordings only, with source and license logged. No generated sound effects.
-
-## 5. Rules for agents
+## 4. Rules for agents
 
 1. Explain things simply, step by step. The team is new to this pipeline.
-2. Do not install anything (including npm packages) or call a paid API without asking first. This includes the Blender MCP tools `generate_3d`, `generate_image`, `generate_video` and `generate_gaussian_world`: they may cost money or credits.
-3. Never invent facts, sources or tool features. If unsure, say so and verify. Every historical fact in the script needs a source.
+2. Do not install anything (including npm packages) or call a paid API without asking first. This includes the Blender MCP tools `generate_3d`, `generate_image`, `generate_video` and `generate_gaussian_world`: they may cost money or credits. Free tools only.
+3. Never invent facts, sources or tool features. If unsure, say so and verify.
 4. Commit in small commits and push each one to `origin`. Do not add Co-Authored-By or "generated with" lines.
-5. Keep secrets, API keys, large renders and Blender caches out of the repo. The GitHub repo is public.
-6. Check the license of every asset and sound. Log each one in `licenses.csv` before using it.
-7. Stop at every gate. Do not advance a stage without explicit human approval.
+5. Keep secrets, API keys, large files and caches out of the repo. The GitHub repo is public.
+6. Use only CC0, CC-BY and public-domain assets and sounds. No NC or ND licenses. Log every file in `licenses.csv` before using it.
+7. Stop at every gate. Do not advance without explicit human approval.
 8. When something fails, add a dated rule to `lessons.md`.
 
-## 6. Working with Blender through MCP (stages 3 and 5)
+## 5. Working with Blender through MCP (stages 2, 3, 5)
 
+- Blender makes elements only: characters, props, environments, motion clips.
 - Only one Blender MCP instance can run at a time.
 - Save the `.blend` before running MCP code: it runs arbitrary Python in Blender.
 - The first command after connecting sometimes errors. Retry once. If it fails again, stop and report.
-- Blender MCP is strong at setup and weak at hand-tuned animation. That is why animation lives in three.js.
-- It cannot sculpt. Make character meshes outside Blender and import them.
+- It cannot sculpt. Build the low-poly characters from simple shapes.
 
-## 7. Exporting from Blender to three.js (glTF)
+## 6. Exporting from Blender to three.js (glTF)
 
 - Export `.glb` files only.
-- Materials: use Principled BSDF with image textures. Procedural node setups do not survive export: bake them to textures first.
-- Apply scale and rotation before export. Put the character's origin at its feet.
-- Each Blender action becomes a named animation clip in three.js. Give every action a clear name, such as `walk`, `point`, `idle`.
-- Make motion clips on a copy or a link of the locked rig. Never change the locked rig file itself.
+- Materials: Principled BSDF with flat colors or image textures. Procedural node setups do not survive export: bake them first.
+- Apply scale and rotation before export. Put each character's origin at its feet.
+- Rig with Mixamo's auto-rigger: a human uploads and downloads by hand. Motion clips also come from Mixamo.
+- Each clip becomes a named animation in three.js. Give every clip a clear name, such as `walk`, `write`, `idle`.
+- Never change a locked character file. Make clips on a copy.
 - Before approval, check that each `.glb` loads in three.js and its clips play.
 
-## 8. Working with three.js (stages 4, 5, 7)
+## 7. Working with three.js and Remotion (stages 4, 5, 7, track A)
 
-- **Time comes from the frame number only.** Never from the wall clock (`Date.now()`, `performance.now()`, `THREE.Clock`, `requestAnimationFrame` timing). Every frame must look the same each time it is rendered. Drive clips with `mixer.setTime(frame / fps)`.
+- The Remotion project is in `anim/`.
+- **Time comes from the frame number only** (`useCurrentFrame()`). Never use the wall clock (`Date.now()`, `performance.now()`, `THREE.Clock`, `requestAnimationFrame` timing). Drive clips with `mixer.setTime(frame / fps)`.
 - No randomness without a fixed seed.
-- Load only approved `.glb` files listed in `approvals.jsonl`. Never edit a character in three.js.
-- Agents see stills, not motion. Review animation with contact sheets (`scripts/contact_sheet.py`): every Nth frame in a grid.
+- Load only approved `.glb` files listed in `approvals.jsonl`.
+- Agents see stills, not motion. Review animation with contact sheets (`scripts/contact_sheet.py`).
 - Relight in a separate pass, with geometry and camera animation frozen.
-- three.js has no built-in motion blur like Blender's. It needs post-processing. Test it before relying on it.
+- three.js has no built-in motion blur. It needs post-processing. Test it before relying on it.
+- Shot durations follow the narration tracks, not the script's timestamps.
 
-## 9. Prompt rules
+## 8. Prompt rules
 
 - Structure prompts as: subject, action, environment, camera, lighting, style.
 - Do not write generic phrases like "cinematic lighting". Name the light: its direction, color and softness.
-- Describe materials, not effects ("worn wool coat, matte", not "realistic look").
-- Be careful with negative instructions. Say what you want instead of what you do not want.
-- Ask for one object at a time.
-- For image and model generation, show 2-3 options and let the human choose.
+- Describe materials, not effects.
+- Say what you want instead of what you do not want.
+- One object at a time.
 
-## 10. Repo layout
+## 9. Repo layout
 
 | Path | Tracked in git? | Contents |
 |------|-----------------|----------|
-| `docs/` | yes | Research, brief, shot list, script |
+| `script/` | yes | The team's script |
+| `docs/` | yes | Research, shot list, fact check |
 | `.claude/skills/frame-director/` | yes | Orchestrator and stage runbooks |
-| `scripts/` | yes | Python helpers (standard library unless approved) |
-| `anim/` | yes (code only) | The three.js and Remotion project. Not created yet: needs install approval. |
+| `scripts/` | yes | Python helpers |
+| `anim/` | yes (code only) | Remotion and three.js project |
 | `approvals.jsonl` | yes | Approval ledger |
-| `licenses.csv` | yes | Source and license log |
-| `media/` | no | `.blend` and `.glb` files, images, audio |
+| `licenses.csv` | yes | Source and license of every file |
+| `media/` | no | `.blend`, `.glb`, images, audio |
 | `renders/` | no | Frames, previews, final video |
 
-Big files are not in git. They are identified by sha256 in `approvals.jsonl`. Where the team shares them is an open question.
+Large files live in the private Google Drive folder `frame-director-media`, which mirrors `media/` and `renders/`. They are identified by sha256 in `approvals.jsonl`.
 
-## 11. Environment found on the first Mac (2026-12-09)
+## 10. Environment (main machine, checked 2026-12-09)
 
-- macOS with Blender 5.2.0.
-- Blender MCP: `uvx blender-mcp`, version 2.0.0, by Siddharth Ahuja (ahujasid). It is already configured in Claude Code.
-- Skill pack: EL4CTEO/blender-skills v1.3.3, already installed as the `blender-agent-skills` plugin. Nobody has audited it yet. Some of its skills describe Blender 5.3 APIs, and this Mac runs 5.2.0.
-- Node.js v26.13.0 and npm 11.20.0.
-- ffmpeg is installed. Pillow is not.
-- Windows machines: not checked yet.
+- All Blender, three.js and render work happens on one Mac: Apple M3, 8 GB RAM, Blender 5.2.0, Node.js v26.13.0, ffmpeg. No local AI image or 3D generation: no machine has a suitable GPU.
+- Blender MCP: `uvx blender-mcp` v2.0.0 (ahujasid). Skill pack: EL4CTEO/blender-skills v1.3.3 (plugin `blender-agent-skills`). Audit a skill before its first use. Some of its skills describe Blender 5.3.
+- Windows teammates handle research, image collection, sound and reviews.
+- Remotion's free license covers individuals and companies of up to 3 people. A school as an institution needs written permission (https://www.remotion.dev/docs/license, read 2026-12-09).
