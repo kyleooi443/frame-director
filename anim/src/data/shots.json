@@ -84,8 +84,8 @@
     "It didn't matter.",
     "The colonial administration needed a figurehead to blame.",
     "On his way to Cuba to serve as a military doctor, he was arrested, brought back to Fort Santiago, subjected to a military court where he wasn't allowed to cross-examine prosecution witnesses, and sentenced to death."]},
-  {"id": "A4-7", "act": "4", "hold": 5.0, "segments": []},
-  {"id": "A4-8", "act": "4", "narrator": 1, "pad": 2.0, "segments": [
+  {"id": "A4-7", "act": "4", "hold": 2.5, "segments": []},
+  {"id": "A4-8", "act": "4", "narrator": 1, "pad": 0.8, "segments": [
     "He was thirty-five."]},
 
   {"id": "A5-0", "act": "5", "hold": 2.5, "segments": []},

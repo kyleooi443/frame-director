@@ -574,7 +574,7 @@
   "act": "4",
   "narrator": null,
   "start": 9438,
-  "frames": 150,
+  "frames": 75,
   "audio": null,
   "segs": []
  },
@@ -582,8 +582,8 @@
   "id": "A4-8",
   "act": "4",
   "narrator": 1,
-  "start": 9588,
-  "frames": 129,
+  "start": 9513,
+  "frames": 93,
   "audio": "narration/A4-8.wav",
   "segs": [
    {
@@ -597,7 +597,7 @@
   "id": "A5-0",
   "act": "5",
   "narrator": null,
-  "start": 9717,
+  "start": 9606,
   "frames": 75,
   "audio": null,
   "segs": []
@@ -606,7 +606,7 @@
   "id": "A5-1",
   "act": "5",
   "narrator": 2,
-  "start": 9792,
+  "start": 9681,
   "frames": 486,
   "audio": "narration/A5-1.wav",
   "segs": [
@@ -631,7 +631,7 @@
   "id": "A5-2",
   "act": "5",
   "narrator": 2,
-  "start": 10278,
+  "start": 10167,
   "frames": 673,
   "audio": "narration/A5-2.wav",
   "segs": [
@@ -651,7 +651,7 @@
   "id": "A5-3",
   "act": "5",
   "narrator": 1,
-  "start": 10951,
+  "start": 10840,
   "frames": 313,
   "audio": "narration/A5-3.wav",
   "segs": [
@@ -671,7 +671,7 @@
   "id": "A5-4",
   "act": "5",
   "narrator": 1,
-  "start": 11264,
+  "start": 11153,
   "frames": 276,
   "audio": "narration/A5-4.wav",
   "segs": [
@@ -686,7 +686,7 @@
   "id": "A5-5",
   "act": "5",
   "narrator": 1,
-  "start": 11540,
+  "start": 11429,
   "frames": 603,
   "audio": "narration/A5-5.wav",
   "segs": [
@@ -711,7 +711,7 @@
   "id": "A5-6",
   "act": "5",
   "narrator": 2,
-  "start": 12143,
+  "start": 12032,
   "frames": 485,
   "audio": "narration/A5-6.wav",
   "segs": [
@@ -731,7 +731,7 @@
   "id": "A5-7",
   "act": "5",
   "narrator": 2,
-  "start": 12628,
+  "start": 12517,
   "frames": 296,
   "audio": "narration/A5-7.wav",
   "segs": [
@@ -751,7 +751,7 @@
   "id": "A5-8",
   "act": "5",
   "narrator": 2,
-  "start": 12924,
+  "start": 12813,
   "frames": 435,
   "audio": "narration/A5-8.wav",
   "segs": [
