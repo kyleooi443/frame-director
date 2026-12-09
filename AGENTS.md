@@ -28,7 +28,7 @@ Make a high-quality animated video with AI-driven tools: **Blender makes the ele
 
 ## 3. Pipeline
 
-One orchestrator skill (`skills/frame-director/SKILL.md`) acts as the director. It runs these stages in order, with a human approval gate after each one:
+One orchestrator skill (`.claude/skills/frame-director/SKILL.md`) acts as the director. It runs these stages in order, with a human approval gate after each one:
 
 1. Brief and shot list
 2. Character mockups: model sheets (front, side, back)
@@ -103,7 +103,7 @@ One orchestrator skill (`skills/frame-director/SKILL.md`) acts as the director. 
 | Path | Tracked in git? | Contents |
 |------|-----------------|----------|
 | `docs/` | yes | Research, brief, shot list, script |
-| `skills/frame-director/` | yes | Orchestrator and stage runbooks |
+| `.claude/skills/frame-director/` | yes | Orchestrator and stage runbooks |
 | `scripts/` | yes | Python helpers (standard library unless approved) |
 | `anim/` | yes (code only) | The three.js and Remotion project. Not created yet: needs install approval. |
 | `approvals.jsonl` | yes | Approval ledger |

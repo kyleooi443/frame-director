@@ -15,8 +15,8 @@ First target: a 60-90 second pilot about José Rizal, made with stylized charact
 | `approvals.jsonl` | One line per approved artifact: stage, path, sha256, date. |
 | `licenses.csv` | Source and license of every asset and sound we use. |
 | `docs/RESEARCH.md` | Research on tools and patterns, with links. |
-| `skills/frame-director/SKILL.md` | The orchestrator: stage order, gate rule, chain rule. |
-| `skills/frame-director/stages/` | One runbook per stage. |
+| `.claude/skills/frame-director/SKILL.md` | The orchestrator: stage order, gate rule, chain rule. |
+| `.claude/skills/frame-director/stages/` | One runbook per stage. |
 | `scripts/` | Helper scripts (stubs for now). |
 | `anim/` | The three.js project (not created yet). |
 | `media/`, `renders/` | Large files. Kept out of git. |
