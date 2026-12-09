@@ -1,10 +1,11 @@
 # Stage 2: Character blockout (Blender)
 
-**Trigger:** stage 1 is approved.
+**Trigger:** stage 1 is approved. Exception (2026-12-10): the human director ordered this stage to run in parallel with stage 1.
 
 ## Inputs
 
-- The approved shot list: which characters each ★ scene needs.
+- The approved shot list: which characters each ★ scene needs. Until it exists, use the scene table in `AGENTS.md`.
+- The style, body plan and prompts in `docs/characters/prompts.md`.
 - Public-domain historical photos of Rizal, Paciano and Doña Teodora from Wikimedia Commons. Check and log each file's license in `licenses.csv`.
 
 ## Outputs
@@ -16,9 +17,9 @@
 
 ## Steps
 
-1. Build the base body from simple shapes: low-poly, flat colors, clear joints for rigging (separate shoulders, elbows, hips and knees).
-2. Make each character from the base body. Pepe is a child, about 10. Keep the likeness to the photos: hair, mustache, clothing of the period. Never a caricature.
-3. Render the front, side and back views for each character at low samples.
+1. Build the base body from its prompt: separate rigid parts with the shared part names, each origin at its joint.
+2. Make each character from the base body and its prompt. Pepe is a child, about 10. Keep the likeness to the photos: hair, mustache, clothing of the period. Never a caricature.
+3. Render the front, side and back views for each character with the Workbench engine: flat lighting, outlines on. Show Rizal in both head colors.
 
 ## STOP conditions
 

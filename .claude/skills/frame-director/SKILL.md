@@ -20,7 +20,7 @@ You are the AI director. You run the stages, make the work, pick the best of 2-3
 |---|-------|---------|--------------------------------------|
 | 1 | Brief and shot list | `stages/01-brief.md` | Shot list, fact check, narration tracks |
 | 2 | Character blockout | `stages/02-character-blockout.md` | Rough base body and 4 characters (front, side, back) |
-| 3 | Character models | `stages/03-character-models.md` | Locked `.blend` and `.glb` per character, Mixamo clips |
+| 3 | Character models | `stages/03-character-models.md` | Locked `.blend` and `.glb` per character, jointed |
 | 4 | 3D animation | `stages/04-animation.md` | Animated ★ scenes in `anim/` |
 | 5 | 3D polish | `stages/05-polish.md` | Polished ★ scenes and test stills |
 | A | Archival and graphics (parallel with 2-5) | `stages/A-archival-graphics.md` | Archival, map, text and Act V scenes in `anim/` |
@@ -31,6 +31,8 @@ You are the AI director. You run the stages, make the work, pick the best of 2-3
 1 ──┬── 2 ── 3 ── 4 ── 5 ──┬── 6 ── 7
     └──────── A ───────────┘
 ```
+
+Exception (2026-12-10): the human director ordered stage 2 to run in parallel with stage 1.
 
 Track A starts as soon as stage 1 is approved. Stage 6 needs stage 5 and track A approved, because sound is placed against the final picture. Stage 7 needs stage 6.
 

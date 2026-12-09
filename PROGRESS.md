@@ -1,7 +1,7 @@
 # Progress
 
-**Current stage:** 0: setup and smoke test. Next: stage 1 (shot list and fact check).
-**Last updated:** 2026-12-09
+**Current stage:** 1 (shot list and fact check) and 2 (character blockout), in parallel by the human director's order. The smoke test is still open.
+**Last updated:** 2026-12-10
 
 ## Done
 
@@ -9,6 +9,7 @@
 - 2026-12-09: Chose Blender for elements and three.js for animation.
 - 2026-12-09: Received the script (`script/GEd 103 Semestral Project Script - Option B.pdf`).
 - 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
+- 2026-12-10: Dropped Mixamo: characters are jointed rigid parts. Took the character style from the reference video. Wrote the character prompts (`docs/characters/prompts.md`).
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -33,7 +34,7 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 ## Risks
 
 - **Deadline.** A 7:30 video in two days. The 3D scenes are where time runs out.
-- **Untested tools.** Blender MCP, Mixamo, Remotion and the glTF hand-off are untested here.
+- **Untested tools.** Blender MCP, Remotion and the glTF hand-off are untested here.
 - **8 GB RAM.** Blender and a Remotion render at the same time may be slow. Close one while using the other.
 - **Unaudited skill pack.** Audit each EL4CTEO skill before first use.
 - **Script facts.** The script has at least one contradiction (the passport name). Stage 1 flags; the team fixes.
@@ -45,4 +46,6 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 - [ ] AI disclosure: decide at the stage 7 gate.
 - [ ] Notes on the reference video (team, optional).
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
-- [ ] A free Adobe account for Mixamo (team).
+- [ ] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10).
+- [ ] Public-domain photos of Pepe (as a boy) and Paciano, if the team has any.
+- [ ] Head color for the characters: off-white (reference style) or skin tone. Decide at the stage 2 gate.

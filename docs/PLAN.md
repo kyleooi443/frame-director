@@ -5,7 +5,7 @@ A 7:30 narrative history video about José Rizal for GEd 103 (Option B), due **D
 ## What the video looks like
 
 - **Mostly archival:** old maps, photos, letters, book covers and court records, with slow zooms and pans, animated maps and on-screen text. This follows the script's visual plan.
-- **Plus a few 3D scenes (5-10 seconds each):** simple low-poly characters (Rizal, young Pepe, Paciano, Doña Teodora) in four key moments:
+- **Plus a few 3D scenes (5-10 seconds each):** simple cartoon characters in the reference video's style (Rizal, young Pepe, Paciano, Doña Teodora) in four key moments:
   - Rizal boarding the steamer in 1882
   - Paciano talking to ten-year-old Pepe
   - Rizal writing the Noli in Berlin by candlelight
@@ -17,7 +17,7 @@ A 7:30 narrative history video about José Rizal for GEd 103 (Option B), due **D
 
 | Who | Does |
 |-----|------|
-| **Human director** | Approves every stage. Nothing moves forward without this approval. Does the Mixamo uploads and downloads. |
+| **Human director** | Approves every stage. Nothing moves forward without this approval. |
 | **AI director** (Claude, in this repo) | Fact-checks the script, writes the shot list, builds the 3D characters in Blender, animates and edits in code, renders. Picks the best option and shows the alternatives. |
 | **Teammates** | Send the two voice links. Collect public-domain images and sounds, and log each one in `licenses.csv`. Review previews. |
 
@@ -41,7 +41,7 @@ Every box ends with an approval gate. Track A runs at the same time as stages 2-
 |-------|--------------|--------|------|
 | **1. Brief and shot list** | Fact-check the script. Split it into shots. Generate the narration and re-time the shots to it. | Fact check, shot list, image list, narration audio | Dec 9 night to Dec 10 morning |
 | **2. Character blockout** | Build one base body, then 4 rough characters. Render front, side and back views. | Rough character renders | Dec 10 |
-| **3. Character models** | Finish the models. Rig them and get motion clips from Mixamo. Export for three.js. | Locked characters (`.glb`) | Dec 10 |
+| **3. Character models** | Finish the jointed models. Export for three.js. | Locked characters (`.glb`) | Dec 10 |
 | **A. Archival and graphics** | Collect images. Build the zooms, maps, text cards and Act V mock-ups. | Most of the video's picture | Dec 10, in parallel |
 | **4. 3D animation** | Block, then refine, the 4 character scenes. | Animated 3D scenes | Dec 10 evening |
 | **5. 3D polish** | Lighting, motion blur, details. | Polished 3D scenes | Dec 11, only if time allows |
@@ -73,5 +73,4 @@ The archival track always ships. It is most of the video.
 
 - The two voice links (team).
 - The Google Drive folder `frame-director-media`, shared with the team.
-- A free Adobe account for Mixamo.
 - The AI disclosure, decided at the stage 7 gate.

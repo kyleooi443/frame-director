@@ -4,22 +4,22 @@
 
 ## Inputs
 
-- The locked character `.glb` and clip files from stage 3. Check their hashes against `approvals.jsonl` first.
+- The locked character `.glb` files from stage 3. Check their hashes against `approvals.jsonl` first.
 - The approved shot list and narration timing from stage 1.
 - The 3D scene table in `AGENTS.md`: the ★ scenes first.
 
 ## Outputs
 
-- `anim/src/scenes/`: one component per 3D scene. It places characters, props and camera, and times the clips to the narration. Time comes from `useCurrentFrame()` only.
+- `anim/src/scenes/`: one component per 3D scene. It places characters, props and camera, and times the motions to the narration. Time comes from `useCurrentFrame()` only.
 - Simple props and sets (ship, desk, candle, classroom), made in Blender as `.glb` files in `media/props/`, with low-poly flat colors.
 - `renders/scenes/<scene>/preview/`: preview frames.
 - `renders/scenes/<scene>/contact_sheet.png`: every Nth frame in a grid.
 
 ## Steps
 
-1. **Blocking:** camera, layout and clip start times only. Each scene lasts 5-10 seconds and matches its narration lines.
+1. **Blocking:** camera, layout and motion start times only. Each scene lasts 5-10 seconds and matches its narration lines.
 2. **Blocking check:** show the contact sheets. Wait for the human's OK. Record it in `approvals.jsonl` as stage `4-blocking`.
-3. **Refining:** easing, clip blending, camera smoothing. Make new contact sheets.
+3. **Refining:** easing, motion blending, camera smoothing. Make new contact sheets.
 
 ## STOP conditions
 

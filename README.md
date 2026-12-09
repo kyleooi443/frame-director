@@ -1,6 +1,6 @@
 # frame-director
 
-An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). The script's archival visuals come first, with low-poly 3D characters added in a few scenes. Blender, driven through MCP, makes the characters and props. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
+An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). The script's archival visuals come first, with cartoon 3D characters added in a few scenes. Blender, driven through MCP, makes the characters and props. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
 
 ## Where things are
 
@@ -14,6 +14,7 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 | `approvals.jsonl` | One line per approved artifact: stage, path, sha256, date. |
 | `licenses.csv` | Source and license of every asset and sound we use. |
 | `docs/PLAN.md` | Overview plan for the team: stages, who does what, schedule. Start here. |
+| `docs/characters/prompts.md` | Character style and build prompts. |
 | `docs/RESEARCH.md` | Research on tools and patterns, with links. |
 | `.claude/skills/frame-director/SKILL.md` | The orchestrator: stage order, gate rule, chain rule. |
 | `.claude/skills/frame-director/stages/` | One runbook per stage. |
@@ -25,7 +26,7 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 
 1. Brief and shot list: fact check, then narration
 2. Character blockout (front, side, back)
-3. Character models: low-poly, Mixamo rig, `.glb` export
+3. Character models: jointed cartoon characters, `.glb` export
 4. 3D animation in three.js, blocking first
 5. 3D polish
 6. Sound: real sound effects, human-made music
