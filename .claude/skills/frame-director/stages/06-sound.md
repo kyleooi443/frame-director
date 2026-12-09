@@ -1,47 +1,51 @@
 # Stage 6: Sound
 
-**Trigger:** stage 5 is approved.
+**Trigger:** stage 5 and track A are approved. Teammates may collect and log sounds and music earlier, as soon as stage 1 is approved. Only placement waits.
 
 ## Inputs
 
-- The approved picture: low-sample previews with final timing.
-- The shot list's sound cues.
+- The approved picture: 3D scenes and archival scenes with final timing.
+- The script's sound cues.
+
+## Script cues
+
+| Where | Cue | Kind |
+|-------|-----|------|
+| Opening | Muffled ship horn, passport stamp | Sound effects |
+| Act I | Dry, low acoustic guitar | Music |
+| Act II | Muted cello, slow tempo | Music |
+| Act III | Flatbed printing press | Sound effect |
+| Act IV | Low, tense ambient drone | Music |
+| Act IV | Single rifle volley, then silence | Sound effect |
+| Act V | Calm piano | Music |
+
+The script's piano fade-out belongs to the credits, which the team makes separately.
 
 ## Outputs
 
-- `media/sfx/`: sound files. **Real recordings only.**
-- `licenses.csv`: one row per sound file (source URL, author, license).
+- `media/sfx/` and `media/music/`: the files. Each has a row in `licenses.csv`.
 - `docs/pilot/cues.csv`: one row per cue: shot, time in, time out, file.
 - The cue sheet from `scripts/cue_sheet.py`.
 
-## Tools (not tested yet)
-
-- Freesound through an MCP server. It needs a free account. Every sound has its own license.
-- Clipwing's real-sfx scripts. Read them before running.
-- Our own recordings.
-
 ## Rules
 
-- No generated sound effects. Ever.
-- Log every file before it goes into the edit.
-- CC-BY needs a credit line. An NC license forbids commercial use.
+- Sound effects: real recordings only. Music: human-made only. No generated audio.
+- CC0 or CC-BY only. CC-BY needs a credit in the team's end card.
 
 ## STOP conditions
 
 Stop and ask the human when:
 
-- A file has no source or license.
-- A license is NC and the video might be monetized.
+- A file has no source or license, or the license is NC or ND.
 - A sound might be generated, or its origin is unclear.
-- A tool asks for payment.
+- Music drowns the narration.
 
 ## Checklist
 
-- [ ] List each cue from the shot list.
-- [ ] Find a real recording for each cue. Log it in `licenses.csv`.
-- [ ] Place the cues against the preview. Write `docs/pilot/cues.csv`.
+- [ ] Find each cue on the Freesound website (or a CC0/CC-BY music source). Log it.
+- [ ] Place the cues against the picture. Write `docs/pilot/cues.csv`.
 - [ ] Run `scripts/cue_sheet.py`. It must report no missing licenses.
 
 ## Human gate
 
-Play the preview with sound, or describe each cue if playback is not possible. Show the cue sheet. Ask: "Approve stage 6?" On approval, add the sound files and cue sheet to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.
+Play the preview with sound. Show the cue sheet. Ask: "Approve stage 6?" On approval, add the sound files and cue sheet to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

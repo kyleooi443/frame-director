@@ -1,49 +1,44 @@
-# Stage 3: Character models (Blender)
+# Stage 3: Character models (Blender + Mixamo)
 
 **Trigger:** stage 2 is approved.
 
 ## Inputs
 
-- The approved model sheets: 2-4 views per character, with their hashes in `approvals.jsonl`.
+- The approved blockout `.blend` files, with their hashes in `approvals.jsonl`.
+- The approved shot list: which motions each ★ scene needs (for example walk, sit, talk, write, teach).
 
 ## Outputs
 
-- `media/characters/<name>/<name>_rig.blend`: cleaned, textured, rigged mesh.
-- `media/characters/<name>/<name>.glb`: the same character exported for three.js.
-- `renders/characters/<name>/`: a turnaround still and a test-pose still.
-- Once approved, the `.blend` and the `.glb` are both **locked**.
+Per character, in `media/characters/<name>/`:
 
-## Tools (not tested yet)
+- `<name>_rig.blend`: the finished, rigged model. **Locked** once approved.
+- `<name>.glb`: the same model exported for three.js. **Locked** once approved.
+- `<name>_clips.glb`: the Mixamo motion clips the shots need, with clear names.
+- `test_pose.png`: a still of the `.glb` loaded in three.js, posed.
 
-- Image-to-3D: Hunyuan3D (open weights; needs a strong GPU locally), or Tripo, Meshy or Rodin (commercial; check for a free tier and its license first). Feed 2-4 views for consistency.
-- Clean-up in Blender through MCP. The installed skill pack has `blender-asset-qa`, `blender-retopology-uv` and `blender-export-pipelines`.
-- Rig: Rigify (built into Blender) or Mixamo (free; reportedly no API, so upload and download are manual). The skill pack has `blender-character-rigging`.
-- Never call the Blender MCP `generate_3d` tool without asking. It may cost credits.
+## Steps
+
+1. Finish each model: clean shapes, flat-color Principled BSDF materials, origin at the feet, scale and rotation applied. Run asset QA (skill `blender-asset-qa`).
+2. Export the model as FBX for Mixamo. **A human** uploads it to Mixamo's auto-rigger, places the markers and downloads the rigged FBX. Mixamo needs a free Adobe account; check its terms before first use.
+3. **A human** downloads the motion clips from Mixamo for the same character.
+4. Import the rig and clips into Blender. Name each clip. Export `<name>.glb` and `<name>_clips.glb`.
+5. Load both in three.js. Pose the character and check that the clips play.
 
 ## STOP conditions
 
 Stop and ask the human when:
 
-- A generation would cost money or credits.
 - The mesh fails QA: non-manifold geometry, flipped normals, floating parts or unapplied scale.
-- The rig deforms badly in the test pose: elbows, knees, shoulders or neck.
-- The model does not match the approved sheet.
-- A material uses procedural nodes that will not export (bake them first).
-- The `.glb` does not load in three.js, or looks different from Blender.
-- The MCP's first command fails twice in a row.
+- Mixamo cannot rig the mesh (for example, the arms are not clearly separated from the body).
+- The rig deforms badly at the elbows, knees, shoulders or neck.
+- The `.glb` does not load in three.js, looks different from Blender, or a clip does not play.
 
 ## Checklist
 
 - [ ] Save the `.blend` before running any MCP code.
-- [ ] One character at a time.
-- [ ] Generate the mesh from the approved views. Import it into Blender.
-- [ ] Clean up: scale, origin at the feet, normals, decimate if heavy. Run asset QA.
-- [ ] Textures: Principled BSDF with image textures only.
-- [ ] Rig and skin. Pose the character (arms up, knees bent, head turned).
-- [ ] Render a turnaround still and a test-pose still at low samples.
-- [ ] Export the `.glb` (see `AGENTS.md` section 7). Check that it loads in three.js.
-- [ ] Log the source and license of every generated or downloaded file in `licenses.csv`.
+- [ ] One character at a time. Start with Rizal: he is in every ★ scene.
+- [ ] Log Mixamo as the source of the rig and clips in `licenses.csv`.
 
 ## Human gate
 
-Show the turnaround and test-pose stills, plus a still of the `.glb` loaded in three.js. Ask: "Approve stage 3?" On approval, add each `<name>_rig.blend` and `<name>.glb` to `approvals.jsonl`. From then on both files are locked: never regenerate them per shot. Any change needs a new approval. Update `PROGRESS.md`, then commit and push.
+Show each character's test pose and a contact sheet of one clip playing. Ask: "Approve stage 3?" On approval, add each `<name>_rig.blend`, `<name>.glb` and `<name>_clips.glb` to `approvals.jsonl`. From then on the model files are locked: never regenerate them per shot. Any change needs a new approval. Update `PROGRESS.md`, then commit and push.

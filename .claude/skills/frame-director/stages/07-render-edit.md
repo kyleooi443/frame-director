@@ -1,33 +1,25 @@
-# Stage 7: Render, edit, export
+# Stage 7: Edit, render, export (Remotion)
 
 **Trigger:** stage 6 is approved.
 
 ## Inputs
 
-- The approved polished shots (stage 5).
-- The approved sound, cue sheet and licenses (stage 6).
+- The approved 3D scenes (stage 5) and archival scenes (track A).
+- The approved narration (stage 1), sound and music (stage 6).
 
 ## Outputs
 
-- `renders/shots/shot<NNN>/final/`: full-quality frames, rendered frame by frame from three.js.
-- The `scripts/render_check.py` report for each shot.
-- Maps and titles.
-- The edit project, and the final video in `renders/final/`.
-- `docs/pilot/credits.md`: credits for every CC-BY asset and sound, from `licenses.csv`.
-
-## Tools (not tested yet)
-
-- Render: Remotion with `@remotion/three` (proposed; not installed). Never screen-record the browser: frames drop.
-- Maps and titles: Remotion, in the same project. After Effects is out: it is paid.
-- Edit: DaVinci Resolve (free version). Whether its MCPs work with the free version is unverified. Test first.
+- `anim/src/Video.tsx`: the full timeline: title card, Acts I-V, narration, sound effects, music and captions. It ends at the end of Act V (about 7:30). The team's end card is added separately.
+- `renders/final/the-accidental-radical.mp4`: 1920x1080, 30 fps.
+- The `scripts/render_check.py` report.
 
 ## Order of work
 
-1. Test stills, then previews, then the full render. Never skip ahead.
-2. Run `scripts/render_check.py` on every shot.
-3. Make the maps and titles.
-4. Edit picture, narration and sound together.
-5. Export.
+1. Assemble the timeline in story order.
+2. Captions: the narration text, burned in, timed to the audio.
+3. Test stills of key frames, then a low-quality preview of the whole video, then the full render. Never skip ahead.
+4. Run `scripts/render_check.py`.
+5. The human director watches the whole video once from start to end.
 
 ## STOP conditions
 
@@ -36,17 +28,8 @@ Stop and ask the human when:
 - `render_check.py` reports missing, black or wrong-size frames.
 - Two renders of the same frame look different.
 - An asset or sound has no row in `licenses.csv`.
-- The credits are missing.
-- Someone wants to publish while the AI disclosure decision is still open. Export is fine. Publishing is blocked.
-
-## Checklist
-
-- [ ] Full render only after the test stills and previews are approved.
-- [ ] Run the render check on every shot.
-- [ ] Maps and titles match the team's description of the reference.
-- [ ] Write the credits from `licenses.csv`.
-- [ ] Export, then watch the whole video once from start to end.
+- The AI disclosure decision is still open. It must be decided at this gate.
 
 ## Human gate
 
-Show the final video, the render check reports and the credits. Ask: "Approve stage 7?" On approval, add the final video to `approvals.jsonl`, update `PROGRESS.md`, then commit and push. Publishing is a separate decision for the human.
+Show the final video and the render check report. Get the AI disclosure decision. Ask: "Approve stage 7?" On approval, add the final MP4 to `approvals.jsonl`, update `PROGRESS.md`, then commit and push. Delivery (Google Drive or unlisted YouTube, per the script) is the human's step.
