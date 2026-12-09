@@ -4,7 +4,7 @@ Every AI agent working in this repo reads this file first. Then it reads `PROGRE
 
 ## 1. Goal
 
-Make "The Accidental Radical", a 7:30 narrative history video about José Rizal for GEd 103 (Life and Works of Rizal), Option B. **Blender makes the elements. three.js and Remotion animate, edit and render.**
+Make "The Accidental Radical", a 7:30 narrative history video about José Rizal for GEd 103 (Life and Works of Rizal), Option B. **The characters are 2D drawings made in code, standing in 3D scenes. Blender makes solid props and sets when a scene needs them. three.js and Remotion animate, edit and render.**
 
 - **Script:** `script/GEd 103 Semestral Project Script - Option B.pdf`. Follow it in full. It is the team's final text: agents flag problems, never rewrite it.
 - **Quality bar:** "The Gulf Wars [No AI]" by the Historically channel: https://www.youtube.com/watch?v=W-ESFApYxvA. Agents cannot watch it. On 2026-12-10 the AI director saw four frames of it; the character style taken from them is in `docs/characters/prompts.md`. The team may send notes on what to match.
@@ -18,8 +18,8 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
 | Format | 1920x1080, 30 fps, MP4 |
 | Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
-| 3D characters | Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
-| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Cartoon style after the reference video (`docs/characters/prompts.md`): big round heads with dot eyes, likeness from hair, mustache and clothes, flat colors, dark outlines. Jointed rigid parts, all built from one shared base body. Anyone else is a still silhouette. |
+| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
+| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). Anyone else is a silhouette or a simple drawn figure. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
@@ -50,8 +50,8 @@ If the schedule slips, cut the 3D scenes first, starting with the optional ones.
 The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI director. It runs the stages, picks among options and shows the alternatives at the gate. The human director (the repo owner) is the only one who approves a gate.
 
 1. **Brief and shot list:** script to shot list, fact check, then the narration tracks.
-2. **Character blockout:** base body plus the 4 characters, rough, rendered front, side and back.
-3. **Character models:** finished jointed models (rigid parts that turn at the joints), `.glb` export. No Mixamo (decided 2026-12-10).
+2. **Character design:** the 4 drawn characters, shown front, side and back.
+3. **Character poses:** the extra drawings and poses the scenes need, such as sitting and writing.
 4. **3D animation:** the ★ scenes in three.js, blocking first.
 5. **3D polish:** lighting, motion blur, details on those scenes.
 6. **Sound:** sound effects and music.
@@ -76,23 +76,30 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 7. Stop at every gate. Do not advance without explicit human approval.
 8. When something fails, add a dated rule to `lessons.md`.
 
-## 5. Working with Blender through MCP (stages 2, 3, 5)
+## 5. Working with Blender through MCP (props and sets)
 
-- Blender makes elements only: characters, props, environments.
+- Blender makes solid props and sets only. The characters are drawn in code (section 6).
 - Only one Blender MCP instance can run at a time.
 - Save the `.blend` before running MCP code: it runs arbitrary Python in Blender.
 - The first command after connecting sometimes errors. Retry once. If it fails again, stop and report.
-- It cannot sculpt. Build the low-poly characters from simple shapes.
+- It cannot sculpt. Build props from simple shapes.
 
-## 6. Exporting from Blender to three.js (glTF)
+## 6. Characters and props in three.js
+
+**Characters (drawn)**
+
+- Each character is a file in `anim/src/characters/`. `Figure.tsx` holds the shared joints: head, shoulders, elbows, hips, knees. `ink.tsx` holds the shared lines, shading, face and filters.
+- `Cutout` in `anim/src/look/Drawing.tsx` places a character in a three.js scene. It takes a view (`front`, `side`, `back`) and a `pose`: angles in degrees, computed from the frame number.
+- Keep the camera within about 20 degrees of straight on. The drawings are flat and look thin from the side.
+- Never change an approved character file without a new approval.
+
+**Props (Blender, glTF)**
 
 - Export `.glb` files only.
 - Materials: Principled BSDF with flat colors or image textures. Procedural node setups do not survive export: bake them first.
-- Apply scale and rotation before export. Put each character's origin at its feet.
-- No rig, no skinning, no Mixamo. Each body part is a separate object with its origin at its joint, parented in the chain in `docs/characters/prompts.md` section 2. Keep those part names: three.js finds the joints by name.
+- Apply scale and rotation before export. Put each prop's origin where it touches the floor.
 - Motions are code in `anim/`, one named function per motion, such as `walk`, `write`, `idle`.
-- Never change a locked character file.
-- Before approval, check that each `.glb` loads in three.js and every joint turns at the right point.
+- Before approval, check that each `.glb` loads in three.js.
 
 ## 7. Working with three.js and Remotion (stages 4, 5, 7, track A)
 
@@ -152,9 +159,9 @@ Load a skill with the Skill tool before the task it covers. Names are written `p
 
 | Skill | When |
 |-------|------|
-| `blender-agent-skills:blender-core` | First, for any Blender or MCP task (stages 2, 3, 5). |
-| `blender-agent-skills:blender-asset-qa` | Before showing any model at a gate (stages 2, 3). |
-| `blender-agent-skills:blender-export-pipelines` | Exporting `.glb` files for three.js (stage 3). |
+| `blender-agent-skills:blender-core` | First, for any Blender or MCP task. |
+| `blender-agent-skills:blender-asset-qa` | Before showing any Blender prop at a gate. |
+| `blender-agent-skills:blender-export-pipelines` | Exporting `.glb` props for three.js. |
 | `ponytail:ponytail-review` | Reviewing code in `anim/` and `scripts/` before a gate. |
 | `superpowers:systematic-debugging` | When a render, export or MCP call fails. |
 | `superpowers:verification-before-completion` | Before saying that anything is done or ready for a gate. |

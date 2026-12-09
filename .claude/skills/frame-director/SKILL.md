@@ -1,6 +1,6 @@
 ---
 name: frame-director
-description: AI director for "The Accidental Radical" video pipeline. Use when starting, resuming or advancing a stage (brief and shot list, character blockout, character models, 3D animation, 3D polish, sound, edit and render) or track A (archival and graphics). Runs the stages in order and never advances without explicit human approval.
+description: AI director for "The Accidental Radical" video pipeline. Use when starting, resuming or advancing a stage (brief and shot list, character design, character poses, 3D animation, 3D polish, sound, edit and render) or track A (archival and graphics). Runs the stages in order and never advances without explicit human approval.
 ---
 
 # frame-director (AI director)
@@ -19,8 +19,8 @@ You are the AI director. You run the stages, make the work, pick the best of 2-3
 | # | Stage | Runbook | Approved output (input of the next) |
 |---|-------|---------|--------------------------------------|
 | 1 | Brief and shot list | `stages/01-brief.md` | Shot list, fact check, narration tracks |
-| 2 | Character blockout | `stages/02-character-blockout.md` | Rough base body and 4 characters (front, side, back) |
-| 3 | Character models | `stages/03-character-models.md` | Locked `.blend` and `.glb` per character, jointed |
+| 2 | Character design | `stages/02-character-blockout.md` | The 4 drawn characters (front, side, back) |
+| 3 | Character poses | `stages/03-character-models.md` | Locked character drawings with every pose the scenes need |
 | 4 | 3D animation | `stages/04-animation.md` | Animated ★ scenes in `anim/` |
 | 5 | 3D polish | `stages/05-polish.md` | Polished ★ scenes and test stills |
 | A | Archival and graphics (parallel with 2-5) | `stages/A-archival-graphics.md` | Archival, map, text and Act V scenes in `anim/` |
@@ -56,7 +56,7 @@ The approved output of a stage is the input of the next one.
 After the human approves, add one line per approved file to `approvals.jsonl`:
 
 ```json
-{"stage": "2-character-blockout", "artifact": "media/characters/rizal/blockout_front.png", "sha256": "<hash>", "date": "2026-12-09"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Rizal.tsx", "sha256": "<hash>", "date": "2026-12-09"}
 ```
 
 Get the hash the same way on Mac and Windows (use `python` or `py` if `python3` is not found):

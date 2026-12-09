@@ -4,14 +4,14 @@
 
 ## Inputs
 
-- The locked character `.glb` files from stage 3. Check their hashes against `approvals.jsonl` first.
+- The locked character files from stage 3 (`anim/src/characters/`). Check their hashes against `approvals.jsonl` first.
 - The approved shot list and narration timing from stage 1.
 - The 3D scene table in `AGENTS.md`: the ★ scenes first.
 
 ## Outputs
 
 - `anim/src/scenes/`: one component per 3D scene. It places characters, props and camera, and times the motions to the narration. Time comes from `useCurrentFrame()` only.
-- Simple props and sets (ship, desk, candle, classroom), made in Blender as `.glb` files in `media/props/`, with low-poly flat colors.
+- Simple props and sets (ship, desk, candle, classroom), drawn with `Drawing`, built from simple three.js boxes, or made in Blender as `.glb` files in `media/props/`. Flat colors and dark outlines.
 - `renders/scenes/<scene>/preview/`: preview frames.
 - `renders/scenes/<scene>/contact_sheet.png`: every Nth frame in a grid.
 

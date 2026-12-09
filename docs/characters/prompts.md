@@ -1,8 +1,8 @@
 # Character prompts (stage 2)
 
-The build prompts for the base body and the four characters. Each prompt follows the prompt rules in `AGENTS.md` section 8: subject, action, environment, camera, lighting, style. One object at a time.
+The prompts for the four characters. Each prompt follows the prompt rules in `AGENTS.md` section 8: subject, action, environment, camera, lighting, style. One object at a time.
 
-The AI director builds the characters in Blender from these prompts, through the Blender MCP. They can also be pasted into any other tool. Results are shown at the stage 2 gate.
+The AI director draws the characters in code from these prompts. Results are shown at the stage 2 gate.
 
 ## 1. Style, from the reference video
 
@@ -19,48 +19,35 @@ What the four frames show:
 - Thick, dark, slightly uneven outlines; flat colors; halftone dots for shading.
 - Backgrounds are warm, worn paper, maps and photo collages on a cork board. One frame is a realistic painting instead.
 
-How we make that style in 3D. Updated 2026-12-10 to follow the human director's Rizal prompt (section 3.2):
+How we make that style (changed 2026-12-10: the human director chose 2D drawings placed in 3D scenes):
 
-| 2D style | Our 3D version |
-|----------|----------------|
-| Big round head | An egg-shaped head, about half the character's height. Narrow small torso, short limbs. |
-| Dot eyes | Two short dark dashes, half-lidded and calm. No brows, no nose, no mouth. |
-| Likeness from hair | Hair and mustache are separate low-poly shapes, sized to match the photos. |
-| Mitten hands | Off-white, slightly flattened spheres. No fingers. |
-| Flat color | One flat color per part. Principled BSDF, no textures. |
-| Thick outline | In three.js (`anim/src/look/ink.ts`): a thick, slightly uneven dark brown-black outline on every part, thinner on interior lines. |
-| Shading | Flat colors, a soft lavender-grey gradient on the shadow side (lower left), a soft warm rim light upper right, and a subtle paper grain (`anim/src/look/PaperGrain.tsx`). |
+| Reference style | Ours |
+|-----------------|------|
+| Flat 2D figures | Vector drawings in code (`anim/src/characters/`), placed on flat planes in a three.js scene (`anim/src/look/Drawing.tsx`). The camera moves, so near and far things shift like real depth. |
+| Thick, uneven outlines | Every part has a dark brown-black outline, heavier at the lower left. A filter with a fixed seed bends the lines a little, like hand inking. |
+| Shading | Flat color, a soft dark gradient at the lower left, a light edge at the upper right, lavender-grey on the lower face. |
+| Likeness from hair and clothes | Drawn from the photos below. |
 
 **Head color:** off-white for all four, as in the reference and the human director's Rizal prompt (2026-12-10).
 
 **Respect rule.** Calm faces, normal proportions for the style, and no exaggerated features. The style simplifies; it never mocks (`AGENTS.md` section 2).
 
-## 2. Body plan: jointed, no rig (decided 2026-12-10)
+## 2. The puppet
 
-Characters are built from separate rigid parts, like a wooden puppet. Each part is its own object, with its origin at the joint it turns around. three.js animates by rotating these parts from the frame number. There is no Mixamo, no skinning and no armature.
+All four characters share one puppet, `Figure.tsx`, so one motion works for all of them.
 
-All four characters use the same part names, so one animation script works for all of them:
-
-```
-root (empty, at the feet; the origin of the whole character)
-└── hips
-    ├── torso
-    │   ├── head            (+ hair, eyes, mustache as children of head)
-    │   ├── upper_arm_L ── forearm_L ── hand_L
-    │   └── upper_arm_R ── forearm_R ── hand_R
-    ├── thigh_L ── shin_L ── foot_L
-    └── thigh_R ── shin_R ── foot_R
-```
-
-- `_L` is the character's own left.
-- Origins: `hips` at the hip center, `torso` at the waist, `head` at the base of the neck, `upper_arm` at the shoulder, `forearm` at the elbow, `hand` at the wrist, `thigh` at the hip joint, `shin` at the knee, `foot` at the ankle.
-- Each part is rounded at its joint end, so it still looks closed when it rotates.
-- Clothes are shaped into the parts themselves. Example: Rizal's coat sleeve is the arm part. Long coats and skirts hang from `hips`.
-- Units are meters. Blender's front is -Y, and up is +Z.
+- **Views:** front, side (his or her left side) and back. The side view can be mirrored.
+- **Joints:** head, and for each arm and leg a shoulder or hip and an elbow or knee. A sleeve or trouser leg bends smoothly, with no gap. Angles are in degrees. Positive means outward from the front, and forward from the side.
+- **Size:** an adult is 960 drawing units, which is 1.61 m in the scene. Paciano is 1.02 of that, Teodora 0.93, Pepe 0.74 with a bigger head.
+- **Blink:** every face can close its eyes.
 
 ## 3. Prompts
 
+The prompts were first written for 3D models. The drawn versions follow the same designs. Where they differ, the second Rizal prompt in section 3.2 sets the style for all four.
+
 ### 3.1 Base body (shared)
+
+No longer used: the drawn puppet in section 2 replaced it. Kept for the record.
 
 ```
 Subject: a neutral cartoon base body, about 1.55 m tall, built as separate rigid low-poly parts named as in the body plan. An egg-shaped head about half the total height. A narrow small torso. Short rounded arms and legs, each split at the elbow and knee. Round mitten hands. Rounded box feet. Every part's origin sits at the joint it turns around.
@@ -116,13 +103,7 @@ Finish: clean edges, very subtle paper grain.
 Consistency: identical proportions, colours and outline thickness in every view.
 ```
 
-Render the sheet from `anim/`:
-
-```
-npx remotion still RizalSheet ../renders/characters/rizal_2d_sheet.png
-```
-
-Open decision for the human director: whether all characters in the video become 2D drawings like this one, or stay 3D.
+**Later the same day** the human director asked for better hair and a closer likeness. From the photo: hair parted on his left, a tall wave falling over the forehead, short sides with the ears showing, straight low brows, a thin short mustache, a high stand-up collar, and lapels edged with braid. This replaces the bowl-shaped hair, the hair at jaw level, the loose strands at the part and the thick mustache in the prompt above.
 
 ### 3.3 Pepe (José as a boy, about 10, Act I)
 
@@ -169,37 +150,17 @@ Style: flat-colored cartoon after the style section. Off-white head and hands wi
 
 ## 4. Colors
 
-| Part | Color |
-|------|-------|
-| Head and hands | `#EDE8DD` off-white |
-| Eyes, outline | `#1E1612` dark brown-black |
-| Hair, mustache | `#1F1915` near-black |
-| Hair highlight bands | `#4A403A` |
-| Rizal suit (coat, trousers) | `#4A3A2F` dark brown |
-| Rizal lapel edges | `#6A5544` |
-| Rizal waistcoat | `#8C7B5B` khaki |
-| Shirts, collar, cuffs, shawl | `#EDE4CF` cream |
-| Tie, shoes | `#2E2B2F` charcoal |
-| Paciano trousers | `#3A3633` dark gray |
-| Pepe trousers | `#4A3A2C` dark brown |
-| Teodora blouse | `#5A3E2E` dark brown |
-| Teodora skirt | `#3B2F2A` dark brown-gray |
+The colors are at the top of each character's file. The photos are black and white, so every color is a choice, not a fact.
 
-The photos are black and white, so every color is a choice, not a fact.
-
-## 5. Build
-
-`scripts/blender/build_character.py` builds each character from these prompts, headless, and renders the three views with the Workbench engine (flat light, outlines). From the repo root:
+## 5. Render
 
 ```
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/blender/build_character.py -- --name rizal
+cd anim
+npx remotion still DrawnSheet ../renders/characters/rizal_2d_sheet.png --props='{"name":"rizal"}'
+npx remotion render DepthTest ../renders/tests/depth_test.mp4
 ```
 
-Outputs go to `media/characters/<name>/` (not in git): `<name>_blockout.blend`, `<name>_blockout.glb` and Workbench views. The final look is rendered in three.js by the `CharacterSheet` composition:
-
-```
-cd anim && npx remotion still CharacterSheet ../renders/characters/rizal_sheet.png --props='{"name":"rizal"}'
-```
+The names are `rizal`, `pepe`, `paciano` and `teodora`.
 
 ## 6. Open flags for the team
 

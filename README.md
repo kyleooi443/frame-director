@@ -1,6 +1,6 @@
 # frame-director
 
-An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). The script's archival visuals come first, with cartoon 3D characters added in a few scenes. Blender, driven through MCP, makes the characters and props. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
+An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). The script's archival visuals come first, with drawn 2D characters standing in 3D scenes at a few key moments. The characters are drawn in code. Blender, driven through MCP, makes solid props when needed. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
 
 ## Where things are
 
@@ -26,7 +26,7 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 
 1. Brief and shot list: fact check, then narration
 2. Character blockout (front, side, back)
-3. Character models: jointed cartoon characters, `.glb` export
+3. Character poses: the extra drawings each scene needs
 4. 3D animation in three.js, blocking first
 5. 3D polish
 6. Sound: real sound effects, human-made music

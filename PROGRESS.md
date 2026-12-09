@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** 2 (character blockout) is at its gate. Stage 1 (shot list and fact check) runs in parallel, by the human director's order.
+**Current stage:** two gates are open. Gate 1a: fact check, shot list and image list (`docs/pilot/`). Gate 2: the four drawn characters.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -11,6 +11,8 @@
 - 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
 - 2026-12-10: Dropped Mixamo: characters are jointed rigid parts. Took the character style from the reference video. Wrote the character prompts (`docs/characters/prompts.md`).
 - 2026-12-10: Smoke test passed. Stage 2 blockout built: base body and 4 characters, in both head colors, with asset QA passing.
+- 2026-12-10: The human director chose 2D drawings in 3D scenes. Drew all four characters on one shared puppet and tested them in a 3D room (`DepthTest`). The Blender characters and their code are no longer used; they are deleted after gate 2.
+- 2026-12-10: Stage 1 written: fact check, shot list (52 shots), image list.
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -35,10 +37,10 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 ## Risks
 
 - **Deadline.** A 7:30 video in two days. The 3D scenes are where time runs out.
-- **Untested tools.** Blender MCP, Remotion and the glTF hand-off are untested here.
+- **Untested poses.** Standing, arm and blink poses work. Sitting, walking and writing are not drawn yet.
 - **8 GB RAM.** Blender and a Remotion render at the same time may be slow. Close one while using the other.
 - **Unaudited skill pack.** Audit each EL4CTEO skill before first use.
-- **Script facts.** The script has at least one contradiction (the passport name). Stage 1 flags; the team fixes.
+- **Script facts.** Three claims are contradicted by the sources (`docs/pilot/factcheck.md`). Stage 1 flags; the team fixes.
 - **Public repo.** Keep keys and private files out of git.
 
 ## Open items
@@ -49,5 +51,8 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
 - [x] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10). Done 2026-12-10: add-on 2.3, protocol 19.
 - [ ] Public-domain photos of Pepe (as a boy) and Paciano, if the team has any.
-- [ ] 2D or 3D characters: the human director's second Rizal prompt asks for flat 2D. Rizal is drawn in 2D (`anim/src/characters/Rizal.tsx`); the other three exist only in 3D. The human director decides.
+- [x] 2D or 3D characters: 2D drawings in 3D scenes (2026-12-10).
+- [ ] Fact flags 1, 2 and 3 in `docs/pilot/factcheck.md`: the team decides before the voices are recorded.
+- [ ] Section name for the title card.
+- [ ] OECD averages for the PISA chart: a person must open the OECD page, because it blocks the AI.
 - [x] Head color: off-white for all four (2026-12-10, from the human director's Rizal prompt).

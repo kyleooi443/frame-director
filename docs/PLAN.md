@@ -5,7 +5,7 @@ A 7:30 narrative history video about José Rizal for GEd 103 (Option B), due **D
 ## What the video looks like
 
 - **Mostly archival:** old maps, photos, letters, book covers and court records, with slow zooms and pans, animated maps and on-screen text. This follows the script's visual plan.
-- **Plus a few 3D scenes (5-10 seconds each):** simple cartoon characters in the reference video's style (Rizal, young Pepe, Paciano, Doña Teodora) in four key moments:
+- **Plus a few character scenes (5-10 seconds each):** drawn 2D characters in the reference video's style, standing in 3D sets with a moving camera (Rizal, young Pepe, Paciano, Doña Teodora) in four key moments:
   - Rizal boarding the steamer in 1882
   - Paciano talking to ten-year-old Pepe
   - Rizal writing the Noli in Berlin by candlelight
@@ -18,15 +18,15 @@ A 7:30 narrative history video about José Rizal for GEd 103 (Option B), due **D
 | Who | Does |
 |-----|------|
 | **Human director** | Approves every stage. Nothing moves forward without this approval. |
-| **AI director** (Claude, in this repo) | Fact-checks the script, writes the shot list, builds the 3D characters in Blender, animates and edits in code, renders. Picks the best option and shows the alternatives. |
+| **AI director** (Claude, in this repo) | Fact-checks the script, writes the shot list, draws the characters, animates and edits in code, renders. Picks the best option and shows the alternatives. |
 | **Teammates** | Send the two voice links. Collect public-domain images and sounds, and log each one in `licenses.csv`. Review previews. |
 
 ## How it's made
 
 ```mermaid
 flowchart LR
-  S1[1 Brief and shot list] --> S2[2 Character blockout]
-  S2 --> S3[3 Character models]
+  S1[1 Brief and shot list] --> S2[2 Character design]
+  S2 --> S3[3 Character poses]
   S3 --> S4[4 3D animation]
   S4 --> S5[5 3D polish]
   S1 --> A[A Archival and graphics]
@@ -40,15 +40,15 @@ Every box ends with an approval gate. Track A runs at the same time as stages 2-
 | Stage | What happens | Output | When |
 |-------|--------------|--------|------|
 | **1. Brief and shot list** | Fact-check the script. Split it into shots. Generate the narration and re-time the shots to it. | Fact check, shot list, image list, narration audio | Dec 9 night to Dec 10 morning |
-| **2. Character blockout** | Build one base body, then 4 rough characters. Render front, side and back views. | Rough character renders | Dec 10 |
-| **3. Character models** | Finish the jointed models. Export for three.js. | Locked characters (`.glb`) | Dec 10 |
+| **2. Character design** | Draw the 4 characters on one shared puppet. Show front, side and back views. | Character sheets | Dec 10 |
+| **3. Character poses** | Draw the extra poses the scenes need, such as sitting and writing. | Approved characters | Dec 10 |
 | **A. Archival and graphics** | Collect images. Build the zooms, maps, text cards and Act V mock-ups. | Most of the video's picture | Dec 10, in parallel |
 | **4. 3D animation** | Block, then refine, the 4 character scenes. | Animated 3D scenes | Dec 10 evening |
 | **5. 3D polish** | Lighting, motion blur, details. | Polished 3D scenes | Dec 11, only if time allows |
 | **6. Sound** | Place the sound effects and music. Check every license. | Cue sheet, sound files | Dec 11 |
 | **7. Edit, render, export** | Assemble everything with captions. Render and check. Decide the AI disclosure. | Final MP4 (1080p, 30 fps) | Dec 11 |
 
-## Stage 1 in detail (next up)
+## Stage 1 in detail
 
 1. **Fact check.** The AI lists every factual claim in the script and finds a source for each. Claims with no source, or that contradict each other, are flagged for the team. The AI does not rewrite the script. One flag already: the opening shows a passport reading "Jose Mercado", but the narration says the passport was "under 'Rizal'".
 2. **Shot list.** The AI splits each act into shots. For each shot it records the narration lines covered, the visual (archival image, map, text or 3D scene), the images to collect, and the sound and music cues.
