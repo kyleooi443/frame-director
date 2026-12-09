@@ -158,4 +158,6 @@ Load a skill with the Skill tool before the task it covers. Names are written `p
 | `superpowers:systematic-debugging` | When a render, export or MCP call fails. |
 | `superpowers:verification-before-completion` | Before saying that anything is done or ready for a gate. |
 
+**Other skills** may be used alongside these whenever they fit the task, except the ones below.
+
 **Do not use** the HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`). They build videos in HyperFrames; we use Remotion. `media-use` also makes AI sound and music, which this project forbids.
