@@ -17,7 +17,8 @@ renders/
 blendcache_*/
 cache/
 
-# Python and OS clutter
+# Node, Python and OS clutter
+node_modules/
 __pycache__/
 .venv/
 .DS_Store

@@ -48,6 +48,20 @@ Research from December 2026. Unless the section "Verified on our machines" says 
 - Remotion agent skills: https://www.remotion.dev/docs/agents/skills
 - DaVinci Resolve MCPs. Listings disagree on whether the free version of Resolve works. Test first.
 
+## Blender for elements, three.js for animation (chosen 2026-12-09)
+
+These notes come from general knowledge of the tools. We have not tested them.
+
+- Blender's glTF exporter writes `.glb` files with meshes, materials (Principled BSDF with image textures), skinning, shape keys (as morph targets) and actions (as named animations).
+- three.js loads them with `GLTFLoader` and plays the animations with `AnimationMixer`.
+- Animation tracks bind to bones by name. A clip from another file plays only if the bone names match.
+- Remotion's `@remotion/three` package renders three.js (React Three Fiber) scenes frame by frame to video. Check Remotion's license terms for our team.
+- Alternative renderer: HyperFrames (HTML rendered to video). Its skills are installed in Claude Code on the first Mac. We have not evaluated it.
+- Trade-offs:
+  - three.js renders in real time. It has no path tracing like Blender's Cycles, so soft light and shadows take more work.
+  - Motion blur needs post-processing.
+  - Character acting still has to be made in Blender or come from Mixamo. three.js only plays the clips back.
+
 ## Sound
 
 - Freesound MCP servers.
@@ -88,6 +102,7 @@ These notes are not verified. Check each one before relying on it.
 - This server's tools include `execute_blender_code`, `get_scene_info`, `look`, `search_assets`, `import_asset`, `generate_3d`, `generate_image`, `generate_video`, `generate_gaussian_world` and `disable_telemetry`. Its own instructions say generation may cost money or credits.
 - The EL4CTEO/blender-skills pack v1.3.3 is installed as the Claude Code plugin `blender-agent-skills`. It was not audited before install. Some of its skills mention Blender 5.3.
 - ffmpeg at `/opt/homebrew/bin/ffmpeg`. Python 3.15.2. Pillow is not installed.
+- Node.js v26.13.0, npm 11.20.0.
 - The GitHub repo `kyleooi443/frame-director` exists and is public (the API answers without login). It has no branches.
 
 ### Windows

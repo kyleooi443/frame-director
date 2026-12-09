@@ -7,6 +7,7 @@
 
 - 2026-12-09: Answered the open questions (see `AGENTS.md` section 2).
 - 2026-12-09: Created the repo scaffold and committed it locally.
+- 2026-12-09: Chose Blender for elements and three.js for animation. Updated `AGENTS.md`, the skill and the stage runbooks.
 
 ## Next
 
@@ -21,6 +22,7 @@
 - **Deadline.** The pilot is due 2026-12-11, two days after setup. Seven gated stages, on tools nobody has tested yet, with free tools only, is very tight. The team needs to decide what to cut. Possible cuts: fewer shots, one character, or more maps and titles in place of character animation.
 - **Untested tools.** Every tool in `docs/RESEARCH.md` is untested by us.
 - **Unaudited skill pack.** EL4CTEO/blender-skills was installed before anyone read it. Some of its skills mention Blender 5.3, and this Mac runs 5.2.0.
+- **Render quality.** three.js renders in real time. Lighting and motion blur will be weaker than Blender's Cycles unless post-processing closes the gap.
 - **Public repo.** The GitHub repo is public. Keep keys and private files out of git.
 
 ## Open questions
@@ -33,4 +35,7 @@
 - [ ] Blender connector: keep ahujasid's MCP (already configured) or try the official Blender Lab connector? Only one can run at a time.
 - [ ] Skill pack: keep EL4CTEO/blender-skills (already installed) or switch to roble3/cc-blender-skill? Pick one, not both.
 - [ ] Will the video be monetized? This decides whether NC-licensed sounds can be used.
+- [ ] Approve creating `anim/` and installing three.js and Remotion (`@remotion/three`) with npm. This is an install.
+- [ ] Remotion license: confirm the team qualifies for the free license.
+- [ ] Frame rate and resolution for the pilot (for example 24 or 30 fps, 1920x1080).
 - [ ] Does the team want the frame-director skill loaded by Claude Code automatically? Claude Code loads project skills from `.claude/skills/`, not `skills/`.

@@ -20,9 +20,9 @@ Status: skeleton. The stage runbooks in `stages/` say what each stage needs. The
 |---|-------|---------|--------------------------------------------|
 | 1 | Brief and shot list | `stages/01-brief.md` | Brief, script and shot list |
 | 2 | Character mockups | `stages/02-character-sheets.md` | Model sheet per character (front, side, back) |
-| 3 | Character models | `stages/03-character-models.md` | Locked, rigged `.blend` per character |
-| 4 | Animation (blocking first) | `stages/04-animation.md` | Animated shot `.blend` files |
-| 5 | Polish | `stages/05-polish.md` | Polished shot `.blend` files and approved test stills |
+| 3 | Character models (Blender) | `stages/03-character-models.md` | Locked `.blend` and `.glb` per character |
+| 4 | Animation in three.js (blocking first) | `stages/04-animation.md` | Motion clips and shot scene files |
+| 5 | Polish (three.js) | `stages/05-polish.md` | Polished shot scene files and approved test stills |
 | 6 | Sound | `stages/06-sound.md` | Cue list, sound files, license rows |
 | 7 | Render, edit, export | `stages/07-render-edit.md` | Final video file and credits |
 

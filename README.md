@@ -1,6 +1,6 @@
 # frame-director
 
-An AI-assisted pipeline for making a high-quality animated video in Blender, driven through MCP. A "director" skill runs seven stages in order, and a human approves each stage before the next one starts.
+An AI-assisted pipeline for making a high-quality animated video. Blender, driven through MCP, makes the characters, props and environments. three.js animates them in code. A "director" skill runs seven stages in order, and a human approves each stage before the next one starts.
 
 First target: a 60-90 second pilot about José Rizal, made with stylized characters.
 
@@ -18,17 +18,18 @@ First target: a 60-90 second pilot about José Rizal, made with stylized charact
 | `skills/frame-director/SKILL.md` | The orchestrator: stage order, gate rule, chain rule. |
 | `skills/frame-director/stages/` | One runbook per stage. |
 | `scripts/` | Helper scripts (stubs for now). |
+| `anim/` | The three.js project (not created yet). |
 | `media/`, `renders/` | Large files. Kept out of git. |
 
 ## The seven stages
 
 1. Brief and shot list
 2. Character mockups (model sheets: front, side, back)
-3. Character models (image-to-3D, clean-up, rig, test pose)
-4. Animation in Blender, blocking first
-5. Polish (textures, environment, lighting, motion blur, movement)
+3. Character models in Blender (image-to-3D, clean-up, rig, test pose, `.glb` export)
+4. Animation in three.js, blocking first
+5. Polish in three.js (lighting, motion blur, movement, environment details)
 6. Sound (real recordings only, every license logged)
-7. Render, edit, export
+7. Render frame by frame, edit, export
 
 ## Status
 
