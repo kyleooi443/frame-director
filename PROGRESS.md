@@ -10,9 +10,11 @@
 
 ## Next
 
+**Setup only for now (team decision, 2026-12-09).** Do not start or finalize any stage. The team will send a new script and plan. Wait for them.
+
 1. Run the one-hour smoke test.
 2. Answer the remaining open questions below.
-3. Start stage 1.
+3. Wait for the team's script and plan before starting stage 1.
 
 ## Risks
 
