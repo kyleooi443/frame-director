@@ -1,0 +1,24 @@
+# Secrets and API keys
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Large binaries: models, .blend files, images, audio, video.
+# They live in media/ and renders/ and are tracked by sha256 in approvals.jsonl.
+media/
+renders/
+
+# Blender backups, save temp files and caches
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend@
+blendcache_*/
+cache/
+
+# Python and OS clutter
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
