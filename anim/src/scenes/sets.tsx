@@ -594,6 +594,54 @@ export const KatipunanScene: React.FC = () => {
   );
 };
 
+/** A nipa hut on stilts: bamboo posts, a plank floor, woven walls, a door, a thatched roof. */
+const NipaHut: React.FC<{at: V3; rot?: number; s?: number}> = ({at, rot = 0, s = 1}) => (
+  <group position={at} rotation={[0, rot, 0]} scale={s}>
+    {[[-0.9, -0.7], [0.9, -0.7], [-0.9, 0.7], [0.9, 0.7]].map(([x, z]) => <Block key={`${x}${z}`} at={[x, 0.35, z]} size={[0.08, 0.7, 0.08]} mat={matte('#9a8458')} line={1.2} />)}
+    <Block at={[0, 0.74, 0]} size={[2.1, 0.08, 1.7]} mat={matte('#ffffff', planks('#8a6a40', 4))} tile={1} line={1.5} />
+    <Block at={[0, 1.2, 0]} size={[1.9, 0.85, 1.5]} mat={matte('#ffffff', weave('#c2a36c', '#a98b58'))} tile={0.7} line={1.8} />
+    <Block at={[0.3, 1.12, 0.76]} size={[0.45, 0.65, 0.03]} mat={matte('#3a2a1a')} line={1} />
+    <group position={[0, 1.6, 0]}><Solid geo={gable(2.5, 2.2, 1.1, 1.2)} mat={matte('#ffffff', thatch('#8f6d3f'))} line={2} /></group>
+  </group>
+);
+
+/** "...bought sixteen hectares in Talisay, ran a farm": the camera rises over his huts and fields above the bay. */
+export const TalisayScene: React.FC = () => {
+  const t = useSeconds();
+  const k = useDolly();
+  const cam = mix3([-2.4, 1.3, 6.2], [0.6, 3.0, 7.2], k);
+  const look = mix3([-0.6, 1.1, -2], [-0.3, 1.0, -4], k);
+  const card = ramp(t, 1.2, 1.8);
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, look), aperture: 0.0012, maxblur: 0.006, bloom: 0.35, threshold: 0.95}} env={0.3} exposure={1.0}>
+        <Sky color="#f1dcb6" fog={['#ecd8b8', 40, 260]} />
+        <SkyDome top="#4a7bb5" mid="#a7c7e0" low="#f6dcb0" sun={[0.5, 0.18, -1]} sunSize={0.03} glow={1.3} sunColor="#ffe2b0" />
+        <Clouds n={9} seed={91} y={[16, 44]} z={[-250, -150]} size={75} color="#fff6ea" />
+        <Ridge z={-220} h={18} color="#7f90ae" haze="#e7d6bd" seed={41} peaks={0.7} />
+        <hemisphereLight args={['#ffe8c4', '#6a5a3a', 0.75]} />
+        <Sun pos={[7, 6, -5]} color="#ffe0b0" intensity={2.6} size={12} />
+        <Sea y={-0.4} z={-120} size={[600, 200]} color="#3f88a0" amp={0.35} facet={1.2} />
+        <Block at={[0, -0.05, -6]} size={[120, 0.1, 30]} mat={matte('#ffffff', ground('#8a9a4e', 400))} tile={3} line={0} cast={false} />
+        <Block at={[-0.3, -0.03, -2]} size={[1.1, 0.04, 16]} mat={matte('#ffffff', ground('#b59a6c'))} tile={1.5} line={0} cast={false} />
+        <Cane x={[0.8, 9]} z={[-9, -1]} h={1.1} gap={0.7} seed={7} />
+        <Cane x={[-12, -2.5]} z={[-14, -8]} h={1.0} gap={0.7} seed={8} />
+        <NipaHut at={[-3.2, 0, -3.4]} rot={0.4} />
+        <NipaHut at={[-6.2, 0, -6.4]} rot={0.2} s={1.15} />
+        <NipaHut at={[3.6, 0, -11]} rot={-0.3} />
+        {[[-8.5, -3, 7, 1, 61], [-1.6, -10, 7.5, -0.8, 62], [6.5, -14, 6.5, 0.9, 63], [-11, -10, 8, -1, 64], [9.5, -6, 7, 0.7, 65]].map(([x, z, h, l, sd]) => <Palm key={sd} at={[x, 0, z]} h={h} lean={l} seed={sd} dir={sd} />)}
+        <Birds from={[-24, 9, -30]} vel={[2.2, 0.1, 0.3]} n={5} size={0.6} start={0.8} />
+        <Puppet cam={cam} at={[-0.3, 0, 1.6 - 0.7 * t]} who={Rizal} view="back" pose={layer(breathe(t), {y: -10 * Math.abs(Math.sin(t * 6))})} />
+        <Cam pos={cam} look={look} fov={38} />
+      </Stage>
+      <Overlay>
+        <Label x={300} y={150} text="Talisay, Dapitan" size={46} delay={8} color="#f3e6c8" />
+        <div style={{position: 'absolute', left: 1330, top: 640, opacity: card, transform: `translateY(${(1 - card) * 24}px) rotate(-1.5deg)`, padding: '14px 30px', backgroundColor: '#f1e7cf', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.title, fontWeight: 700, fontSize: 44, color: C.ink}}>16 hectares</div>
+      </Overlay>
+    </AbsoluteFill>
+  );
+};
+
 /** Dapitan, 1896: Valenzuela asks; Rizal answers. The three things they lacked are struck out as they are named. */
 export const BeachScene: React.FC = () => {
   const t = useSeconds();
@@ -601,7 +649,6 @@ export const BeachScene: React.FC = () => {
   const frame = Math.round(t * 30);
   const cam = mix3([-1.4, 1.1, 3.3], [0.9, 1.0, 3.0], k);
   const turn = (first: boolean) => clamp01(0.5 + (first ? 1.6 : -1.6) * Math.sin((Math.PI * t) / 1.9));
-  const roof = useMemo(() => matte('#ffffff', thatch('#8f6d3f')), []);
   return (
     <AbsoluteFill>
       <Stage lens={{focus: dist(cam, [0, 1.0, 0]), aperture: 0.0016, maxblur: 0.007, bloom: 0.45, threshold: 0.9}} env={0.25} exposure={0.95}>
@@ -616,13 +663,7 @@ export const BeachScene: React.FC = () => {
         <Sea y={0.0} z={-128} size={[600, 240]} color="#3f88a0" amp={0.4} facet={1.2} />
         <Block at={[0, 0.01, -9.05]} size={[200, 0.04, 0.4]} mat={matte('#f6f2e8')} line={0} cast={false} />
         {/* a nipa hut on stilts at the left */}
-        <group position={[-4.2, 0, -2.6]} rotation={[0, 0.5, 0]}>
-          {[[-0.9, -0.7], [0.9, -0.7], [-0.9, 0.7], [0.9, 0.7]].map(([x, z]) => <Block key={`${x}${z}`} at={[x, 0.35, z]} size={[0.08, 0.7, 0.08]} mat={matte('#9a8458')} line={1.2} />)}
-          <Block at={[0, 0.74, 0]} size={[2.1, 0.08, 1.7]} mat={matte('#ffffff', planks('#8a6a40', 4))} tile={1} line={1.5} />
-          <Block at={[0, 1.2, 0]} size={[1.9, 0.85, 1.5]} mat={matte('#ffffff', weave('#c2a36c', '#a98b58'))} tile={0.7} line={1.8} />
-          <Block at={[0.3, 1.12, 0.76]} size={[0.45, 0.65, 0.03]} mat={matte('#3a2a1a')} line={1} />
-          <group position={[0, 1.6, 0]}><Solid geo={gable(2.5, 2.2, 1.1, 1.2)} mat={roof} line={2} /></group>
-        </group>
+        <NipaHut at={[-4.2, 0, -2.6]} rot={0.5} />
         {[[-6.5, -4, 6, 1, 81], [-2.6, -6.5, 7, -0.9, 82], [3.6, -5.5, 6.5, 0.8, 83], [6.5, -3.6, 5.5, -1, 84], [10, -6.5, 7, 0.9, 85]].map(([x, z, h, l, s]) => <Palm key={s} at={[x, 0, z]} h={h} lean={l} seed={s} dir={s} />)}
         <Birds from={[-20, 8, -30]} vel={[2.0, 0.1, 0.2]} n={5} size={0.6} />
         <Puppet cam={cam} at={[-0.6, 0, 0]} who={Valenzuela} view="side" flip pose={layer(talk(t, 0.7 * turn(true)), breathe(t), {blink: blinks(t, 1.4, 4.2)})} />

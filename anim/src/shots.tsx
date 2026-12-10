@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Closing, Feed, GlassCase, Indolence, Network, PisaChart, Split} from './actv/ActV';
-import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, ThirtyFive} from './docs/Docs';
+import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Lottery, Passport, Registry, ThirtyFive} from './docs/Docs';
 import {DapitanMap, LagunaMap, VoyageMap} from './maps/Maps';
 import {BerlinScene, BrothersScene, DapitanScene, SteamerScene} from './scenes/scenes';
-import {BagumbayanScene, BeachScene, CafeScene, CalambaScene, ClassroomScene, CorridorScene, GateScene, GhentScene, KatipunanScene, LampScene, LibraryScene, LigaScene, MedicineScene, PortScene, SolidaridadScene} from './scenes/sets';
+import {BagumbayanScene, BeachScene, CafeScene, CalambaScene, ClassroomScene, CorridorScene, GateScene, GhentScene, KatipunanScene, LampScene, LibraryScene, LigaScene, MedicineScene, PortScene, SolidaridadScene, TalisayScene} from './scenes/sets';
 import {Group} from './characters/Group';
 import {Burgos, Despujol, Gomez, Zamora} from './characters/cast';
 import {point, pop} from './characters/motions';
@@ -122,14 +122,8 @@ export const SHOTS: Record<string, React.FC> = {
       <Group members={[{who: Despujol, x: 480, y: 800, s: 0.3, at: 24, pose: (t) => point(t, pop((t - 1.6) / 0.4))}]} />
     </AbsoluteFill>
   ),
-  'A4-3': () => (
-    <AbsoluteFill>
-      <Pan src="archival/act4/dapitan_shrine.jpg" iw={2976} ih={3968} from={{x: 1488, y: 2300, w: 2900}} to={{x: 1488, y: 2000, w: 2200}} />
-      <Vignette />
-      <Label x={960} y={150} text="Talisay, Dapitan" size={54} delay={10} />
-      <Credit text="Rizal Shrine, Dapitan · photo by QuianCagandahan, CC BY 4.0, via Wikimedia Commons" />
-    </AbsoluteFill>
-  ),
+  // "...bought sixteen hectares in Talisay" starts about 150 frames in
+  'A4-3': () => <Two split={150 / 262} a={<Lottery />} b={<TalisayScene />} />,
   'A4-4': DapitanScene,
   'A4-5': () => (
     <>

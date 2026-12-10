@@ -100,6 +100,25 @@ export const Passport: React.FC = () => (
   </Paper>
 );
 
+/** Act IV: a lottery ticket drops on the desk and is stamped a winner. A recreation: no real number or prize is shown. */
+export const Lottery: React.FC = () => (
+  <Paper>
+    <Thud at={0.45}>
+      <div style={{position: 'absolute', left: 560, top: 300, width: 800, height: 440, transform: 'rotate(-3deg)', backgroundColor: '#f2e8cf', border: '3px solid #2f6b5e', outline: '12px solid #f2e8cf', boxShadow: '0 30px 70px rgba(40,25,10,0.45)', fontFamily: F.title, color: C.ink, textAlign: 'center'}}>
+        <div style={{margin: 18, height: 398, border: '2px solid #2f6b5e', boxSizing: 'border-box', paddingTop: 50}}>
+          <div style={{fontSize: 74, letterSpacing: 10, fontWeight: 700}}>LOTERÍA</div>
+          <div style={{fontStyle: 'italic', fontSize: 34, color: '#5b4a3a'}}>Manila · 1892</div>
+          <div style={{margin: '36px auto 0', width: 520, height: 3, backgroundColor: '#2f6b5e'}} />
+          <div style={{fontSize: 30, marginTop: 30, letterSpacing: 4, color: '#5b4a3a'}}>BILLETE</div>
+        </div>
+      </div>
+      <Stamp text="PREMIADO" x={1180} y={640} at={0.45} color={C.red} size={60} />
+    </Thud>
+    <Recreation />
+    <YearTag text="1892" />
+  </Paper>
+);
+
 /** Act I: enrolment at the Ateneo Municipal, under the name Rizal. */
 export const Registry: React.FC = () => (
   <Paper>
