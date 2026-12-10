@@ -18,3 +18,4 @@ media/props/liga.jpg,image on a prop (in video),https://commons.wikimedia.org/wi
 media/props/manila_1851.jpg,image on a prop (in video),https://commons.wikimedia.org/wiki/File:Manila_1851.jpg,"Diccionario Geografico-Estadistico-Historico De Las Islas Filipinas, Madrid",Public domain,2026-12-10,"Map of Manila, 1851. On the wall in 4.1."
 media/props/wood.jpg,texture (in video),scripts/textures.sh,made by us in code,own work,2026-12-10,Desk surface
 media/props/paper.jpg,texture (in video),scripts/textures.sh,made by us in code,own work,2026-12-10,Paper surface
+anim/src/film/coast.json,map data (in video),https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson,Natural Earth,Public domain,2026-12-10,Coastlines of the world and Philippine maps. Cut and simplified by scripts/coastlines.py.

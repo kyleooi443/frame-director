@@ -28,7 +28,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Sound effects | Real recordings only, from the Freesound website, downloaded by hand. |
 | Captions | Narration text burned into the video, made in Remotion. |
 | Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; a drawn classroom (footage only if the team records some). |
-| Maps | Drawn by hand from longitude and latitude points (`anim/src/film/maps.tsx`), labeled "Simplified map" (changed 2026-12-10, was Natural Earth) |
+| Maps | Ink-style maps (`anim/src/film/maps.tsx`) on Natural Earth coastlines, which are public domain (`coast.json`, made by `scripts/coastlines.py`). The Laguna map is drawn by hand. All are labeled "Simplified map" (changed 2026-12-10). |
 | Edit and render | Remotion with `@remotion/three` |
 
 ### 3D character scenes
