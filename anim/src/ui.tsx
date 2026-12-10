@@ -186,7 +186,7 @@ export const YearTag: React.FC<{text: string; delay?: number}> = ({text, delay =
   const s = tween(frame, 4, 18, 0.85, 1, pop);
   if (frame < 0) return null;
   return (
-    <div style={{position: 'absolute', right: 70 - x, top: 60, transform: `skewX(-12deg) scale(${s})`, transformOrigin: 'right center', backgroundColor: C.yellow,
+    <div style={{position: 'absolute', right: 96 - x, top: 60, transform: `skewX(-12deg) scale(${s})`, transformOrigin: 'right center', backgroundColor: C.yellow,
       border: `5px solid ${C.ink}`, padding: '4px 30px', boxShadow: `6px 6px 0 ${C.ink}, 14px 18px 30px rgba(20,12,4,0.35)`}}>
       <div style={{transform: 'skewX(12deg)', fontFamily: F.label, fontWeight: 900, fontSize: 58, color: C.ink, letterSpacing: 2}}>{text}</div>
     </div>
@@ -231,16 +231,16 @@ export const Label: React.FC<{x: number; y: number; text: string; size?: number;
 export const Credit: React.FC<{text: string}> = ({text}) => {
   const a = useFade(14, 0, 8);
   return (
-    <div style={{position: 'absolute', left: 40, top: 34, opacity: a, fontFamily: F.body, fontWeight: 600, fontSize: 20, color: 'rgba(43,34,28,0.75)',
+    <div style={{position: 'absolute', left: 96, top: 54, opacity: a, fontFamily: F.body, fontWeight: 600, fontSize: 20, color: 'rgba(43,34,28,0.75)',
       backgroundColor: 'rgba(240,230,205,0.7)', padding: '3px 10px', borderRadius: 3}}>
       {text}
     </div>
   );
 };
 
-/** Marks a graphic we made, so nobody mistakes it for an original document. */
+/** Marks a graphic we made, so nobody mistakes it for an original document. Sits under the credit line, clear of the year tag. */
 export const Recreation: React.FC<{text?: string}> = ({text = 'Recreation — not an original document'}) => (
-  <div style={{position: 'absolute', right: 40, top: 34, fontFamily: F.body, fontWeight: 700, fontSize: 20, color: '#fff',
+  <div style={{position: 'absolute', left: 96, top: 96, fontFamily: F.body, fontWeight: 700, fontSize: 20, color: '#fff',
     backgroundColor: 'rgba(179,53,43,0.85)', padding: '4px 12px', borderRadius: 3, letterSpacing: 0.5}}>
     {text}
   </div>

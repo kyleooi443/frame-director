@@ -138,7 +138,7 @@ export const BagumbayanScene: React.FC<{year: 1872 | 1896}> = ({year}) => {
       </Stage>
       <Overlay>
         <YearTag text={String(year === 1896 ? Math.round(1882 + 14 * (1 - (1 - clamp01((t - 0.4) / 1.6)) ** 2)) : year)} />
-        <Label x={300} y={150} text="Bagumbayan, Manila" size={44} delay={8} />
+        <Label x={96} y={150} align="left" text="Bagumbayan, Manila" size={44} delay={8} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -190,7 +190,7 @@ export const CorridorScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1872" />
-        <Label x={300} y={150} text="San José, Manila" size={44} delay={8} />
+        <Label x={96} y={150} align="left" text="San José, Manila" size={44} delay={8} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -311,7 +311,7 @@ export const CafeScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1883" />
-        <Label x={300} y={150} text="Madrid" size={46} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Madrid" size={46} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -428,7 +428,7 @@ export const SolidaridadScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1889" />
-        <Label x={480} y={150} text="La Solidaridad · Barcelona" size={42} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="La Solidaridad · Barcelona" size={42} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -456,8 +456,8 @@ export const GhentScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1891" />
-        <Label x={300} y={150} text="Ghent" size={46} delay={8} color="#f3e6c8" />
-        <div style={{position: 'absolute', left: 90, top: 640, width: 300, height: 360, opacity: card, transform: `translateY(${(1 - card) * 30}px) rotate(-2deg)`,
+        <Label x={96} y={150} align="left" text="Ghent" size={46} delay={8} color="#f3e6c8" />
+        <div style={{position: 'absolute', left: 96, top: 560, width: 300, height: 360, opacity: card, transform: `translateY(${(1 - card) * 30}px) rotate(-2deg)`,
           backgroundColor: '#efe6d0', border: '10px solid #fffaf0', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>
           <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}><Group members={[{who: Ventura, x: 140, y: 335, s: 0.3}]} /></div>
           <div style={{position: 'absolute', left: 0, right: 0, bottom: -64, textAlign: 'center', fontFamily: F.label, fontWeight: 700, fontSize: 26, color: '#f3e6c8', textShadow: '0 2px 8px #000'}}>Valentín Ventura</div>
@@ -519,10 +519,10 @@ export const PortScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1887" />
-        <Label x={300} y={150} text="Manila" size={46} delay={8} color="#f3e6c8" />
-        <div style={{position: 'absolute', left: 1180, top: 200}}>
+        <Label x={96} y={150} align="left" text="Manila" size={46} delay={8} color="#f3e6c8" />
+        <div style={{position: 'absolute', left: 1824, top: 200}}>
           {['Civil guards', 'Provincial governors', 'Parish priests'].map((text, i) => (
-            <Label key={text} x={0} y={i * 84} text={text} size={50} align="left" delay={Math.round([9.6, 11.1, 12.8][i] * 30)} color="#f3e6c8" />
+            <Label key={text} x={0} y={i * 74} text={text} size={44} align="right" delay={Math.round([9.6, 11.1, 12.8][i] * 30)} color="#f3e6c8" />
           ))}
         </div>
       </Overlay>
@@ -588,7 +588,7 @@ export const KatipunanScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1896" />
-        <Label x={300} y={150} text="The Katipunan" size={46} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="The Katipunan" size={46} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -635,7 +635,7 @@ export const TalisayScene: React.FC = () => {
         <Cam pos={cam} look={look} fov={38} />
       </Stage>
       <Overlay>
-        <Label x={300} y={150} text="Talisay, Dapitan" size={46} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Talisay, Dapitan" size={46} delay={8} />
         <div style={{position: 'absolute', left: 1330, top: 640, opacity: card, transform: `translateY(${(1 - card) * 24}px) rotate(-1.5deg)`, padding: '14px 30px', backgroundColor: '#f1e7cf', boxShadow: '0 12px 30px rgba(0,0,0,0.35)', fontFamily: F.title, fontWeight: 700, fontSize: 44, color: C.ink}}>16 hectares</div>
       </Overlay>
     </AbsoluteFill>
@@ -671,8 +671,8 @@ export const BeachScene: React.FC = () => {
         <Cam pos={cam} look={[0, 0.95, 0]} fov={34} />
       </Stage>
       <Overlay>
-        <Label x={300} y={150} text="Dapitan, 1896" size={46} delay={8} />
-        <div style={{position: 'absolute', left: 1580, top: 120, transform: 'scale(0.8)', transformOrigin: '0 0'}}>
+        <Label x={96} y={150} align="left" text="Dapitan, 1896" size={46} delay={8} />
+        <div style={{position: 'absolute', left: 1500, top: 120, transform: 'scale(0.8)', transformOrigin: '0 0'}}>
           {(['Weapons', 'Ships', 'Funds'] as const).map((word, i) => {
             const at = [88, 106, 142][i];
             const show = interpolate(frame, [at, at + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -843,7 +843,7 @@ export const CalambaScene: React.FC = () => {
         <Cam pos={cam} look={look} fov={36} />
       </Stage>
       <Overlay>
-        <Label x={300} y={150} text="Calamba, Laguna" size={46} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Calamba, Laguna" size={46} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -961,7 +961,7 @@ export const LampScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1891" />
-        <Label x={300} y={150} text="In the novel" size={40} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="In the novel" size={40} delay={8} color="#f3e6c8" />
         <AbsoluteFill style={{backgroundColor: '#000', opacity: ramp(t, T - 0.9, T - 0.2)}} />
       </Overlay>
     </AbsoluteFill>
@@ -1013,7 +1013,7 @@ export const LigaScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1892" />
-        <Label x={300} y={150} text="La Liga Filipina · Tondo" size={42} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="La Liga Filipina · Tondo" size={42} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -1062,7 +1062,7 @@ export const GateScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1892" />
-        <Label x={300} y={150} text="Fort Santiago, Manila" size={42} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Fort Santiago, Manila" size={42} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -1167,7 +1167,7 @@ export const MedicineScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1882" delay={96} />
-        <Label x={300} y={150} text="Madrid" size={46} delay={96} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Madrid" size={46} delay={96} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );

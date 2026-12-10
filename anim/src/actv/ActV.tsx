@@ -262,7 +262,7 @@ export const Feed: React.FC = () => {
           })}
         </svg>
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 48, bottom: 40, fontFamily: F.ui, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration · fictional apps and accounts</div>
+      <div style={{position: 'absolute', left: 96, bottom: 54, fontFamily: F.ui, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration · fictional apps and accounts</div>
     </AbsoluteFill>
   );
 };
@@ -351,7 +351,7 @@ export const Network: React.FC = () => {
           <Rise text="What gets amplified is a design choice." delay={Math.round(0.4 * d)} stagger={3} />
         </div>
       </div>
-      <div style={{position: 'absolute', left: 48, bottom: 40, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration: our own diagram, not measured data</div>
+      <div style={{position: 'absolute', left: 96, bottom: 54, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration: our own diagram, not measured data</div>
     </AbsoluteFill>
   );
 };
