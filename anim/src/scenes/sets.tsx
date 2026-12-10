@@ -535,11 +535,22 @@ export const PortScene: React.FC = () => {
 const kkkTex = () => paint('kkk', (g, r, w, h) => {
   g.fillStyle = '#b3241d';
   g.fillRect(0, 0, w, h);
+  // three bold block capitals drawn as shapes, so no font can turn them into small k's
   g.fillStyle = '#ffffff';
-  g.font = `700 ${h * 0.42}px ${F.title}`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText('K K K', w / 2, h * 0.53);
+  const kh = h * 0.46, kw = kh * 0.72, st = kh * 0.2, y0 = (h - kh) / 2;
+  for (let i = 0; i < 3; i++) {
+    const x0 = w / 2 + (i - 1) * kw * 1.35 - kw / 2;
+    g.fillRect(x0, y0, st, kh);
+    g.beginPath();
+    g.moveTo(x0 + st, y0 + kh * 0.5);
+    g.lineTo(x0 + kw - st * 0.2, y0);
+    g.lineTo(x0 + kw + st * 0.9, y0);
+    g.lineTo(x0 + st * 1.9, y0 + kh * 0.5);
+    g.lineTo(x0 + kw + st * 0.9, y0 + kh);
+    g.lineTo(x0 + kw - st * 0.2, y0 + kh);
+    g.closePath();
+    g.fill();
+  }
 }, 512, 320);
 
 /** August 1896: before a red KKK flag at dawn, Bonifacio and his men raise their fists. No fighting is shown. */
@@ -661,7 +672,7 @@ const Armchair: React.FC<{at: V3; glow: number}> = ({at, glow}) => {
       <Block at={[-0.05, 0.41, 0.17]} size={[0.34, 0.02, 0.12]} mat={wood} line={1.2} />
       <mesh position={[-0.1, 0.425, 0.17]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.07, 0.13]} />
-        <meshBasicMaterial color={glow > 0.01 ? [2.0, 2.3, 2.6] : '#111215'} toneMapped={glow < 0.01} transparent opacity={0.4 + 0.6 * glow} />
+        <meshBasicMaterial color={glow > 0.01 ? '#cfe4ff' : '#111215'} toneMapped={glow < 0.01} transparent opacity={0.4 + 0.6 * glow} />
       </mesh>
     </group>
   );
@@ -684,7 +695,7 @@ export const ClassroomScene: React.FC = () => {
   const kids = [PupilBoy, PupilGirl, PupilBoy, PupilGirl, PupilBoy, PupilGirl];
   return (
     <AbsoluteFill>
-      <Stage lens={{focus: dist(cam, [-0.3, 0.7, -0.6]), aperture: 0.0016, maxblur: 0.007, bloom: 0.25, threshold: 1.25}} env={0.3} exposure={0.95}>
+      <Stage lens={{focus: dist(cam, [-0.3, 0.7, -0.6]), aperture: 0.0016, maxblur: 0.007, bloom: 0.1, threshold: 1.4}} env={0.2} exposure={0.85}>
         <Sky color="#f4f1e8" />
         <hemisphereLight args={['#f4f1e8', '#7a6a58', 0.7]} />
         <Sun pos={[1.5, 5, -9]} color="#fff0d8" intensity={2.6} size={6} />
@@ -702,7 +713,7 @@ export const ClassroomScene: React.FC = () => {
             <Block at={[x, 0.5, -2.5]} size={[1.4, 1.0, 0.12]} mat={mats.lower} tile={1.5} line={1.5} />
             <Block at={[x, 2.2, -2.5]} size={[1.4, 0.4, 0.12]} mat={mats.upper} tile={1.5} line={1.5} />
             {Array.from({length: 7}, (_, i) => <Block key={i} at={[x, 1.08 + i * 0.1, -2.5]} rot={[0.5, 0, 0]} size={[1.3, 0.008, 0.11]} mat={matte('#d8e8ec', undefined, 0.15, {transparent: true, opacity: 0.6})} line={0} />)}
-            <Shaft from={[x, 1.4, -2.45]} to={[x - 0.3, 0, 0.3]} r={[0.5, 0.8]} color="#fff3d8" opacity={0.1} motes={40} />
+            <Shaft from={[x, 1.4, -2.45]} to={[x - 0.9, 0, -1.9]} r={[0.4, 0.6]} color="#fff3d8" opacity={0.05} motes={20} />
           </group>
         ))}
         <mesh position={[0, 1.5, -3.4]}><planeGeometry args={[8, 3]} /><meshBasicMaterial color="#f6f4ea" toneMapped={false} /></mesh>

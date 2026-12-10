@@ -154,17 +154,19 @@ const NOTES: Note[] = [
 ];
 
 const CARD = 96;
-const GAP = 8;
+const GAP = 10;
+// iOS cards hug their text: one line of body is shorter than two
+const cardH = (n: Note) => (n.body.length > 40 ? CARD : 76);
 /** One notification as the lock screen draws it: icon, title, time, two lines of text. */
 const Card: React.FC<{n: Note; w: number}> = ({n, w}) => (
-  <div style={{width: w, height: CARD, boxSizing: 'border-box', borderRadius: 24, backgroundColor: IOS.card, padding: '13px 15px', display: 'flex', gap: 12, fontFamily: F.ui, color: IOS.text}}>
+  <div style={{width: w, height: cardH(n), boxSizing: 'border-box', borderRadius: 24, backgroundColor: IOS.card, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 13, fontFamily: F.ui, color: IOS.text}}>
     <Icon app={n.app} size={40} />
     <div style={{flex: 1, minWidth: 0}}>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
-        <span style={{fontWeight: 700, fontSize: 17}}>{n.title}</span>
+        <span style={{fontWeight: 650, fontSize: 16.5}}>{n.title}</span>
         <span style={{fontSize: 14, color: IOS.dim}}>now</span>
       </div>
-      <div style={{fontSize: 16.5, lineHeight: 1.24, marginTop: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{n.body}</div>
+      <div style={{fontSize: 16, lineHeight: 1.28, marginTop: 2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{n.body}</div>
     </div>
   </div>
 );
@@ -172,7 +174,7 @@ const Card: React.FC<{n: Note; w: number}> = ({n, w}) => (
 const W = 470;
 const H = 962;
 const SCREEN = {x: 13, y: 13, w: W - 26, h: H - 26};
-const LIST_TOP = 268;
+const LIST_TOP = 300;
 const LIST_BOTTOM = 820;
 
 /** A phone in plain black glass with a thin metal edge, the island, and the lock screen's fixed parts. */
@@ -214,7 +216,7 @@ const Handset: React.FC<{children: React.ReactNode}> = ({children}) => (
 const layout = (frame: number) => {
   const arrived = NOTES.filter((n) => frame >= n.at);
   return arrived.map((n, k) => {
-    const above = arrived.slice(k + 1).reduce((y, m) => y + (CARD + GAP) * tween(frame, m.at, m.at + 14, 0, 1, Easing.out(Easing.back(1.1))), 0);
+    const above = arrived.slice(k + 1).reduce((y, m) => y + (cardH(m) + GAP) * tween(frame, m.at, m.at + 14, 0, 1, Easing.out(Easing.back(1.1))), 0);
     const y = LIST_TOP + above;
     const k0 = tween(frame, n.at, n.at + 14, 0, 1, Easing.out(Easing.back(1.4)));
     const out = interpolate(y, [LIST_BOTTOM - CARD - 40, LIST_BOTTOM - CARD + 30], [1, 0], clampT);
@@ -237,8 +239,8 @@ export const Feed: React.FC = () => {
         <div style={{position: 'absolute', left, top: top + (1 - enter) * 60, opacity: enter}}>
           <Handset>
             {cards.map(({n, y, k, opacity}) => (
-              <div key={n.at} style={{position: 'absolute', left: 11, top: y - SCREEN.y, opacity, transform: `translateY(${(1 - k) * -26}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 0%'}}>
-                <Card n={n} w={SCREEN.w - 22} />
+              <div key={n.at} style={{position: 'absolute', left: 14, top: y - SCREEN.y, opacity, transform: `translateY(${(1 - k) * -26}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 0%'}}>
+                <Card n={n} w={SCREEN.w - 28} />
               </div>
             ))}
           </Handset>
@@ -246,7 +248,7 @@ export const Feed: React.FC = () => {
         {/* hairline annotations from each marked claim to its name */}
         <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           {cards.filter((c) => c.n.claim).map(({n, y, opacity}) => {
-            const cy = top + y + CARD / 2;
+            const cy = top + y + cardH(n) / 2;
             const show = tween(frame, n.at + 8, n.at + 22, 0, 1, ease) * opacity;
             const x0 = left + SCREEN.w + 4, x1 = left + W + 70;
             return (
@@ -295,7 +297,7 @@ export const Split: React.FC = () => {
         <div style={{position: 'absolute', left: 150, top: 96, fontWeight: 700, fontSize: 46, letterSpacing: -0.5}}>Notifications</div>
         <div style={{position: 'absolute', left: 150, top: 160, width: 660, height: 720, overflow: 'hidden', maskImage: 'linear-gradient(180deg, black 85%, transparent)', WebkitMaskImage: 'linear-gradient(180deg, black 85%, transparent)'}}>
           {rows.map((n, i) => {
-            const y = i * (CARD + 12) * 1.42 - frame * 1.6;
+            const y = rows.slice(0, i).reduce((a, m) => a + (cardH(m) + 14) * 1.42, 0) - frame * 1.6;
             if (y < -CARD || y > 740) return null;
             return (
               <div key={i} style={{position: 'absolute', top: y, left: 0, transform: 'scale(1.42)', transformOrigin: '0 0'}}>
