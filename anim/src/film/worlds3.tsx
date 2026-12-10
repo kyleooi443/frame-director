@@ -18,7 +18,7 @@ import {pageOfText} from './worlds2';
 // Solid scenes that replace flat graphics: the title, the café table, the lamp, the land in Talisay and Act V.
 
 /** The team sends the section name; the script says "[Your Section]". */
-const SECTION = '[Section]';
+const SECTION = '1103';
 
 /** O1: the title, in Rizal's study. */
 export const Title: React.FC = () => {

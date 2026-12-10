@@ -1,7 +1,8 @@
 """Final render: the whole film in 4K, and the same picture without sound as one file per shot.
 
 Usage: python3 scripts/render_final.py
-       To draw a shot again (for example after changing the title), delete its file in renders/final/scenes/ and run this again.
+       To draw a shot again (for example after changing the title), delete its file and the file after it in renders/final/scenes/,
+       and run this again. (The file after it starts with the end of the changed shot, because shots melt into each other.)
 
 1. Draws every shot once, in 4K and without sound: renders/final/scenes/01_O1.mp4, 02_O2.mp4, ...
    Shots that are already there are kept, so a stopped render goes on where it was.
