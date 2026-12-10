@@ -103,8 +103,8 @@ const FrontHair: React.FC = () => (
     fill={HAIR} light={BAND} ink={12} shade={0.55}
   >
     {/* Painted highlights follow the wave from the part, over the crest and down the front lock. */}
-    <path d="M70 12 C22 -14 -50 -8 -98 40 C-118 62 -128 88 -128 110 C-110 70 -70 36 -24 26 C10 18 42 20 72 30 Z" fill={BAND} />
-    <path d="M82 52 C44 34 -8 40 -42 68 C-62 86 -70 104 -70 118 C-54 92 -24 74 8 70 C36 66 62 68 84 70 Z" fill={BAND} opacity={0.75} />
+    <path d="M98 30 C50 -10 -40 -12 -98 40 C-118 62 -128 88 -128 110 C-110 70 -70 36 -24 26 C16 18 62 20 98 30 Z" fill={BAND} />
+    <path d="M96 62 C50 36 -8 40 -42 68 C-62 86 -70 104 -70 118 C-54 92 -24 74 8 70 C40 64 70 62 96 62 Z" fill={BAND} opacity={0.75} />
     <path d="M122 38 C148 54 162 84 164 122 C152 94 136 70 112 56 Z" fill={BAND} opacity={0.8} />
     <Line d="M104 18 C98 38 96 58 98 76" w={6} />
     <Line d="M96 46 C50 12 -30 16 -74 60 C-96 84 -104 108 -100 124" w={5} />

@@ -50,8 +50,9 @@ const Body: React.FC<{view: View}> = ({view}) => (
 /** Scalloped lace hem along a list of points. */
 const lace = (points: [number, number][]) =>
   points.slice(1).map(([x, y], i) => {
-    const r = (Math.hypot(x - points[i][0], y - points[i][1]) / 2).toFixed(1);
-    return `A${r} ${r} 0 0 0 ${x} ${y}`;
+    const [x0, y0] = points[i];
+    const [u, v] = [(y0 - y) * 0.667, (x - x0) * 0.667]; // control points of a half circle
+    return `C${x0 + u} ${y0 + v} ${x + u} ${y + v} ${x} ${y}`;
   }).join(' ');
 
 const Shawl: React.FC<{view: View}> = ({view}) => {

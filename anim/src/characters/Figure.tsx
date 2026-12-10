@@ -94,29 +94,27 @@ export const Figure: React.FC<{who: Character; view: View; pose?: Pose}> = ({who
   const leg = (s: 'L' | 'R') => <Leg id={s} who={who} view={view} turn={turns[`leg${s}`]} />;
   return (
     <IdPrefix.Provider value={`${who.name}-${view}`}>
-      <g filter="url(#hand)">
-        <g transform={`translate(0 960) scale(${who.scale}) translate(0 -960)`}>
-          {side ? (
-            <>
-              <g transform="translate(-6 404)">{arm(far)}</g>
-              <g transform="translate(-4 698)">{leg(far)}</g>
-              <g transform="translate(4 698)">{leg(near)}</g>
-              <Body view={view} />
-              <g transform="translate(12 404)">{arm(near)}</g>
-            </>
-          ) : (
-            <>
-              <g transform="translate(-60 698)">{leg(near)}</g>
-              <g transform="translate(60 698)"><Mirror>{leg(far)}</Mirror></g>
-              <Body view={view} />
-              <g transform="translate(-130 402)">{arm(near)}</g>
-              <g transform="translate(130 402)"><Mirror>{arm(far)}</Mirror></g>
-            </>
-          )}
-          {Over ? <Over view={view} /> : null}
-          <g transform={`translate(0 356) rotate(${pose.head ?? 0}) scale(${who.headScale ?? 1}) translate(0 -356)`}>
-            <Head view={view} blink={pose.blink} />
-          </g>
+      <g transform={`translate(0 960) scale(${who.scale}) translate(0 -960)`}>
+        {side ? (
+          <>
+            <g transform="translate(-6 404)">{arm(far)}</g>
+            <g transform="translate(-4 698)">{leg(far)}</g>
+            <g transform="translate(4 698)">{leg(near)}</g>
+            <Body view={view} />
+            <g transform="translate(12 404)">{arm(near)}</g>
+          </>
+        ) : (
+          <>
+            <g transform="translate(-60 698)">{leg(near)}</g>
+            <g transform="translate(60 698)"><Mirror>{leg(far)}</Mirror></g>
+            <Body view={view} />
+            <g transform="translate(-130 402)">{arm(near)}</g>
+            <g transform="translate(130 402)"><Mirror>{arm(far)}</Mirror></g>
+          </>
+        )}
+        {Over ? <Over view={view} /> : null}
+        <g transform={`translate(0 356) rotate(${pose.head ?? 0}) scale(${who.headScale ?? 1}) translate(0 -356)`}>
+          <Head view={view} blink={pose.blink} />
         </g>
       </g>
     </IdPrefix.Provider>

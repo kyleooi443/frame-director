@@ -16,7 +16,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Item | Decision |
 |------|----------|
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
-| Format | 1920x1080, 30 fps, MP4 |
+| Format | 4K master: 3840x2160, 30 fps, MP4 (decided 2026-12-10). Plus a 1920x1080 copy made from it, because the script asks for 1080p or 720p. Scenes are laid out at 1920x1080; `anim/remotion.config.ts` doubles it. |
 | Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
 | Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
 | Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). Anyone else is a silhouette or a simple drawn figure. |

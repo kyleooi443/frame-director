@@ -46,7 +46,7 @@ Every box ends with an approval gate. Track A runs at the same time as stages 2-
 | **4. 3D animation** | Block, then refine, the 4 character scenes. | Animated 3D scenes | Dec 10 evening |
 | **5. 3D polish** | Lighting, motion blur, details. | Polished 3D scenes | Dec 11, only if time allows |
 | **6. Sound** | Place the sound effects and music. Check every license. | Cue sheet, sound files | Dec 11 |
-| **7. Edit, render, export** | Assemble everything with captions. Render and check. Decide the AI disclosure. | Final MP4 (1080p, 30 fps) | Dec 11 |
+| **7. Edit, render, export** | Assemble everything with captions. Render and check. Decide the AI disclosure. | Final MP4 (4K and 1080p, 30 fps) | Dec 11 |
 
 ## Stage 1 in detail
 

@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** two gates are open. Gate 1a: fact check, shot list and image list (`docs/pilot/`). Gate 2: the four drawn characters.
+**Current stage:** stage 3 (character poses) and track A (archival and graphics). Gate 1b (narration) waits for the voice links.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -11,8 +11,9 @@
 - 2026-12-09: Confirmed the full plan (see `AGENTS.md`). Rewrote the skill and stage runbooks. Added track A.
 - 2026-12-10: Dropped Mixamo: characters are jointed rigid parts. Took the character style from the reference video. Wrote the character prompts (`docs/characters/prompts.md`).
 - 2026-12-10: Smoke test passed. Stage 2 blockout built: base body and 4 characters, in both head colors, with asset QA passing.
-- 2026-12-10: The human director chose 2D drawings in 3D scenes. Drew all four characters on one shared puppet and tested them in a 3D room (`DepthTest`). The Blender characters and their code are no longer used; they are deleted after gate 2.
+- 2026-12-10: The human director chose 2D drawings in 3D scenes. Drew all four characters on one shared puppet and tested them in a 3D room (`DepthTest`). The Blender characters and their code are no longer used.
 - 2026-12-10: Stage 1 written: fact check, shot list (52 shots), image list.
+- 2026-12-10: **Gate 1a and gate 2 approved.** With the approval, the human director asked for a higher resolution and sharper characters: lines are now bent as vectors instead of through a pixel filter, and everything renders at 4K. Deleted the old Blender character code.
 
 ## Schedule (deadline 2026-12-11, hard)
 

@@ -9,16 +9,64 @@ const LAVENDER = '#a9a3b4';
 /** Clip paths need ids that are unique on the page. Each figure puts its own prefix here. */
 export const IdPrefix = createContext('');
 
+/**
+ * Bends a path by a few units, like a hand-inked line. It moves the curve points, not pixels, so edges stay crisp at any size.
+ * The bend depends only on the position (and `phase`), so every render is identical. Understands absolute M L H V C Z and relative h v.
+ */
+export const wobble = (d: string, phase = 0) => {
+  const bend = (x: number, y: number) =>
+    `${(x + 1.5 * Math.sin(x * 0.011 + y * 0.034 + phase) + 0.35 * Math.sin(y * 0.11 - x * 0.05 + 2 + phase)).toFixed(2)} ` +
+    `${(y + 1.5 * Math.sin(y * 0.012 - x * 0.031 + 4 + phase) + 0.35 * Math.sin(x * 0.1 + y * 0.04 + 1 + phase)).toFixed(2)}`;
+  const out: string[] = [];
+  let [x, y, x0, y0] = [0, 0, 0, 0];
+  const lineTo = (x1: number, y1: number) => {
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x, y1 - y) / 10));
+    for (let i = 1; i <= n; i++) out.push(`L${bend(x + ((x1 - x) * i) / n, y + ((y1 - y) * i) / n)}`);
+    [x, y] = [x1, y1];
+  };
+  for (const [, cmd, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+    const v = (args.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+    if (cmd === 'M') {
+      [x, y] = [x0, y0] = [v[0], v[1]];
+      out.push(`M${bend(x, y)}`);
+    } else if (cmd === 'L') for (let i = 0; i < v.length; i += 2) lineTo(v[i], v[i + 1]);
+    else if (cmd === 'H') lineTo(v[0], y);
+    else if (cmd === 'V') lineTo(x, v[0]);
+    else if (cmd === 'h') lineTo(x + v[0], y);
+    else if (cmd === 'v') lineTo(x, y + v[0]);
+    else if (cmd === 'Z') {
+      lineTo(x0, y0);
+      out.push('Z');
+    } else if (cmd === 'C') {
+      for (let i = 0; i < v.length; i += 6) {
+        let c = [[x, y], [v[i], v[i + 1]], [v[i + 2], v[i + 3]], [v[i + 4], v[i + 5]]];
+        // Cut the curve into four, so the bend follows it closely.
+        for (let k = 4; k > 0; k--) {
+          const mid = (p: number[], q: number[]) => [p[0] + (q[0] - p[0]) / k, p[1] + (q[1] - p[1]) / k];
+          const [a, b, e] = [mid(c[0], c[1]), mid(c[1], c[2]), mid(c[2], c[3])];
+          const [f, g] = [mid(a, b), mid(b, e)];
+          const h = mid(f, g);
+          out.push(`C${bend(a[0], a[1])} ${bend(f[0], f[1])} ${bend(h[0], h[1])}`);
+          c = [h, g, e, c[3]];
+        }
+        [x, y] = [v[i + 4], v[i + 5]];
+      }
+    } else throw new Error(`wobble: path command ${cmd} is not supported`);
+  }
+  return out.join('');
+};
+
 /** One inked part: flat color, light sliver on the upper-right edge, soft shade at the lower left, uneven outline. */
 export const Part: React.FC<{id: string; d: string; fill: string; light?: string; ink?: number; shade?: number; children?: React.ReactNode}> = ({
-  id, d, fill, light, ink = 10, shade = 0.5, children,
+  id, d: plain, fill, light, ink = 10, shade = 0.5, children,
 }) => {
+  const d = wobble(plain);
   const clip = `${useContext(IdPrefix)}-${id}`;
   return (
     <g data-part={id}>
       <clipPath id={clip}><path d={d} /></clipPath>
       {/* The ink sits a little low and left, so the line is heavier on the shadow side and bottom edges. */}
-      <path d={d} fill={INK} stroke={INK} strokeWidth={ink} strokeLinejoin="round" transform={`translate(${-ink * 0.25} ${ink * 0.35})`} />
+      <path d={wobble(plain, 2)} fill={INK} stroke={INK} strokeWidth={ink} strokeLinejoin="round" transform={`translate(${-ink * 0.25} ${ink * 0.35})`} />
       <g clipPath={`url(#${clip})`}>
         <path d={d} fill={light ?? fill} />
         <path d={d} fill={fill} transform={light ? `translate(${-ink * 0.85} ${ink * 0.85})` : undefined} />
@@ -32,7 +80,7 @@ export const Part: React.FC<{id: string; d: string; fill: string; light?: string
 
 /** Thin interior ink line: folds, seams, strands. */
 export const Line: React.FC<{d: string; w?: number; color?: string}> = ({d, w = 4, color = INK}) => (
-  <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+  <path d={wobble(d)} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
 );
 
 export const Mirror: React.FC<{children: React.ReactNode; on?: boolean}> = ({children, on = true}) => (
@@ -74,7 +122,7 @@ export const SideEar: React.FC = () => (
 /** Small dark oval under a heavy upper lid. A child's `round` eye has no lid. */
 const Eye: React.FC<{x: number; w?: number; h?: number; closed?: boolean; round?: boolean}> = ({x, w = 1, h = 1, closed, round}) => (
   <g transform={`translate(${x} 226) scale(${w} ${h})`}>
-    {closed ? null : round ? <ellipse rx={12} ry={17} fill={INK} /> : <path d="M-15 -3 C-15 17 15 17 15 -3 Z" fill={INK} />}
+    {closed ? null : round ? <ellipse rx={12} ry={17} fill={INK} /> : <path d="M-16 -6 L16 -6 C15 17 -15 17 -16 -6 Z" fill={INK} />}
     {round && !closed ? null : <Line d={closed ? 'M-21 4 C-10 10 10 10 21 4' : 'M-22 0 C-11 -8 11 -8 22 0'} w={closed ? 6 : 7} />}
   </g>
 );
@@ -82,18 +130,19 @@ const Eye: React.FC<{x: number; w?: number; h?: number; closed?: boolean; round?
 /** Both eyes and brows, placed for the view. Nothing from behind. */
 export const Eyes: React.FC<{view: View; closed?: boolean; brow?: number; size?: number; round?: boolean}> = ({view, closed, brow = 8, size = 1, round}) => {
   if (view === 'back') return null;
-  const browD = 'M-27 0 C-12 -7 10 -7 28 3';
+  // No wobble here: a few units of bend would change the expression.
+  const Brow = () => <path d="M-27 0 C-12 -7 10 -7 28 3" fill="none" stroke={INK} strokeWidth={brow} strokeLinecap="round" />;
   return view === 'side' ? (
     <>
       <Eye x={-110} w={0.8 * size} h={size} closed={closed} round={round} />
-      <g transform="translate(-108 192) scale(-0.85 1)"><Line d={browD} w={brow} /></g>
+      <g transform="translate(-108 192) scale(-0.85 1)"><Brow /></g>
     </>
   ) : (
     <>
       <Eye x={-48} w={size} h={size} closed={closed} round={round} />
       <Eye x={52} w={size} h={size} closed={closed} round={round} />
-      <g transform="translate(-50 192) scale(-1 1)"><Line d={browD} w={brow} /></g>
-      <g transform="translate(54 192)"><Line d={browD} w={brow} /></g>
+      <g transform="translate(-50 192) scale(-1 1)"><Brow /></g>
+      <g transform="translate(54 192)"><Brow /></g>
     </>
   );
 };
@@ -128,7 +177,10 @@ export const limb = (upper: number, lower: number, bend: number, w: [number, num
   const p = (q: number[]) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
   const down = sides.map((s) => p(s[0])).join(' L');
   const up = sides.map((s) => p(s[1])).reverse().join(' L');
-  return {d: `M${down} L${up} A${w[0] / 2} ${w[0] / 2} 0 0 0 ${p(sides[0][0])} Z`, end};
+  // Round shoulder or hip: a half circle over the top.
+  const r = w[0] / 2;
+  const k = r * 1.333;
+  return {d: `M${down} L${up} C${r} ${-k} ${-r} ${-k} ${p(sides[0][0])} Z`, end};
 };
 
 export type View = 'front' | 'side' | 'back';
@@ -141,12 +193,5 @@ export const InkDefs: React.FC = () => (
       <stop offset="1" stopColor="#0d0712" stopOpacity="0" />
     </linearGradient>
     <filter id="airbrush" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" /></filter>
-    {/* Bends every edge by a few pixels, like hand inking. The seed is fixed, so every render is identical. */}
-    <filter id="hand" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves={2} seed={3} />
-      <feDisplacementMap in="SourceGraphic" scale={7} xChannelSelector="R" yChannelSelector="G" />
-      {/* Displacement leaves stair-stepped edges; this small blur smooths them. */}
-      <feGaussianBlur stdDeviation="0.7" />
-    </filter>
   </defs>
 );

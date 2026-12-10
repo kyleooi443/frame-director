@@ -19,7 +19,7 @@ const Box: React.FC<{at: [number, number, number]; size: [number, number, number
 );
 
 const Wall: React.FC = () => (
-  <Drawing box={[-1500, -1100, 3000, 1100]} unit={0.0026} sharpness={1} position={[0, 0, -1.5]}>
+  <Drawing box={[-1500, -1100, 3000, 1100]} unit={0.0026} position={[0, 0, -1.5]}>
     <rect x={-1500} y={-1100} width={3000} height={1100} fill="#8d6246" />
     {Array.from({length: 25}, (_, i) => <Line key={i} d={`M${-1500 + i * 125} -1100 V0`} w={i % 2 ? 4 : 6} color="#5a3826" />)}
     <rect x={-1500} y={-1100} width={3000} height={1100} fill="url(#shade)" opacity={0.55} />
@@ -35,7 +35,7 @@ const Wall: React.FC = () => (
 );
 
 const Floor: React.FC = () => (
-  <Drawing box={[-1500, 0, 3000, 1600]} unit={0.0026} sharpness={1} position={[0, 0, -1.5]} rotation={[-Math.PI / 2, 0, 0]}>
+  <Drawing box={[-1500, 0, 3000, 1600]} unit={0.0026} position={[0, 0, -1.5]} rotation={[-Math.PI / 2, 0, 0]}>
     <rect x={-1500} width={3000} height={1600} fill="#7a4f34" />
     {Array.from({length: 17}, (_, i) => <Line key={i} d={`M-1500 ${i * 100} H1500`} w={5} color="#4d2f1f" />)}
     {Array.from({length: 30}, (_, i) => <Line key={i} d={`M${-1450 + ((i * 587) % 2900)} ${(i % 16) * 100} v100`} w={5} color="#4d2f1f" />)}

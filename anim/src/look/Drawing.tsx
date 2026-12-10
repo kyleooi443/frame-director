@@ -2,7 +2,7 @@ import {useThree} from '@react-three/fiber';
 import {useLayoutEffect, useMemo} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {cancelRender, continueRender, delayRender} from 'remotion';
-import {SRGBColorSpace, Texture} from 'three';
+import {LinearFilter, SRGBColorSpace, Texture} from 'three';
 import {Figure, type Character, type Pose} from '../characters/Figure';
 import {InkDefs, type View} from '../characters/ink';
 
@@ -11,7 +11,7 @@ type DrawingProps = {
   box: [number, number, number, number];
   /** Meters per drawing unit. */
   unit: number;
-  /** Texture pixels per drawing unit. Raise it for close-ups. */
+  /** Texture pixels per drawing unit. Best at 1 to 2 times the size on screen at 4K. Raise it for close-ups. */
   sharpness?: number;
   position?: [number, number, number];
   rotation?: [number, number, number];
@@ -27,6 +27,7 @@ type DrawingProps = {
 export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, children}) => {
   const advance = useThree((s) => s.advance);
   const [x, y, w, h] = box;
+  const tilted = rotation !== undefined;
   const svg = renderToStaticMarkup(
     <svg xmlns="http://www.w3.org/2000/svg" viewBox={box.join(' ')} width={w * sharpness} height={h * sharpness}>
       <InkDefs />
@@ -36,9 +37,14 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
   const texture = useMemo(() => {
     const t = new Texture();
     t.colorSpace = SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = 16;
+    // Mipmaps blur a drawing that faces the camera. Only a tilted one, such as a floor, needs them.
+    if (!tilted) {
+      t.generateMipmaps = false;
+      t.minFilter = LinearFilter;
+    }
     return t;
-  }, []);
+  }, [tilted]);
 
   useLayoutEffect(() => {
     const handle = delayRender('Drawing a 2D figure');

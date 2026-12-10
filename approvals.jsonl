@@ -1,0 +1,14 @@
+{"stage": "1a-shot-list-and-fact-check", "artifact": "docs/pilot/factcheck.md", "sha256": "d2aea578f76b5951cf21943cc1828e007c83442600bd7eb4793b47d02a4feec3", "date": "2026-12-10"}
+{"stage": "1a-shot-list-and-fact-check", "artifact": "docs/pilot/shotlist.md", "sha256": "0ba99237ad33cc658321606191a0c8c408af7b3bee1827112478dccab5f35443", "date": "2026-12-10"}
+{"stage": "1a-shot-list-and-fact-check", "artifact": "docs/pilot/assets_needed.md", "sha256": "e8f903ffee57cca70d616031c8e7e707b770b71102012c78e1e99702ca55e671", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Figure.tsx", "sha256": "6c29edda408ddf9b590334d55e6018c77b95d5df64bce8a12a55f1f6ecb1197a", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Paciano.tsx", "sha256": "bde4131732bdac04a8f00ce02f833d5e65f042bed0af3a1fe514a78c44c1688a", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Pepe.tsx", "sha256": "4d93787182a2eabd17baad0bb2605340622419ce19a02057de9fa170fdb47e1c", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Rizal.tsx", "sha256": "31726d5ae012137d79e0db422f8f43b07fc0799fc3295a369ed5f30fac352fd9", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/Teodora.tsx", "sha256": "7ff45cbd1faf68f739d5abbbc1a47d9038744d980d7dc0a5df87d6adac425f46", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/ink.tsx", "sha256": "4681eba37b5b9bf027354a5e9f777192d4b46112a854ee1283d3fcb988c7933c", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/shirt.tsx", "sha256": "54c4554f7bfaf11605f55b9c0ac84fc5e11ae2dee710a0a918341afde51c614b", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "renders/characters/rizal_2d_sheet.png", "sha256": "9c776beeef9f3e16d44def758f00805504d9ca0625484d45156ee96e6b36ecf6", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "renders/characters/pepe_2d_sheet.png", "sha256": "eb543711eb8070cf3ffd58eb7e9f12d22355db90b285b29164168a3f5cbc3ff6", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "renders/characters/paciano_2d_sheet.png", "sha256": "80eeb2ae767ddb26ad88f89719791a55e45a5f2f854f0090e5ec6edf4941b635", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "renders/characters/teodora_2d_sheet.png", "sha256": "81781fc1dcdf9df530b27899b30568b954a260610cc95831d257629aed65ff14", "date": "2026-12-10"}
