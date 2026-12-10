@@ -10,11 +10,11 @@ import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.j
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {INK} from '../characters/ink';
 
 // Every .glb the film uses. All are loaded once per render tab, before the first frame.
-const FILES = ['props/steamer.glb', 'props/room.glb', 'props/berlin.glb', 'props/dapitan.glb',
-  'characters/rizal/rizal.glb', 'characters/pepe/pepe.glb', 'characters/paciano/paciano.glb'];
+const FILES = ['props/steamer.glb', 'props/room.glb', 'props/berlin.glb', 'props/dapitan.glb'];
 const loaded: Record<string, GLTF> = {};
 const preload = delayRender('preload .glb files');
 const ready: Promise<void> = Promise.all(FILES.map((f) => new GLTFLoader().loadAsync(staticFile(f)).then((g) => { loaded[f] = g; })))
@@ -38,61 +38,70 @@ export const useAssets = (files: string[]) => {
   return Object.fromEntries(files.map((f) => [f, loaded[f]])) as Record<string, GLTF>;
 };
 
-/**
- * Swap glTF materials for lit physical ones: matte cloth, skin with a soft sheen, glossy eyes.
- * Glowing materials (candle, windows) stay unlit; `tint` makes a flat silhouette.
- */
-const shade = (root: THREE.Object3D, tint?: string) => {
+/** Swap glTF materials for lit ones: matte surfaces; glowing ones (candle, windows) stay unlit. */
+const shade = (root: THREE.Object3D) => {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
     const src = m.material as THREE.MeshStandardMaterial;
     const glow = src.emissive && src.emissive.getHex() !== 0;
-    const name = src.name ?? '';
-    m.material = tint
-      ? new THREE.MeshStandardMaterial({color: tint, roughness: 1})
-      : glow
-        ? new THREE.MeshBasicMaterial({color: src.emissive})
-        : name.startsWith('skin')
-          ? new THREE.MeshPhysicalMaterial({color: src.color, roughness: 0.55, sheen: 0.5, sheenRoughness: 0.6, sheenColor: new THREE.Color('#ffcfb0')})
-          : o.name.includes('eyewhite') || o.name.includes('iris') || o.name.includes('pupil')
-            ? new THREE.MeshPhysicalMaterial({color: src.color, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1})
-            : new THREE.MeshStandardMaterial({color: src.color, roughness: 0.82});
+    m.material = glow ? new THREE.MeshBasicMaterial({color: src.emissive}) : new THREE.MeshStandardMaterial({color: src.color, roughness: 0.82});
     m.castShadow = !glow;
     m.receiveShadow = true;
   });
 };
 
-export type Pose = {clip: string; time: number; weight?: number}[];
+/**
+ * Ink outline, `px` wide on the 1920x1080 layout: back faces pushed out along smoothed normals in screen
+ * space, so solid props get the same dark line as the drawn characters.
+ */
+const inkLine = (px: number) => new THREE.ShaderMaterial({
+  uniforms: {...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: {value: px}, res: {value: new THREE.Vector2(1920, 1080)}, ink: {value: new THREE.Color(INK)}},
+  vertexShader: `uniform float px; uniform vec2 res;
+#include <fog_pars_vertex>
+void main() {
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+  vec4 clip = projectionMatrix * mvPosition;
+  vec2 dir = (projectionMatrix * vec4(normalMatrix * normal, 0.0)).xy;
+  clip.xy += normalize(dir + 1e-6) * px * 2.0 / res * clip.w;
+  gl_Position = clip;
+#include <fog_vertex>
+}`,
+  fragmentShader: `uniform vec3 ink;
+#include <fog_pars_fragment>
+void main() {
+  gl_FragColor = vec4(ink, 1.0);
+#include <fog_fragment>
+}`,
+  side: THREE.BackSide,
+  fog: true,
+});
 
-/** One character: its own copy of the model and its own mixer. Pose comes from the frame only. */
-export const Character: React.FC<{g: GLTF; pose: Pose; position: THREE.Vector3Tuple; rotY: number; tint?: string; prop?: (root: THREE.Object3D) => void}> = ({g, pose, position, rotY, tint, prop}) => {
-  const rig = useMemo(() => {
-    const root = clone(g.scene);
-    shade(root, tint);
-    prop?.(root);
-    const mixer = new THREE.AnimationMixer(root);
-    const actions = Object.fromEntries(g.animations.map((c) => [c.name, mixer.clipAction(c)]));
-    return {root, mixer, actions};
-  }, [g, tint, prop]);
-  Object.values(rig.actions).forEach((a) => a.stop());
-  for (const p of pose) {
-    const a = rig.actions[p.clip];
-    if (!a) throw new Error(`clip ${p.clip} missing`);
-    a.play();
-    a.setEffectiveWeight(p.weight ?? 1);
-  }
-  // Every action gets the same time here; poses that need different times use separate characters.
-  rig.mixer.setTime(pose[0]?.time ?? 0);
-  return <primitive object={rig.root} position={position} rotation={[0, rotY, 0]} />;
+/** A copy of the mesh with welded vertices and smooth normals, so the outline has no gaps at hard corners. */
+const hull = (m: THREE.Mesh, line: THREE.Material) => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', m.geometry.getAttribute('position'));
+  g.setIndex(m.geometry.index);
+  const welded = mergeVertices(g);
+  welded.computeVertexNormals();
+  return new THREE.Mesh(welded, line);
 };
 
-export const Set: React.FC<{g: GLTF}> = ({g}) => {
+/** A Blender set with ink outlines. `hide` takes out parts by name, such as a wall the camera must see through. */
+export const Set: React.FC<{g: GLTF; ink?: number; hide?: string[]}> = ({g, ink = 2.5, hide = []}) => {
   const root = useMemo(() => {
     const r = g.scene.clone(true);
     shade(r);
+    const line = inkLine(ink);
+    const solid: THREE.Mesh[] = [];
+    r.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && !(m.material as THREE.Material & {isMeshBasicMaterial?: boolean}).isMeshBasicMaterial) solid.push(m);
+    });
+    for (const m of solid) m.add(hull(m, line));
+    for (const name of hide) r.getObjectByName(name)!.visible = false;
     return r;
-  }, [g]);
+  }, [g, ink, hide.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   return <primitive object={root} />;
 };
 
@@ -130,7 +139,7 @@ const Env: React.FC<{intensity: number}> = ({intensity}) => {
 
 /**
  * Lens: depth of field (BokehPass, focus in metres from the camera) and a light bloom on bright
- * highlights, then ACES tone mapping in the OutputPass. Rendering goes through the composer:
+ * highlights, then neutral tone mapping in the OutputPass (it keeps the drawings' whites and hues). Rendering goes through the composer:
  * a useFrame at priority 1 replaces R3F's own render, and Remotion's frame renderer calls it.
  */
 export type Lens = {focus: number; aperture?: number; maxblur?: number; bloom?: number; threshold?: number};
@@ -144,6 +153,18 @@ const Post: React.FC<Lens> = ({focus, aperture = 0.0012, maxblur = 0.006, bloom 
     composer.setSize(width, height);
     composer.addPass(new RenderPass(scene, camera));
     const bokeh = new BokehPass(scene, camera, {focus, aperture, maxblur});
+    // Drawn cutouts write depth through their own alpha-tested material (Drawing's userData.depth), so the
+    // blur follows the drawn outline, not the plane's rectangle.
+    const depthPass = bokeh.render.bind(bokeh);
+    bokeh.render = (...args: Parameters<BokehPass['render']>) => {
+      const swap: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+      scene.traverse((o) => {
+        if (o.userData.depth) swap.push([o as THREE.Mesh, (o as THREE.Mesh).material]);
+      });
+      for (const [m] of swap) m.material = m.userData.depth;
+      depthPass(...args);
+      for (const [m, mat] of swap) m.material = mat;
+    };
     composer.addPass(bokeh);
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.5, threshold));
     composer.addPass(new OutputPass());
@@ -162,7 +183,7 @@ export const Stage: React.FC<{children: React.ReactNode; lens: Lens; env?: numbe
   const {width, height} = useVideoConfig();
   return (
     <ThreeCanvas width={width} height={height} shadows="percentage"
-      gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: exposure}}>
+      gl={{antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: exposure}}>
       <Env intensity={env} />
       {children}
       <Post {...lens} />

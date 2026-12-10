@@ -2,7 +2,7 @@ import {useThree} from '@react-three/fiber';
 import {useLayoutEffect, useMemo} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {cancelRender, continueRender, delayRender} from 'remotion';
-import {LinearFilter, SRGBColorSpace, Texture} from 'three';
+import {LinearFilter, MeshDepthMaterial, NoBlending, RGBADepthPacking, SRGBColorSpace, Texture} from 'three';
 import {Figure, type Character, type Pose} from '../characters/Figure';
 import {InkDefs, type View} from '../characters/ink';
 
@@ -17,6 +17,8 @@ type DrawingProps = {
   rotation?: [number, number, number];
   /** Higher numbers are drawn later. Sets use 0, shadows 1, characters 2. */
   order?: number;
+  /** Take the scene's lights and cast a shadow, instead of flat color. */
+  lit?: boolean;
   children: React.ReactNode;
 };
 
@@ -24,7 +26,7 @@ type DrawingProps = {
  * A 2D vector drawing on a flat plane in a three.js scene. The drawing's point (0, 0) lands on `position`.
  * It is redrawn whenever its content changes, and the render waits until the new drawing is on screen.
  */
-export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, children}) => {
+export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, lit, children}) => {
   const advance = useThree((s) => s.advance);
   const [x, y, w, h] = box;
   const tilted = rotation !== undefined;
@@ -45,6 +47,8 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
     }
     return t;
   }, [tilted]);
+  // Depth for the lens blur: only the drawn pixels, not the whole plane (see Post in scenes/Stage3D.tsx).
+  const depth = useMemo(() => Object.assign(new MeshDepthMaterial({depthPacking: RGBADepthPacking, map: texture, alphaTest: 0.5, blending: NoBlending}), {allowOverride: false}), [texture]);
 
   useLayoutEffect(() => {
     const handle = delayRender('Drawing a 2D figure');
@@ -68,9 +72,11 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
 
   return (
     <group position={position} rotation={rotation}>
-      <mesh position={[(x + w / 2) * unit, -(y + h / 2) * unit, 0]} renderOrder={order}>
+      <mesh position={[(x + w / 2) * unit, -(y + h / 2) * unit, 0]} renderOrder={order} castShadow={lit} userData={{depth}}>
         <planeGeometry args={[w * unit, h * unit]} />
-        <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />
+        {lit
+          ? <meshStandardMaterial map={texture} transparent alphaTest={0.02} roughness={1} />
+          : <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />}
       </mesh>
     </group>
   );
@@ -85,13 +91,14 @@ export const Cutout: React.FC<{
   /** Mirror the drawing, so a side view faces the viewer's right. */
   flip?: boolean;
   sharpness?: number;
-}> = ({who, view, pose, position: [x, y, z], flip, sharpness}) => (
+  lit?: boolean;
+}> = ({who, view, pose, position: [x, y, z], flip, sharpness, lit}) => (
   <>
     <mesh renderOrder={1} position={[x, y + 0.004, z + 0.02]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.34 * who.scale, 0.13 * who.scale, 1]}>
       <circleGeometry args={[1, 48]} />
       <meshBasicMaterial color="#1a0f0c" transparent opacity={0.38} depthWrite={false} toneMapped={false} />
     </mesh>
-    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2}>
+    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2} lit={lit}>
       {/* The extra 9 units lift the ink under the soles above the floor. */}
       <g transform={`scale(${flip ? -1 : 1} 1) translate(0 -969)`}><Figure who={who} view={view} pose={pose} /></g>
     </Drawing>
