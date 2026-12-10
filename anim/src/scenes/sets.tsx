@@ -4,19 +4,21 @@
  * shot, matched to the narration in data/timing.json.
  */
 import React, {useMemo} from 'react';
-import {AbsoluteFill, interpolate} from 'remotion';
+import {AbsoluteFill, interpolate, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import type {Character, Pose} from '../characters/Figure';
 import {SIT, blinks, breathe, idle, layer, point, talk, walk} from '../characters/motions';
+import {Teodora} from '../characters/Teodora';
 import {Bonifacio, Burgos, CivilGuard, DelPilar, Farmer, Friar, Gomez, Judge, Katipunero, KatipuneroHat, LopezJaena, Official, PupilBoy, PupilGirl, StudentBowler, StudentC, StudentD, StudentMustache, Teacher, Valenzuela, Ventura, Zamora} from '../characters/cast';
 import {Group} from '../characters/Group';
-import {Sheet} from '../characters/held';
+import {Book, Sheet} from '../characters/held';
 import {C, F} from '../style';
 import {Paciano} from '../characters/Paciano';
+import {Pepe} from '../characters/Pepe';
 import {Rizal, YoungRizal} from '../characters/Rizal';
 import {Label, YearTag} from '../ui';
 import {Cam, Set, Sky, Stage, Sun, dist, useAssets, useSeconds} from './Stage3D';
-import {Birds, Block, Clouds, Flag, Flame, Flurry, Palm, Ridge, Sea, Shaft, SkyDome, Smoke, Solid, arcade, blotches, brick, gable, ground, lathe, matte, paint, planks, plaster, roofTiles, stone, thatch, tiles, useImages, wallpaper, weave, type V3} from './kit';
+import {Birds, Block, Books, Cane, Clouds, Flag, Flame, Flurry, Palm, Ridge, Sea, Shaft, SkyDome, Smoke, Solid, arcade, blotches, brick, capiz, gable, ground, lathe, matte, paint, planks, plaster, roofTiles, stone, thatch, tiles, useImages, wallpaper, weave, type V3} from './kit';
 import {Overlay, Puppet, STEAMER_HIDE, STRIDE, clamp01, mix3, ramp, steamerSkin, useDolly} from './scenes';
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -135,7 +137,7 @@ export const BagumbayanScene: React.FC<{year: 1872 | 1896}> = ({year}) => {
         <Cam pos={cam} look={look} fov={early ? 34 : 36} />
       </Stage>
       <Overlay>
-        <YearTag text={String(year)} />
+        <YearTag text={String(year === 1896 ? Math.round(1882 + 14 * (1 - (1 - clamp01((t - 0.4) / 1.6)) ** 2)) : year)} />
         <Label x={300} y={150} text="Bagumbayan, Manila" size={44} delay={8} />
       </Overlay>
     </AbsoluteFill>
@@ -659,7 +661,7 @@ const Armchair: React.FC<{at: V3; glow: number}> = ({at, glow}) => {
       <Block at={[-0.05, 0.41, 0.17]} size={[0.34, 0.02, 0.12]} mat={wood} line={1.2} />
       <mesh position={[-0.1, 0.425, 0.17]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.07, 0.13]} />
-        <meshBasicMaterial color={glow > 0.01 ? '#cfe4ff' : '#111215'} toneMapped={glow < 0.01} transparent opacity={0.4 + 0.6 * glow} />
+        <meshBasicMaterial color={glow > 0.01 ? [2.0, 2.3, 2.6] : '#111215'} toneMapped={glow < 0.01} transparent opacity={0.4 + 0.6 * glow} />
       </mesh>
     </group>
   );
@@ -669,7 +671,7 @@ const Armchair: React.FC<{at: V3; glow: number}> = ({at, glow}) => {
 export const ClassroomScene: React.FC = () => {
   const t = useSeconds();
   const k = useDolly();
-  const cam = mix3([0.9, 1.05, 2.9], [0.35, 1.0, 2.5], k);
+  const cam = mix3([1.1, 1.1, 3.3], [0.6, 1.05, 2.9], k);
   const mats = useMemo(() => ({
     lower: matte('#ffffff', plaster('#6b927a')),
     upper: matte('#ffffff', plaster('#efe6cf')),
@@ -719,6 +721,401 @@ export const ClassroomScene: React.FC = () => {
         <Cam pos={cam} look={[-0.8, 0.85, -1.0]} fov={40} />
       </Stage>
       <Overlay />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- A1-1: Calamba, cane fields and the family's books ----------
+
+/** A bahay na bato: a stone ground floor, a wooden upper floor with a band of sliding capiz windows, a tiled roof. */
+const BahayNaBato: React.FC<{at: V3; rot?: number}> = ({at, rot = 0}) => {
+  const m = useMemo(() => ({
+    stone: matte('#ffffff', stone('#b9aa8a', 6)),
+    wood: matte('#ffffff', planks('#6a4a2e', 8)),
+    capiz: matte('#ffffff', capiz(), 0.7),
+    roof: matte('#ffffff', roofTiles('#9a4a32')),
+    dark: matte('#2a1d14'),
+    trim: matte('#4a3020'),
+  }), []);
+  return (
+    <group position={at} rotation={[0, rot, 0]}>
+      <Block at={[0, 1.2, 0]} size={[7, 2.4, 5]} mat={m.stone} tile={1.4} line={2} />
+      <Block at={[0, 0.95, 2.51]} size={[1.4, 1.9, 0.04]} mat={m.dark} line={1.5} />
+      {[-2.4, 2.4].map((x) => <Block key={x} at={[x, 1.4, 2.51]} size={[0.7, 0.7, 0.04]} mat={m.dark} line={1.2} />)}
+      <Block at={[0, 3.45, 0]} size={[7.6, 2.1, 5.6]} mat={m.wood} tile={1} line={2} />
+      {Array.from({length: 6}, (_, i) => <Block key={i} at={[-3.1 + i * 1.24, 3.6, 2.81]} size={[1.12, 1.2, 0.04]} mat={m.capiz} tile={0.6} line={1.2} />)}
+      <Block at={[0, 2.78, 2.82]} size={[7.4, 0.3, 0.04]} mat={m.trim} line={1} />
+      <group position={[0, 4.5, 0]} rotation={[0, Math.PI / 2, 0]}><Solid geo={gable(6.6, 8.4, 2.0, 1.4)} mat={m.roof} line={2} /></group>
+    </group>
+  );
+};
+
+/** "They rented large tracts of sugar land...": the camera rises out of the cane to the house, Makiling behind. */
+export const CalambaScene: React.FC = () => {
+  const t = useSeconds();
+  const k = useDolly();
+  const cam = mix3([0.9, 1.35, 5.6], [-0.3, 3.4, 7.4], k);
+  const look = mix3([-1.2, 1.9, -12], [-1.2, 2.4, -14], k);
+  const field = useMemo(() => ({
+    soil: matte('#ffffff', ground('#7d7445', 300)),
+    road: matte('#ffffff', ground('#b39a6c')),
+  }), []);
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, [-1, 2, -11]), aperture: 0.0014, maxblur: 0.008, bloom: 0.3, threshold: 0.95}} env={0.3} exposure={1.0}>
+        <Sky color="#dfe8ee" fog={['#dfe6e4', 40, 270]} />
+        <SkyDome top="#4f84c0" mid="#9cc2e2" low="#eedfc2" sun={[0.62, 0.16, -1]} sunSize={0.03} glow={1.2} />
+        <Clouds n={11} seed={12} y={[18, 46]} z={[-260, -150]} size={80} color="#ffffff" />
+        <Ridge z={-250} h={16} color="#7e93ab" haze="#dfe4e2" seed={31} peaks={0.6} />
+        <Ridge z={-160} h={40} w={260} x={-40} color="#4f6f7c" haze="#c3d3d0" seed={9} peaks={0.5} taper />
+        <Ridge z={-90} h={5} color="#4f6a44" haze="#b9c9b4" seed={6} trees={0.9} />
+        <hemisphereLight args={['#e8f0ff', '#6a6040', 0.7]} />
+        <Sun pos={[9, 7, -6]} color="#fff0d6" intensity={2.6} size={14} />
+        <Block at={[0, -0.05, -40]} size={[300, 0.1, 110]} mat={field.soil} tile={3} line={0} cast={false} />
+        <Block at={[-1.0, -0.03, -6]} size={[1.3, 0.04, 26]} mat={field.road} tile={1.5} line={0} cast={false} />
+        <Block at={[2, -0.02, -6.3]} size={[30, 0.04, 1.1]} mat={field.road} tile={1.5} line={0} cast={false} />
+        <Cane x={[-36, -1.9]} z={[-60, -7.2]} seed={1} />
+        <Cane x={[-0.1, 36]} z={[-60, -7.2]} seed={2} />
+        <Cane x={[1.7, 9]} z={[-5.4, 6.4]} seed={3} />
+        <BahayNaBato at={[-1.2, 0, -19]} />
+        {[[-6.5, -17, 8, 1.1, 11], [4.4, -20.5, 9, -0.8, 12], [6.6, -16.5, 7, 0.9, 13], [-9.5, -22, 8.5, -1, 14], [-13, -15, 7.5, 0.8, 15], [12, -24, 8, -0.9, 16]].map(([x, z, h, l, s]) => <Palm key={s} at={[x, 0, z]} h={h} lean={l} seed={s} dir={s} />)}
+        <Smoke at={[1.2, 6.2, -21]} wind={[0.4, 0, -0.1]} rise={0.6} size={0.9} n={10} life={6} color="#e6e2da" opacity={0.4} />
+        <Birds from={[-24, 11, -40]} vel={[2.4, 0.15, 0.4]} n={6} size={0.7} start={1.5} />
+        {[0, 1.6].map((lag, i) => (
+          <Puppet key={i} cam={cam} at={[-0.7 - 0.75 * Math.max(0, t - lag), 0, -6.3]} who={Farmer} view="side" pose={layer(walk(Math.max(0, t - lag) * 0.75 / STRIDE), {blink: blinks(t, 2 + i, 4.4)})} />
+        ))}
+        {/* Doña Teodora and young Pepe on the road between the fields */}
+        <Puppet cam={cam} at={[-1.25, 0, -9.2]} who={Teodora} view="front" pose={layer(breathe(t), {blink: blinks(t, 1.8, 4.6)})} />
+        <Puppet cam={cam} at={[-0.72, 0, -9.0]} who={Pepe} view="front" pose={layer(breathe(t, 0.5), {head: 3 * Math.sin(t * 0.8), blink: blinks(t, 2.6, 5.2)})} />
+        <Cam pos={cam} look={look} fov={36} />
+      </Stage>
+      <Overlay>
+        <Label x={300} y={150} text="Calamba, Laguna" size={46} delay={8} color="#f3e6c8" />
+      </Overlay>
+    </AbsoluteFill>
+  );
+};
+
+/** "...owned a home library of over a thousand books": a wall of shelves; young Pepe reads in the window light. */
+export const LibraryScene: React.FC = () => {
+  const t = useSeconds();
+  const k = useDolly();
+  const cam = mix3([-2.3, 1.15, 2.4], [0.9, 0.95, 2.1], k);
+  const look = mix3([-1.9, 0.95, -1], [1.6, 0.7, -0.6], k);
+  const m = useMemo(() => ({
+    wall: matte('#ffffff', plaster('#e3d4b4')),
+    floor: matte('#ffffff', planks('#5e402a', 6)),
+    case: matte('#ffffff', planks('#3e2616', 3)),
+    capiz: matte('#ffffff', capiz(), 0.9, {emissive: '#fff1d6', emissiveMap: capiz(), emissiveIntensity: 0.9}),
+    beam: matte('#3a2416'),
+  }), []);
+  const SHELVES = [0.06, 0.36, 0.66, 0.96, 1.26, 1.56, 1.86, 2.16];
+  const pepe: V3 = [2.05, 0.26 - 0.27 * Pepe.scale, -0.5];
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, look), aperture: 0.0016, maxblur: 0.006, bloom: 0.25, threshold: 1.1}} env={0.25} exposure={1.0}>
+        <Sky color="#2a2019" />
+        <hemisphereLight args={['#e5cfa6', '#3a2a1d', 0.8]} />
+        <Sun pos={[4.5, 3.2, -4]} color="#ffe2b0" intensity={2.4} size={5} />
+        <pointLight position={[2.4, 1.2, -1.0]} color="#ffd9a0" intensity={0.7} distance={3.5} decay={1.5} />
+        <Block at={[0, -0.05, 0]} size={[10, 0.1, 6]} mat={m.floor} tile={1.6} line={0} cast={false} />
+        <Block at={[-0.5, 1.3, -1.4]} size={[9, 2.6, 0.2]} mat={m.wall} tile={1.5} line={1.5} />
+        <Block at={[3.3, 1.3, 0.2]} size={[0.2, 2.6, 3.4]} mat={m.wall} tile={1.5} line={1.5} />
+        <Block at={[3.19, 1.45, -0.4]} size={[0.04, 1.2, 1.4]} mat={m.capiz} tile={0.6} line={1.5} />
+        <Shaft from={[3.15, 1.45, -0.4]} to={[1.9, 0, -0.35]} r={[0.5, 0.85]} color="#ffe6bc" opacity={0.1} motes={60} />
+        <Block at={[-0.5, 2.62, 0]} size={[9, 0.06, 6]} mat={m.beam} line={0} />
+        {Array.from({length: 6}, (_, i) => {
+          const x = -4.2 + i * 1.08;
+          return (
+            <group key={i}>
+              <Block at={[x, 1.2, -1.2]} size={[1.06, 2.4, 0.04]} mat={m.case} tile={1} line={1} />
+              {[-0.52, 0.52].map((dx) => <Block key={dx} at={[x + dx, 1.2, -1.06]} size={[0.04, 2.4, 0.32]} mat={m.case} tile={1} line={1.2} />)}
+              {SHELVES.map((y) => <Block key={y} at={[x, y - 0.02, -1.06]} size={[1.04, 0.035, 0.3]} mat={m.case} tile={1} line={1} />)}
+              <Books at={[x, 0, -1.05]} shelves={SHELVES} width={1.0} seed={40 + i} />
+            </group>
+          );
+        })}
+        <Block at={[2.05, 0.13, -0.5]} size={[0.5, 0.26, 0.3]} mat={matte('#ffffff', planks('#8a6440', 3))} tile={1} line={1.5} />
+        <Puppet cam={cam} at={pepe} who={Pepe} view="side" flip
+          pose={layer(SIT, {armL: [62, 46], holdL: {item: <Book />}, head: -12 + 2 * Math.sin(t * 0.7)}, breathe(t, 0.4), {blink: blinks(t, 1.7, 4.1)})} />
+        <Cam pos={cam} look={look} fov={36} />
+      </Stage>
+      <Overlay />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- A3-7: the lamp in the Fili ----------
+
+/** The novel's lamp on a feast table: its flame swells as the narrator speaks of an explosion, then gutters out. */
+export const LampScene: React.FC = () => {
+  const t = useSeconds();
+  const {durationInFrames, fps} = useVideoConfig();
+  const T = durationInFrames / fps;
+  const k = useDolly();
+  const swell = ramp(t, 3.5, T - 2.2);
+  const out = ramp(t, T - 1.6, T - 1.2);
+  const lit = (1 + 1.4 * swell) * (1 - out);
+  const cam = mix3([0, 1.3, 5.4], [0, 1.0, 1.15], k);
+  const m = useMemo(() => ({
+    floor: matte('#ffffff', planks('#3a2618', 6)),
+    lower: matte('#ffffff', planks('#3c2618', 5)),
+    upper: matte('#ffffff', wallpaper('#4a1f1f', '#5e2a28')),
+    cloth: matte('#eee7da', undefined, 0.9),
+    gold: matte('#c49a48', undefined, 0.3, {metalness: 0.7}),
+    plate: matte('#f6f2ea', undefined, 0.3),
+  }), []);
+  const guests: [Character, number, number][] = [[StudentC, -1, -3.0], [Official, 1, -3.0], [Judge, -1, -1.9], [StudentD, 1, -1.9], [StudentMustache, -1, -0.2], [StudentBowler, 1, -0.2]];
+  const PLATE = lathe([[0, 0], [0.09, 0.004], [0.12, 0.016], [0.125, 0.018]], 20);
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, [0, 0.85, -1.1]), aperture: 0.002, maxblur: 0.008, bloom: 0.55 + 0.25 * swell * (1 - out), threshold: 0.85}} env={0.08} exposure={0.95}>
+        <Sky color="#0b0807" />
+        <hemisphereLight args={['#5a4030', '#120c08', 0.25]} />
+        <Block at={[0, -0.05, 0]} size={[6, 0.1, 12]} mat={m.floor} tile={1.6} line={0} cast={false} />
+        {[-2.2, 2.2].map((x) => (
+          <group key={x}>
+            <Block at={[x, 0.45, -1]} size={[0.1, 0.9, 10]} mat={m.lower} tile={1} line={1} />
+            <Block at={[x, 1.85, -1]} size={[0.08, 1.9, 10]} mat={m.upper} tile={1.2} line={1} />
+          </group>
+        ))}
+        <Block at={[0, 1.4, -5.6]} size={[4.4, 2.8, 0.1]} mat={m.upper} tile={1.2} line={1} />
+        <Block at={[0, 0.46, -1.1]} size={[1.3, 0.04, 5.6]} mat={m.cloth} line={1.5} />
+        <Block at={[0, 0.36, -1.1]} size={[1.34, 0.2, 5.64]} mat={m.cloth} line={1.5} />
+        {guests.map(([, x, z]) => <Chair key={`${x}${z}`} at={[x * 0.92, 0, z]} rot={x < 0 ? 0 : Math.PI} />)}
+        {guests.map(([, x, z]) => <Solid key={`p${x}${z}`} geo={PLATE} mat={m.plate} at={[x * 0.42, 0.48, z]} line={1} />)}
+        {guests.map(([, x, z]) => <Solid key={`g${x}${z}`} geo={GLASS} mat={matte('#d8e6ea', undefined, 0.1, {transparent: true, opacity: 0.55})} at={[x * 0.42, 0.48, z - 0.2]} line={0.8} />)}
+        {[-2.9, 0.6].map((z) => (
+          <group key={z} position={[0, 0.48, z]}>
+            <Solid geo={lathe([[0.07, 0], [0.06, 0.02], [0.015, 0.05], [0.012, 0.3], [0.02, 0.32], [0, 0.33]], 16)} mat={m.gold} line={1} />
+            {[-0.12, 0, 0.12].map((dx) => <Flame key={dx} at={[dx, 0.36 + (dx ? 0 : 0.04), 0]} size={0.05} light={dx ? 0 : 0.6 * (1 - 0.6 * out)} range={3} seed={Math.round(z * 10 + dx * 100)} />)}
+            <Block at={[0, 0.3, 0]} size={[0.26, 0.015, 0.015]} mat={m.gold} line={0.8} />
+          </group>
+        ))}
+        {/* the lamp: a gilt stand, a glass globe lit from within, a chimney */}
+        <group position={[0, 0.48, -1.1]}>
+          <Solid geo={lathe([[0.13, 0], [0.12, 0.03], [0.05, 0.07], [0.035, 0.2], [0.07, 0.25], [0, 0.26]], 24)} mat={m.gold} line={1.4} />
+          <mesh position={[0, 0.39, 0]}>
+            <sphereGeometry args={[0.14, 32, 20]} />
+            <meshStandardMaterial color="#f6dcb0" emissive="#ffb35c" emissiveIntensity={0.3 + 1.1 * lit} transparent opacity={0.88} roughness={0.2} />
+          </mesh>
+          <Solid geo={lathe([[0.045, 0.5], [0.03, 0.56], [0.03, 0.72], [0.04, 0.74], [0, 0.74]], 16)} mat={matte('#e9e2d4', undefined, 0.15, {transparent: true, opacity: 0.5})} line={0.8} />
+          <Flame at={[0, 0.4, 0]} size={0.09 * lit} light={1.8 * lit} range={6} color="#ffb060" shadow />
+          {out > 0 && <Smoke at={[0, 0.74, 0]} wind={[0, 0, 0]} rise={0.35} size={0.12} n={6} life={2.5} color="#8a8070" opacity={0.6 * (1 - ramp(t, T - 0.6, T))} />}
+        </group>
+        {guests.map(([who, x, z], i) => <Puppet key={i} cam={cam} at={[x * 0.95, 0, z]} who={who} view="side" flip={x < 0} dark={0.9} pose={layer(SIT, breathe(t, i * 0.4), {head: -4 + 3 * Math.sin(t * 0.5 + i)})} />)}
+        <Cam pos={cam} look={[0, 0.82, -1.1]} fov={34} />
+      </Stage>
+      <Overlay>
+        <YearTag text="1891" />
+        <Label x={300} y={150} text="In the novel" size={40} delay={8} color="#f3e6c8" />
+        <AbsoluteFill style={{backgroundColor: '#000', opacity: ramp(t, T - 0.9, T - 0.2)}} />
+      </Overlay>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- A4-1: La Liga Filipina, then Fort Santiago ----------
+
+/** Tondo, July 1892: Rizal reads the Liga's statutes to the founding members by lamplight. */
+export const LigaScene: React.FC = () => {
+  const img = useImages();
+  const t = useSeconds();
+  const k = useDolly();
+  const cam = mix3([0.3, 2.0, 2.7], [0.15, 1.8, 2.0], k);
+  const m = useMemo(() => ({
+    wall: matte('#ffffff', plaster('#d6c6a2')),
+    floor: matte('#ffffff', planks('#5a3c26', 6)),
+    wood: matte('#ffffff', planks('#4a2f1c', 3)),
+    capiz: matte('#6a6a74', capiz(), 0.9),
+    statutes: new THREE.MeshStandardMaterial({map: img['archival/act4/liga_estatuto_1892.jpg'], roughness: 0.95}),
+  }), [img]);
+  const members: [Character, number, number][] = [[StudentC, -0.75, -1.85], [Official, 0.75, -1.85], [StudentD, -0.75, -1.0], [StudentMustache, 0.75, -1.0]];
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, [0, 1.1, -2.85]), aperture: 0.0016, maxblur: 0.007, bloom: 0.45, threshold: 0.9}} env={0.1} exposure={1.0}>
+        <Sky color="#120d0a" />
+        <hemisphereLight args={['#c7a27a', '#1a120c', 0.35]} />
+        <directionalLight position={[-3, 3, 1]} color="#6f86c8" intensity={0.25} />
+        <Block at={[0, -0.05, -1]} size={[7, 0.1, 7]} mat={m.floor} tile={1.6} line={0} cast={false} />
+        <Block at={[0, 1.3, -3.4]} size={[7, 2.6, 0.2]} mat={m.wall} tile={1.5} line={1.5} />
+        <Block at={[-2.6, 1.3, -1]} size={[0.2, 2.6, 5]} mat={m.wall} tile={1.5} line={1.5} />
+        {[-1.6, 1.6].map((x) => <Block key={x} at={[x, 1.45, -3.29]} size={[1.3, 1.1, 0.04]} mat={m.capiz} tile={0.6} line={1.5} />)}
+        <Block at={[0, 2.62, -1]} size={[7, 0.06, 7]} mat={m.wood} line={0} />
+        {[-1.8, -0.2, 1.4].map((z) => <Block key={z} at={[0, 2.52, z]} size={[7, 0.14, 0.16]} mat={m.wood} line={1.2} />)}
+        {/* the table, its legs, the statutes and a candle */}
+        <Block at={[0, 0.47, -1.45]} size={[0.95, 0.05, 2.3]} mat={m.wood} tile={1} line={1.5} />
+        {[[-0.4, -2.5], [0.4, -2.5], [-0.4, -0.4], [0.4, -0.4]].map(([x, z]) => <Block key={`${x}${z}`} at={[x, 0.22, z]} size={[0.05, 0.44, 0.05]} mat={m.wood} line={1} />)}
+        <mesh position={[0.05, 0.497, -2.25]} rotation={[-Math.PI / 2, 0, 0.12]} material={m.statutes}><planeGeometry args={[0.24, 0.34]} /></mesh>
+        {[[-0.18, -1.3, 0.1], [0.2, -1.15, -0.2]].map(([x, z, r]) => <Block key={x} at={[x, 0.5, z]} rot={[0, r, 0]} size={[0.18, 0.004, 0.25]} mat={matte('#efe6cf')} line={0.8} />)}
+        {members.map(([, x, z]) => <Chair key={`${x}${z}`} at={[x, 0, z]} rot={x < 0 ? 0 : Math.PI} />)}
+        {/* the hanging oil lamp over the table */}
+        <Block at={[0, 2.25, -1.45]} size={[0.012, 0.5, 0.012]} mat={matte('#222')} line={0} />
+        <Solid geo={lathe([[0.02, 0], [0.16, -0.06], [0.2, -0.1], [0, -0.1]], 20)} mat={matte('#3a3a3e', undefined, 0.4, {side: THREE.DoubleSide})} at={[0, 2.02, -1.45]} line={1} />
+        <Flame at={[0, 1.86, -1.45]} size={0.08} light={2.6} range={6} color="#ffbe70" shadow />
+        {members.map(([who, x, z], i) => <Puppet key={i} cam={cam} at={[x * 1.03, 0, z]} who={who} view="side" flip={x < 0}
+          pose={layer(SIT, breathe(t, i * 0.4), {head: 3 * Math.sin(t * 0.6 + i), blink: blinks(t, 1.8 + i * 0.5, 4 + i)})} />)}
+        <Puppet cam={cam} at={[0, 0, -2.85]} who={Rizal} view="front" pose={layer(breathe(t), {head: 2.5 * Math.sin(t * 1.1), blink: blinks(t, 2.3, 5.1)})} />
+        <Cam pos={cam} look={[0, 0.85, -2.2]} fov={34} />
+      </Stage>
+      <Overlay>
+        <YearTag text="1892" />
+        <Label x={300} y={150} text="La Liga Filipina · Tondo" size={42} delay={8} color="#f3e6c8" />
+      </Overlay>
+    </AbsoluteFill>
+  );
+};
+
+/** "Three days later, he was arrested": the gate of Fort Santiago at night; the door swings shut. */
+export const GateScene: React.FC = () => {
+  const t = useSeconds();
+  const cam = mix3([0.9, 1.4, 5.2], [0.6, 1.5, 4.4], clamp01(t / 3));
+  const shut = ramp(t, 0.7, 1.8);
+  const swing = 1.35 * (1 - shut * shut);
+  const m = useMemo(() => ({
+    wall: matte('#ffffff', stone('#8f8a7c', 7)),
+    door: matte('#ffffff', planks('#4a3020', 7)),
+    iron: matte('#1a1a1c', undefined, 0.5),
+    ground: matte('#ffffff', stone('#6f6a5e', 10)),
+  }), []);
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, [0, 1.8, -6]), aperture: 0.0012, maxblur: 0.006, bloom: 0.5, threshold: 0.85}} env={0.08} exposure={1.0}>
+        <Sky color="#0b1020" fog={['#141b30', 20, 120]} />
+        <SkyDome top="#05070f" mid="#121a33" low="#24304f" sun={[-0.35, 0.4, -1]} sunColor="#e8ecf5" sunSize={0.018} glow={0.6} stars={1} />
+        <hemisphereLight args={['#5a6a9a', '#0e0c0a', 0.35]} />
+        <directionalLight position={[-6, 8, 4]} color="#a9b8e0" intensity={0.5} />
+        <Block at={[0, -0.05, -2]} size={[60, 0.1, 30]} mat={m.ground} tile={1.4} line={0} cast={false} />
+        <Solid geo={arcade(6, 6.4, 2.4, 1, 2.6, 2.8, 1.3)} mat={m.wall} at={[0, 0, -6]} line={2} />
+        {[-1, 1].map((s) => <Block key={s} at={[s * 13, 3, -6]} size={[20, 6, 2.2]} mat={m.wall} tile={1.3} line={2} />)}
+        {Array.from({length: 23}, (_, i) => <Block key={i} at={[-22 + i * 2, 6.75, -5.2]} size={[1.1, 0.9, 0.6]} mat={m.wall} tile={1.3} line={1.5} />)}
+        {/* the courtyard beyond the gate, lit by a lantern */}
+        <pointLight position={[0.5, 2.4, -9]} color="#ffb870" intensity={2.4} distance={8} decay={1.4} />
+        <Puppet cam={cam} at={[0.4, 0, -8.6]} who={CivilGuard} view="front" dark={0.9} pose={breathe(t)} />
+        {/* two door leaves hinged at the sides of the opening */}
+        {[-1, 1].map((s) => (
+          <group key={s} position={[s * 1.3, 0, -7.1]} rotation={[0, s * swing, 0]}>
+            <Block at={[-s * 0.65, 1.4, 0]} size={[1.28, 2.8, 0.12]} mat={m.door} tile={0.9} line={1.5} />
+            {[0.5, 1.4, 2.3].map((y) => <Block key={y} at={[-s * 0.65, y, 0.07]} size={[1.2, 0.08, 0.02]} mat={m.iron} line={0.8} />)}
+          </group>
+        ))}
+        {[-1, 1].map((s) => (
+          <group key={s}>
+            <Block at={[s * 2.1, 3.3, -4.75]} size={[0.06, 0.06, 0.3]} mat={m.iron} line={0.8} />
+            <Flame at={[s * 2.1, 3.35, -4.55]} size={0.16} light={1.6} range={7} color="#ffb060" seed={s + 3} />
+          </group>
+        ))}
+        <Cam pos={cam} look={[0, 2.0, -6]} fov={38} />
+      </Stage>
+      <Overlay>
+        <YearTag text="1892" />
+        <Label x={300} y={150} text="Fort Santiago, Manila" size={42} delay={8} color="#f3e6c8" />
+      </Overlay>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- O3: not an army, a medical school ----------
+
+const anatomyBoard = () => paint('anatomy', (g, r, w, h) => {
+  g.fillStyle = '#26332c';
+  g.fillRect(0, 0, w, h);
+  blotches(g, r, w, h, 30, '#3c4a42', '#1c2620', 0.25);
+  g.strokeStyle = 'rgba(240,240,230,0.85)';
+  g.fillStyle = 'rgba(240,240,230,0.85)';
+  g.lineWidth = 4;
+  g.lineCap = 'round';
+  g.font = `italic 400 ${h * 0.13}px ${F.body}`;
+  g.fillText('Anatomía', w * 0.06, h * 0.2);
+  for (let i = 0; i < 6; i++) {
+    g.beginPath();
+    g.moveTo(w * 0.06, h * (0.34 + i * 0.1));
+    g.lineTo(w * (0.3 + 0.18 * r()), h * (0.34 + i * 0.1));
+    g.stroke();
+  }
+  // a chalk skeleton on the right half
+  const cx = w * 0.75, top = h * 0.1, k = h * 0.8;
+  const line = (pts: number[][]) => {
+    g.beginPath();
+    pts.forEach(([x, y], i) => (i ? g.lineTo(cx + x * k, top + y * k) : g.moveTo(cx + x * k, top + y * k)));
+    g.stroke();
+  };
+  g.beginPath();
+  g.ellipse(cx, top + 0.07 * k, 0.055 * k, 0.07 * k, 0, 0, Math.PI * 2);
+  g.stroke();
+  line([[0, 0.14], [0, 0.55]]);
+  for (let i = 0; i < 5; i++) {
+    g.beginPath();
+    g.ellipse(cx, top + (0.2 + i * 0.05) * k, (0.1 - i * 0.008) * k, 0.025 * k, 0, 0, Math.PI);
+    g.stroke();
+  }
+  line([[-0.1, 0.17], [0.1, 0.17]]);
+  line([[-0.1, 0.17], [-0.14, 0.36], [-0.16, 0.52]]);
+  line([[0.1, 0.17], [0.14, 0.36], [0.16, 0.52]]);
+  line([[-0.08, 0.55], [0.08, 0.55], [0.05, 0.6], [-0.05, 0.6], [-0.08, 0.55]]);
+  line([[-0.04, 0.6], [-0.06, 0.8], [-0.06, 1.0]]);
+  line([[0.04, 0.6], [0.06, 0.8], [0.06, 1.0]]);
+}, 1024, 512);
+
+/** "He wasn't running away to start an army": shadow ranks fade, and daylight finds him at an anatomy lecture. */
+export const MedicineScene: React.FC = () => {
+  const t = useSeconds();
+  const k = useDolly();
+  const day = ramp(t, 2.8, 3.6);
+  const cam = mix3([0.6, 1.25, 3.6], [0.25, 1.15, 2.7], k);
+  const m = useMemo(() => ({
+    lower: matte('#ffffff', planks('#4a2f1c', 5)),
+    upper: matte('#ffffff', plaster('#e4d8bf')),
+    floor: matte('#ffffff', planks('#6a4a30', 6)),
+    board: matte('#ffffff', anatomyBoard(), 0.9),
+    frame: matte('#3a2416'),
+    brass: matte('#b8913e', undefined, 0.3, {metalness: 0.7}),
+    window: new THREE.MeshStandardMaterial({color: '#fff4dc', emissive: '#fff1d6'}),
+  }), []);
+  m.window.emissiveIntensity = day;
+  const ranks: [Character, number][] = [[Katipunero, -1.6], [KatipuneroHat, -0.8], [Katipunero, 0], [KatipuneroHat, 0.8], [Katipunero, 1.6]];
+  return (
+    <AbsoluteFill>
+      <Stage lens={{focus: dist(cam, [0.7, 1.0, -1.2]), aperture: 0.0016, maxblur: 0.007, bloom: 0.35, threshold: 0.95}} env={0.05 + 0.2 * day} exposure={1.0}>
+        <Sky color="#120d0a" />
+        <hemisphereLight args={['#e5d6b8', '#3a2a1d', 0.12 + 0.6 * day]} />
+        <Sun pos={[-5, 3.5, -1]} color="#fff0d6" intensity={2.6 * day} size={5} />
+        <pointLight position={[0, 1.6, -2.3]} color="#ff5a3a" intensity={2.2 * (1 - day)} distance={6} decay={1.2} />
+        <Block at={[0, -0.05, 0]} size={[8, 0.1, 8]} mat={m.floor} tile={1.6} line={0} cast={false} />
+        <Block at={[0, 0.5, -2.7]} size={[8, 1.0, 0.12]} mat={m.lower} tile={1} line={1.5} />
+        <Block at={[0, 1.8, -2.7]} size={[8, 1.6, 0.1]} mat={m.upper} tile={1.5} line={1.5} />
+        <Block at={[0.2, 1.62, -2.62]} size={[3.1, 1.36, 0.05]} mat={m.frame} line={1.5} />
+        <mesh position={[0.2, 1.62, -2.59]} material={m.board}><planeGeometry args={[2.95, 1.22]} /></mesh>
+        <Block at={[-3.1, 1.3, 0]} size={[0.12, 2.6, 8]} mat={m.upper} tile={1.5} line={1.5} />
+        {[-1.6, 0.6].map((z) => (
+          <group key={z}>
+            <Block at={[-3.03, 1.5, z]} size={[0.04, 1.6, 0.9]} mat={m.window} line={1.5} />
+            {day > 0.01 && <Shaft from={[-3.0, 1.5, z]} to={[-1.2, 0, z + 0.6]} r={[0.45, 0.8]} color="#fff0d6" opacity={0.09 * day} motes={40} />}
+          </group>
+        ))}
+        {/* the lecturer's table: books, a brass microscope */}
+        <Block at={[0.7, 0.47, -1.2]} size={[1.5, 0.05, 0.7]} mat={m.frame} line={1.5} />
+        {[[-0.68, -0.3], [0.68, -0.3], [-0.68, 0.3], [0.68, 0.3]].map(([x, z]) => <Block key={`${x}${z}`} at={[0.7 + x, 0.22, -1.2 + z]} size={[0.05, 0.44, 0.05]} mat={m.frame} line={1} />)}
+        {[[0.2, 0.06, '#6e2a24'], [0.28, 0.05, '#2f4a3a'], [0.24, 0.07, '#2b3550']].map(([w, h, c], i) => <Block key={i} at={[0.25, 0.5 + 0.06 * i + (h as number) / 2, -1.3]} rot={[0, 0.2 * i, 0]} size={[w as number, h as number, 0.3]} mat={matte(c as string)} line={1} />)}
+        <group position={[1.15, 0.5, -1.3]}>
+          <Solid geo={lathe([[0.07, 0], [0.06, 0.02], [0.02, 0.04], [0.02, 0.1], [0, 0.1]], 16)} mat={m.brass} line={1} />
+          <Block at={[0, 0.17, 0]} rot={[0, 0, 0.3]} size={[0.035, 0.18, 0.035]} mat={m.brass} line={1} />
+          <Solid geo={lathe([[0.022, 0], [0.018, 0.16], [0.026, 0.17], [0, 0.17]], 12)} mat={m.brass} at={[0.04, 0.17, 0]} rot={[0, 0, 0.35]} line={1} />
+        </group>
+        {/* a front bench of the students' tier, near the lens */}
+        <Block at={[0.3, 0.5, 1.15]} size={[3.6, 0.05, 0.4]} mat={m.lower} tile={1} line={1.5} />
+        <Block at={[0.3, 0.25, 1.15]} size={[3.6, 0.5, 0.05]} mat={m.lower} tile={1} line={1.5} />
+        {ranks.map(([who, x], i) => (
+          <Puppet key={i} cam={cam} at={[x, 0, -1.9]} who={who} view="front" dark={1} opacity={1 - ramp(t, 2.6, 3.2)} pose={breathe(t, i * 0.3)} />
+        ))}
+        <Puppet cam={cam} at={[1.75, 0, -1.05]} who={Rizal} view="side" opacity={ramp(t, 3.0, 3.5)}
+          pose={layer({armL: [62, 46], holdL: {item: <Book />}, head: -9 + 9 * ramp(t, 4.6, 5.2)}, breathe(t), {blink: blinks(t, 3.8, 5.6)})} />
+        <Cam pos={cam} look={[0.45, 1.05, -1.6]} fov={38} />
+      </Stage>
+      <Overlay>
+        <YearTag text="1882" delay={96} />
+        <Label x={300} y={150} text="Madrid" size={46} delay={96} color="#f3e6c8" />
+      </Overlay>
     </AbsoluteFill>
   );
 };

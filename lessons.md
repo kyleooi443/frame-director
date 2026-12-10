@@ -6,6 +6,8 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [remotion] Give every `<Sequence>` that holds a scene an explicit `durationInFrames`. (Without one, `useVideoConfig().durationInFrames` inside it is the whole shot's length, so the `useDolly` cameras in the second half of split shots stopped halfway and the library shot never reached Pepe.)
+- 2026-12-10 [puppet] In front view, `talk()` lifts the arm out sideways into whoever stands beside the figure: in front view use a head motion, not `talk()`. (Rizal at the head of the Liga table seemed to pat a member's head.)
 - 2026-12-10 [puppet] A front-view arm raised overhead ends behind the big head and reads as a hand on the head: avoid overhead gestures on the drawn puppet, or check a still first. (Bonifacio's raised arm in A4-5 looked like he was scratching his head.)
 - 2026-12-10 [render] When a preloaded promise resolves, mark it `{status: 'fulfilled', value}` so React's `use()` returns at once. After every full render, run the flicker check. (`use()` suspends once on a promise it has not tracked, even a resolved one, so the first 3D shot of each render tab captured 1-3 black frames at 0:04.)
 - 2026-12-10 [render] In a scene that waits for preloaded models, call React's `use(promise)` on every render, never inside an `if`. (A conditional `use(ready)` changed the hook order when React replayed the component, so some render tabs failed with React error #520 wrapping #467, "rendered more hooks".)

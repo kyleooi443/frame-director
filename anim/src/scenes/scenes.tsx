@@ -2,7 +2,8 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import type {Character, Pose} from '../characters/Figure';
-import {Pen, Pointer, Suitcase} from '../characters/held';
+import {CivilGuard} from '../characters/cast';
+import {Pen, Pointer, Sheet, Suitcase} from '../characters/held';
 import type {View} from '../characters/ink';
 import {SIT, blinks, breathe, idle, layer, point, pop, talk, walk, write} from '../characters/motions';
 import {Paciano} from '../characters/Paciano';
@@ -71,6 +72,8 @@ export const SteamerScene: React.FC = () => {
       t > 5.02 ? {look: 'front', head: -4 * ramp(t, 5.02, 5.4)} : {}, {blink: blinks(t, 2.2, 4.95, 5.6)});
   const cam = mix3([-2.6, 1.3, 6.4], [1.7, 1.6, 5.6], k);
   const skin = useMemo(steamerSkin, []);
+  const papers = ramp(t, 3.9, 4.4) * (1 - ramp(t, 5.4, 5.8));
+  const nod = ramp(t, 5.5, 5.8) * (1 - ramp(t, 5.8, 6.2));
 
   return (
     <AbsoluteFill>
@@ -88,6 +91,9 @@ export const SteamerScene: React.FC = () => {
         <Smoke at={[-1, 6.5, -2.6]} wind={[0.9, 0, -0.35]} rise={0.8} size={1.5} n={16} life={6} color="#d6d0c6" opacity={0.7} />
         <Birds from={[-26, 12, -30]} vel={[2.4, 0.15, 0.3]} n={6} size={0.7} color="#3a3a42" />
         <Puppet cam={cam} at={at} who={YoungRizal} view={climbing ? 'back' : 'side'} flip={!climbing} pose={pose} turn={turn} />
+        {/* a port inspector reads the travel papers as he arrives, then nods him aboard */}
+        <Puppet cam={cam} at={[2.4, 0, 1.9]} who={CivilGuard} view="side"
+          pose={layer(breathe(t, 0.5), papers > 0.05 ? {armL: [70 * papers, 40 * papers], holdL: {item: <Sheet />}} : {}, {head: -6 * papers + 6 * nod, blink: blinks(t, 1.9, 4.6)})} />
         <Cam pos={cam} look={[at[0] * 0.6 + 0.4, 1.6, 0]} fov={42} />
       </Stage>
       <Overlay>

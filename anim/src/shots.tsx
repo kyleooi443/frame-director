@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Closing, Feed, GlassCase, Indolence, Network, PisaChart, Split} from './actv/ActV';
-import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, Surveillance, ThirtyFive} from './docs/Docs';
+import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, ThirtyFive} from './docs/Docs';
 import {DapitanMap, LagunaMap, VoyageMap} from './maps/Maps';
 import {BerlinScene, BrothersScene, DapitanScene, SteamerScene} from './scenes/scenes';
-import {BagumbayanScene, BeachScene, CafeScene, ClassroomScene, CorridorScene, GhentScene, KatipunanScene, PortScene, SolidaridadScene} from './scenes/sets';
+import {BagumbayanScene, BeachScene, CafeScene, CalambaScene, ClassroomScene, CorridorScene, GateScene, GhentScene, KatipunanScene, LampScene, LibraryScene, LigaScene, MedicineScene, PortScene, SolidaridadScene} from './scenes/sets';
 import {Group} from './characters/Group';
 import {Burgos, Despujol, Gomez, Zamora} from './characters/cast';
 import {point, pop} from './characters/motions';
@@ -20,7 +20,8 @@ const Two: React.FC<{split: number; a: React.ReactNode; b: React.ReactNode}> = (
   return (
     <>
       <Sequence durationInFrames={cut}>{a}</Sequence>
-      <Sequence from={cut}>{b}</Sequence>
+      {/* an explicit length, so useVideoConfig (and every useDolly) in b sees its own duration */}
+      <Sequence from={cut} durationInFrames={d - cut}>{b}</Sequence>
     </>
   );
 };
@@ -76,18 +77,12 @@ export const SHOTS: Record<string, React.FC> = {
   O0: TitleCard,
   O1: SteamerScene,
   O2: Passport,
-  O3: Surveillance,
+  O3: MedicineScene,
   O4: () => <BagumbayanScene year={1896} />,
 
   'A1-0': () => <ActCard num="ACT I" title="Calamba & Manila" />,
-  'A1-1': () => (
-    <AbsoluteFill>
-      <Pan src="archival/act1/murillo_velarde_1734.jpg" iw={3840} ih={3533} from={{x: 1650, y: 1250, w: 2300}} to={{x: 1540, y: 1250, w: 900}} filter="sepia(0.2)" />
-      <Vignette />
-      <Label x={960} y={150} text="Laguna, south of Manila" size={50} delay={20} />
-      <Credit text={`Murillo Velarde map of the Philippines, 1734 · ${PD}`} />
-    </AbsoluteFill>
-  ),
+  // "...owned a home library of over a thousand books" starts about 205 frames in
+  'A1-1': () => <Two split={205 / 387} a={<CalambaScene />} b={<LibraryScene />} />,
   'A1-2': () => <Portrait src="archival/act1/teodora.jpg" w={480} h={646} name="Doña Teodora Alonso" credit={`Teodora Alonso · ${PD}`} year="1871" />,
   'A1-3': LagunaMap,
   'A1-4': () => <BagumbayanScene year={1872} />,
@@ -114,24 +109,11 @@ export const SHOTS: Record<string, React.FC> = {
   'A3-4': PortScene,
   'A3-5': Censor,
   'A3-6': () => <Two split={226 / 421} a={<GhentScene />} b={<Dedication />} />,
-  'A3-7': () => (
-    <AbsoluteFill>
-      <Pan src="archival/act3/fili_1891.jpg" iw={688} ih={1024} from={{x: 344, y: 560, w: 680}} to={{x: 344, y: 640, w: 420}} filter="sepia(0.3) brightness(0.8)" />
-      <Vignette strength={0.7} />
-      <Credit text={`El Filibusterismo, 1891 · ${PD}`} />
-    </AbsoluteFill>
-  ),
+  'A3-7': LampScene,
 
   'A4-0': () => <ActCard num="ACT IV" title="Dapitan & The Trial" />,
-  'A4-1': () => (
-    <Paper>
-      <Print src="archival/act4/liga_estatuto_1892.jpg" w={600} h={855} x={760} y={520} rot={-1.5} />
-      <Label x={1420} y={420} text="La Liga Filipina" size={58} delay={10} />
-      <Label x={1420} y={500} text="Tondo, Manila" size={40} delay={18} />
-      <YearTag text="1892" />
-      <Credit text={`Statutes of La Liga Filipina, 1892 · ${PD}`} />
-    </Paper>
-  ),
+  // "Three days later, he was arrested" starts at frame 308
+  'A4-1': () => <Two split={300 / 394} a={<LigaScene />} b={<GateScene />} />,
   'A4-2': () => (
     <AbsoluteFill>
       <DapitanMap />
@@ -155,7 +137,7 @@ export const SHOTS: Record<string, React.FC> = {
       <Sequence durationInFrames={146}><KatipunanScene /></Sequence>
       <Sequence from={146} durationInFrames={184}><A45Portraits /></Sequence>
       {/* "...Rizal argued against an armed uprising because they lacked weapons, naval control, and funds." */}
-      <Sequence from={330}><BeachScene /></Sequence>
+      <Sequence from={330} durationInFrames={509 - 330}><BeachScene /></Sequence>
     </>
   ),
   'A4-6': () => (

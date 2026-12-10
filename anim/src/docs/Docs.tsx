@@ -100,28 +100,6 @@ export const Passport: React.FC = () => (
   </Paper>
 );
 
-/** Opening: a fast pass over police surveillance files (illegible on purpose). */
-export const Surveillance: React.FC = () => {
-  const frame = useCurrentFrame();
-  const sheets = [0, 1, 2, 3];
-  return (
-    <Paper color="#b9a684">
-      {sheets.map((i) => {
-        const x = interpolate(frame, [i * 30, i * 30 + 60], [2400, 760 + i * 70], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-        return (
-          <div key={i} style={{position: 'absolute', left: x - 380, top: 150 + i * 22, width: 760, height: 900, transform: `rotate(${-6 + i * 4}deg)`,
-            backgroundColor: '#ece0c2', boxShadow: '0 12px 30px rgba(40,25,10,0.4)', padding: 50, boxSizing: 'border-box', fontFamily: F.serif}}>
-            <div style={{fontSize: 30, letterSpacing: 4, color: '#3a2c20'}}>GUARDIA CIVIL · VIGILANCIA</div>
-            <div style={{fontSize: 22, fontStyle: 'italic', marginBottom: 30, color: '#3a2c20'}}>Manila · expediente reservado</div>
-            {Array.from({length: 14}, (_, k) => <Line key={k} w={`${55 + ((k * 37 + i * 13) % 40)}%`} dark={k % 5 === 2} />)}
-          </div>
-        );
-      })}
-      <Recreation text="Recreation — illustrative, not a real file" />
-    </Paper>
-  );
-};
-
 /** Act I: enrolment at the Ateneo Municipal, under the name Rizal. */
 export const Registry: React.FC = () => (
   <Paper>
