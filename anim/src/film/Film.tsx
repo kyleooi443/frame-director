@@ -1,11 +1,12 @@
 import {AbsoluteFill, Audio, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
 import {PaperGrain} from '../look/PaperGrain';
-import {ClassroomAndChart, Closing, GlassCase, HoaxFeed, ManyPhones, OldPapers, RankingSystem, SplitNow, SplitThen} from './actv';
-import {Black, CafeTable, ExecutionDate, Lamp, Ledger, LotteryAndLand, Passport, Petitions, Register, Title, TwoDates, Year1896} from './graphics';
+import {ClassroomAndChart, HoaxFeed, ManyPhones, OldPapers} from './actv';
+import {Black, ExecutionDate, Ledger, Passport, Petitions, Register, TwoDates, Year1896} from './graphics';
 import {TITLE, useShot} from './parts';
-import {FourDemands, LongWalk, ToSpain} from './scenes1';
+import {FourDemands, LongWalk, ToSpain} from './papers';
 import {Boarding, BrothersTalk, CaneField, Dispute, GetOrganized, Library, Mentor, Newspaper, NoBrotherhood, NotAnArmy, ThreePriests} from './worlds1';
 import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './worlds2';
+import {CafeTable, Closing, GlassCase, Lamp, LotteryAndLand, RankingSystem, SplitNow, SplitThen, Title} from './worlds3';
 import board from './board.json';
 import shots from './shots.json';
 import voice from './voice.json';

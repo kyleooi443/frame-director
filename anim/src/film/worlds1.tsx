@@ -8,11 +8,11 @@ import {Pepe} from '../characters/Pepe';
 import {Rizal, YoungRizal} from '../characters/Rizal';
 import {Teodora} from '../characters/Teodora';
 import {Cutout, Drawing} from '../look/Drawing';
-import {Bench, Blackboard, Bookcase, Books, Candle, Cane, Chair, flicker, Globe, Glass, Hut, Palm, Paper, Picture, Rug, Table, Tree, Tufts} from '../look/props';
+import {Bench, Blackboard, Bookcase, Books, Candle, Cane, Chair, flicker, Glass, Hut, Palm, Paper, Rug, Table, Tree, Tufts} from '../look/props';
 import {Ball, Block, World, type V3} from '../look/World';
 import {LagunaMap} from './maps';
 import {Doc, ramp, Text, useShot} from './parts';
-import {FrontPage, Tag} from './scenes1';
+import {FrontPage, Name} from './papers';
 import {Arcade, ARCADE_SUN, Cafe, CAFE_BULBS, Cargo, CityWall, Country, COUNTRY_SUN, Fence, FIELD_SUN, Harbor, NightRoom, PLANK, PrintShop, SHOP_SUN, StoneHouse, Study} from './sets';
 
 // Solid scenes for the opening and Acts I and II. In each one the camera travels from one place to another.
@@ -121,7 +121,7 @@ export const Dispute: React.FC = () => {
   return (
     <World
       path={[{p: [3.4, 1.15, 3.9], look: [1.3, 1.05, -0.6]}, {p: [-0.9, 1.3, 3.3], look: [0.05, 1.05, -0.4]}]} focus={[-0.2, 1, 0.3]} lens={{blur: 0.016}}
-      sun={COUNTRY_SUN} sky={['#cfe0ea', '#8a7a4a', 0.5]} place="Calamba, Laguna" year="1871" dust="#fff0c0" over={<Tag x={660} y={215} at={dur * 0.45}>Teodora Alonso</Tag>}
+      sun={COUNTRY_SUN} sky={['#cfe0ea', '#8a7a4a', 0.5]} place="Calamba, Laguna" year="1871" dust="#fff0c0" over={(on) => <Name on={on} at={[-0.62, 0, 0.3]} from={dur * 0.45}>Teodora Alonso</Name>}
     >
       <Country t={t}>
         <StoneHouse at={[-2.6, 0, -7]} turn={0.22} /><Fence z={-0.8} from={-5.5} to={7} gap={[-1.3, 1.1]} /><Tufts x={[-6, 6]} z={[-3, 3]} n={1300} />
@@ -143,7 +143,7 @@ export const ThreePriests: React.FC = () => {
       <World
         path={[{p: [-1.5, 1.5, 4.4], look: [-0.5, 1.15, -2]}, {p: [0.15, 1.5, 1.35], look: [0, 1.3, -3]}]} focus={[0, 1.2, -2.6]} lens={{blur: 0.016, vignette: 0.7}}
         sun={FIELD_SUN} sky={['#d8a8a0', '#7a6a3a', 0.4]} place="Bagumbayan, Manila" year="1872" dust="#ffd0a0"
-        over={<><Tag x={620} y={215} at={dur * 0.5}>Mariano Gomez</Tag><Tag x={960} y={150} at={dur * 0.56}>José Burgos</Tag><Tag x={1300} y={215} at={dur * 0.62}>Jacinto Zamora</Tag></>}
+        over={(on) => ([['Mariano Gomez', -0.82, 0.5, 0], ['José Burgos', 0, 0.56, 0.22], ['Jacinto Zamora', 0.82, 0.62, 0]] as const).map(([who, x, at, up]) => <Name key={who} on={on} at={[x, 0.34 + up, -2.7]} from={dur * at}>{who}</Name>)}
       >
         <CityWall t={t} />
         <Block at={[0, 0.17, -2.8]} size={[3.9, 0.34, 1.7]} of="crate" color="#8a5a34" /><Block at={[0, 0.09, -1.82]} size={[0.95, 0.18, 0.36]} of="crate" color="#8a5a34" seed={3} />
@@ -162,7 +162,7 @@ export const Mentor: React.FC = () => {
   return (
     <World
       path={[{p: [-2.9, 1.15, 3.2], look: [-1.1, 1.15, -0.8]}, {p: [0.9, 1.3, 3.5], look: [0.1, 1.1, -0.3]}]} focus={[0, 1, 0.2]} lens={{blur: 0.016, haze: 0.04}}
-      sun={ARCADE_SUN} sky={['#dfe4da', '#a86a44', 0.5]} place="San José, Manila" over={<><Tag x={560} y={185}>Father José Burgos</Tag><Tag x={1330} y={185} at={dur * 0.5}>Paciano</Tag></>}
+      sun={ARCADE_SUN} sky={['#dfe4da', '#a86a44', 0.5]} place="San José, Manila" over={(on) => <><Name on={on} at={[-0.55, 0, 0.2]}>Father José Burgos</Name><Name on={on} at={[0.75, 0, 0.2]} from={dur * 0.5}>Paciano</Name></>}
     >
       <Arcade t={t} />
       <Cutout who={Burgos} view="side" flip position={[-0.55, 0, 0.2]} pose={{...talk(t, ramp(t, 0.1, 0.7)), blink: blinks(t, 1.5)}} />
@@ -234,9 +234,9 @@ export const Newspaper: React.FC = () => {
     <World
       path={[{p: [-2.6, 1.15, 3.0], look: [-0.9, 1.2, -1.2]}, {p: [1.5, 1.3, 3.4], look: [0.75, 1.15, -0.8]}]} focus={[-0.3, 1, -0.2]} lens={{haze: 0.07}}
       sun={SHOP_SUN} bulbs={[{at: [1.9, 2.2, 0.2], color: '#ffb765', power: 0.7, reach: 1.4}]} sky={['#c8a890', '#6a3a24', 0.42]} place="Barcelona" year="1889" dust="#ffeac0"
-      over={(
+      over={(on) => (
         <>
-          <Tag x={520} y={190} at={0.5}>Marcelo H. del Pilar</Tag><Tag x={1180} y={190} at={dur * 0.26}>Graciano López Jaena</Tag>
+          <Name on={on} at={[-1.2, 0, -0.15]} from={0.5}>Marcelo H. del Pilar</Name><Name on={on} at={[1.15, 0, -0.25]} from={dur * 0.2}>Graciano López Jaena</Name>
           <g transform={`translate(1180 ${520 + 900 * (1 - page)}) scale(0.95)`}><FrontPage id="front" /></g>
           <g transform={`translate(1660 ${520 - 1000 * (1 - card)})`}><Doc id="writer" x={0} y={0} w={380} h={560} turn={3}><clipPath id="wr"><path d="M-165 -255 H165 V160 H-165 Z" /></clipPath><path d="M-165 -255 H165 V160 H-165 Z" fill="#b9a27a" /><g clipPath="url(#wr)"><g transform="translate(0 -225) scale(0.62)"><Figure who={Rizal} view="front" pose={{...idle(t), blink: blinks(t, 5, 7.5)}} /></g></g><path d="M-165 -255 H165 V160 H-165 Z" fill="none" stroke={INK} strokeWidth={6} /><Text y={212} size={42} weight={700}>José Rizal</Text><Text y={254} size={32}>writer</Text></Doc></g>
         </>

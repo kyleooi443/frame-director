@@ -1,6 +1,6 @@
 import {useId, useState} from 'react';
-import {AbsoluteFill, cancelRender, continueRender, delayRender, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {IdPrefix, INK, InkDefs, Line, Part} from '../characters/ink';
+import {cancelRender, continueRender, delayRender, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {INK, Line, Part} from '../characters/ink';
 
 // Building blocks for the archival and graphic shots. Everything is laid out at 1920x1080.
 
@@ -29,12 +29,6 @@ export const pick = (n: number) => {
   return s - Math.floor(s);
 };
 
-const SURFACE = {
-  paper: `radial-gradient(ellipse at 22% 18%, rgba(120,80,30,0.22), transparent 42%), radial-gradient(ellipse at 84% 78%, rgba(120,70,20,0.26), transparent 46%), ${PAPER}`,
-  desk: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 3px, transparent 3px 216px), linear-gradient(160deg, #7a4f34, #4a2c1c)',
-  dark: 'radial-gradient(ellipse at 50% 45%, #33221a, #120b09 75%)',
-};
-
 /** A picture file from media/props/ inside a drawing. The render waits until it is loaded. `aged` lays it on like old print. */
 export const Pic: React.FC<{file: string; x: number; y: number; w: number; h: number; aged?: boolean; opacity?: number; blend?: 'multiply' | 'normal'}> = ({file, x, y, w, h, aged = true, opacity = 1, blend = 'normal'}) => {
   const [handle] = useState(() => delayRender(`Loading ${file}`));
@@ -44,35 +38,6 @@ export const Pic: React.FC<{file: string; x: number; y: number; w: number; h: nu
       style={{filter: aged ? 'sepia(0.45) saturate(0.8) brightness(0.97)' : undefined, mixBlendMode: blend}}
       onLoad={() => continueRender(handle)} onError={() => cancelRender(new Error(`Missing media/props/${file}. Run scripts/textures.sh for wood.jpg and paper.jpg.`))}
     />
-  );
-};
-
-/**
- * A desk top seen by a moving camera: it starts low and turned, then rises over the papers while it pushes toward `focus`.
- * `tilt` is how far the desk is turned at the start and at the end, from -1 to 1.
- */
-export const Stage: React.FC<{on?: keyof typeof SURFACE; zoom?: [number, number]; focus?: [number, number]; tilt?: [number, number]; children: React.ReactNode}> = ({
-  on = 'paper', zoom = [1, 1.05], focus = [960, 540], tilt = [-0.8, 0.5], children,
-}) => {
-  const {t, dur} = useShot();
-  const go = (from: number, to: number) => interpolate(t, [0, dur], [from, to], {easing: Easing.inOut(Easing.sin), extrapolateRight: 'clamp'});
-  const turn = go(...tilt);
-  return (
-    <AbsoluteFill style={{background: SURFACE[on], perspective: 1700, perspectiveOrigin: '50% 42%', overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: '-25%', top: '-25%', width: '150%', height: '150%', transformOrigin: `${((focus[0] + 480) / 2880) * 100}% ${((focus[1] + 270) / 1620) * 100}%`, transform: `scale(${go(...zoom)}) rotateX(${go(19, 9)}deg) rotateY(${3.5 * turn}deg) rotateZ(${2.2 * turn}deg)`}}>
-        <svg viewBox="-480 -270 2880 1620" width="100%" height="100%">
-          <InkDefs />
-          <IdPrefix.Provider value={useId()}>
-            <Pic file={on === 'paper' ? 'paper.jpg' : 'wood.jpg'} x={-480} y={-270} w={2880} h={1620} aged={false} blend={on === 'paper' ? 'multiply' : 'normal'} opacity={on === 'dark' ? 0.26 : 1} />
-            {on === 'desk' ? <><radialGradient id="lamplight" cx="0.42" cy="0.36" r="0.75"><stop offset="0" stopColor="#ffce86" stopOpacity="0.42" /><stop offset="0.5" stopColor="#3a1c10" stopOpacity="0.08" /><stop offset="1" stopColor="#12060a" stopOpacity="0.7" /></radialGradient><rect x={-480} y={-270} width={2880} height={1620} fill="url(#lamplight)" /></> : null}
-            {children}
-          </IdPrefix.Provider>
-        </svg>
-      </div>
-      {/* The far edge of the desk is out of focus. */}
-      <AbsoluteFill style={{backdropFilter: `blur(${go(5, 2.5)}px)`, maskImage: 'linear-gradient(#000, transparent 20%)'}} />
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(20,8,4,0.62) 100%)'}} />
-    </AbsoluteFill>
   );
 };
 

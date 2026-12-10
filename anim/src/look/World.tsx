@@ -107,6 +107,45 @@ const Labels: React.FC<{year?: string; place?: string}> = ({year, place}) => {
   );
 };
 
+/**
+ * A drawing that lies or stands in the set, such as a map on a desk or the screen of a phone. It is drawn as SVG over the picture, with the
+ * perspective of the same camera, so its text is sharp at every size. Nothing in the set can stand in front of it.
+ */
+export type Sheet = {
+  /** Where the point (0, 0) of the drawing is, and how far 1000 of its units reach to the right and down, in meters. */
+  at: V3; x: V3; y: V3;
+  box: [x: number, y: number, w: number, h: number];
+  node: React.ReactNode;
+  /** A light above the drawing, in its own units, and the light from everywhere. */
+  light?: {at: V3; color: string; power: number; rest: number};
+};
+/** Gives the place of a point of the set in the picture, at 1920x1080. */
+export type OnScreen = (p: V3) => [number, number];
+
+const FlatSheet: React.FC<{sheet: Sheet; camera: PerspectiveCamera}> = ({sheet: {at, x, y, box: [bx, by, w, h], node, light}, camera}) => {
+  const id = useId();
+  const d = 540 / Math.tan((camera.fov * Math.PI) / 360);
+  const turn = (v: V3, k: number) => { const q = new Vector3(...v).transformDirection(camera.matrixWorldInverse).multiplyScalar(Math.hypot(...v) * k); return [q.x, -q.y, q.z]; };
+  const [cx, cy] = [(bx + w / 2) / 1000, (by + h / 2) / 1000];
+  const c = new Vector3(...at).addScaledVector(new Vector3(...x), cx).addScaledVector(new Vector3(...y), cy).applyMatrix4(camera.matrixWorldInverse);
+  const n = new Vector3(...x).cross(new Vector3(...y)).normalize();
+  const m = [...turn(x, 1), 0, ...turn(y, 1), 0, ...turn([n.x, n.y, n.z], 1), 0, c.x * 1000, -c.y * 1000, d + c.z * 1000, 1];
+  return (
+    <div style={{position: 'absolute', left: 960 - w / 2, top: 540 - h / 2, width: w, height: h, transform: `matrix3d(${m.map((v) => v.toFixed(6)).join()})`}}>
+      <svg viewBox={`${bx} ${by} ${w} ${h}`} width={w} height={h} style={{display: 'block'}}>
+        <InkDefs />
+        {light ? (
+          <filter id={`${id}light`} filterUnits="userSpaceOnUse" x={bx} y={by} width={w} height={h} colorInterpolationFilters="sRGB">
+            <feFlood floodColor="#fff" result="flat" /><feDiffuseLighting in="flat" surfaceScale={0} diffuseConstant={light.power} lightingColor={light.color} result="lit"><fePointLight x={light.at[0]} y={light.at[1]} z={light.at[2]} /></feDiffuseLighting>
+            <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1={1} k2={0} k3={light.rest} k4={0} result="shaded" /><feComposite in="shaded" in2="SourceAlpha" operator="in" />
+          </filter>
+        ) : null}
+        <IdPrefix.Provider value={id}><g filter={light ? `url(#${id}light)` : undefined}>{node}</g></IdPrefix.Provider>
+      </svg>
+    </div>
+  );
+};
+
 export const World: React.FC<{
   /** The camera travels through these stops during the shot. */
   path: Stop[];
@@ -121,10 +160,11 @@ export const World: React.FC<{
   dust?: string | false;
   dustBox?: [number, number, number, number];
   year?: string; place?: string;
-  /** Labels and drawings on top of the picture, laid out at 1920x1080. */
-  over?: React.ReactNode;
+  sheets?: Sheet[];
+  /** Labels and drawings on top of the picture, laid out at 1920x1080. As a function it can follow points of the set. */
+  over?: React.ReactNode | ((on: OnScreen) => React.ReactNode);
   children: React.ReactNode;
-}> = ({path, sun, bulbs = [], sky = ['#fff4e0', '#8a6a50', 0.5], fog, lens, focus, dust = '#ffe3b0', dustBox, year, place, over, children}) => {
+}> = ({path, sun, bulbs = [], sky = ['#fff4e0', '#8a6a50', 0.5], fog, lens, focus, dust = '#ffe3b0', dustBox, year, place, sheets = [], over, children}) => {
   const frame = useCurrentFrame();
   const id = useId();
   const {width, height, fps, durationInFrames} = useVideoConfig();
@@ -138,6 +178,11 @@ export const World: React.FC<{
   // Faces stay readable and near white: the light on figures is paler and more even than the light on the set.
   const lamps: Lamp[] = [...(sun ? [{at: sun.from.map((v, i) => v * 60 - 59 * (sun.to ?? [0, 0, 0])[i]) as V3, color: pale(sun.color ?? '#ffe2b0', 0.4), power: (sun.power ?? 1) * 0.5, reach: 1e6}] : []), ...bulbs.map((b) => ({...b, color: pale(b.color, 0.4), power: b.power * 0.85}))];
   const ambient = `#${new Color(pale(sky[0], 0.6)).multiplyScalar(Math.min(0.8, 0.3 + sky[2] * 0.62)).getHexString()}`;
+  const camera = new PerspectiveCamera(at.fov, width / height);
+  camera.position.set(...p);
+  camera.lookAt(...at.look);
+  camera.updateMatrixWorld();
+  const on: OnScreen = (v) => { const q = new Vector3(...v).project(camera); return [960 + 960 * q.x, 540 - 540 * q.y]; };
   return (
     <AbsoluteFill style={{backgroundColor: '#0d0706'}}>
       <ThreeCanvas width={width} height={height} flat shadows={{type: PCFShadowMap}} gl={{antialias: false}} camera={{fov: at.fov, position: p, near: 0.1, far: 160}}>
@@ -153,8 +198,9 @@ export const World: React.FC<{
           </LightContext.Provider>
         </CameraContext.Provider>
       </ThreeCanvas>
+      {sheets.length ? <AbsoluteFill style={{perspective: 540 / Math.tan((at.fov * Math.PI) / 360), overflow: 'hidden'}}>{sheets.map((s, i) => <FlatSheet key={i} sheet={s} camera={camera} />)}</AbsoluteFill> : null}
       <Labels year={year} place={place} />
-      {over ? <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%"><InkDefs /><IdPrefix.Provider value={id}>{over}</IdPrefix.Provider></svg></AbsoluteFill> : null}
+      {over ? <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%"><InkDefs /><IdPrefix.Provider value={id}>{typeof over === 'function' ? over(on) : over}</IdPrefix.Provider></svg></AbsoluteFill> : null}
     </AbsoluteFill>
   );
 };

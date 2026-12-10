@@ -1,17 +1,18 @@
 import {Figure} from '../characters/Figure';
 import {Book, Hoe, Pen, Pointer, Sheet, Wreath} from '../characters/held';
-import {INK, Line, Part} from '../characters/ink';
-import {blinks, climb, idle, SIT, talk, walk, write} from '../characters/motions';
+import {INK, Line} from '../characters/ink';
+import {blinks, climb, idle, SIT, talk, write} from '../characters/motions';
 import {Alcalde, Bonifacio, Burgos, Despujol, Farmer, Friar, Gomez, Guard, Katipunero1, Katipunero2, Officer1, Officer2, Officer3, Official, Payo, Pupil, PupilGirl, Student2, Teacher, Terrero, Valenzuela, Ventura, Zamora} from '../characters/People';
 import {Rizal} from '../characters/Rizal';
 import {STUDENTS} from '../characters/Students';
 import {Cutout, Drawing, Photo} from '../look/Drawing';
-import {ArmChair, Banner, Barrel, Bench, Blackboard, Bookcase, Books, Candle, Chair, Crate, flicker, Globe, Hills, Hut, Inkwell, Many, paint, Palm, Paper, Picture, Press, Rug, Table, Tree, Tufts} from '../look/props';
-import {Ball, Block, Ground, Of, Round, Sky, World, type V3} from '../look/World';
+import {ArmChair, Banner, Barrel, Bench, Blackboard, Bookcase, Books, Candle, Chair, Crate, flicker, Globe, Hills, Hut, Inkwell, paint, Palm, Paper, Picture, Rug, Table, Tree, Tufts} from '../look/props';
+import {Ball, Block, Ground, Round, Sky, World, type V3} from '../look/World';
 import {IslandsMap, ISLANDS, STOPS, TO_BARCELONA_AND_BACK, TO_DAPITAN, WORLD, WorldMap} from './maps';
-import {Doc, Illustration, RED, ramp, Stage, Stamp, Text, TYPED, useShot} from './parts';
+import {Stage} from './desk';
+import {Doc, Illustration, RED, ramp, Stamp, Text, TYPED, useShot} from './parts';
 import {CoinIcon, FiliBook, RifleIcon, SchoolIcon, ShopIcon} from './icons';
-import {route, RouteLine, Ship, Tag} from './scenes1';
+import {Name, route, RouteLine, Ship, shipOnMap, Tag} from './papers';
 import {BEACH_SUN, Country, COUNTRY_SUN, EVENING_SUN, Gate, GATE_BULBS, Harbor, NightView, Palace, PALACE_SUN, Plaza, PrintShop, Room, School, SCHOOL_SUN, Shore, SHOP_SUN, Study} from './sets';
 
 // Solid scenes for Acts III, IV and V. In each one the camera travels from one place to another.
@@ -93,7 +94,7 @@ export const Cargo: React.FC = () => {
   );
 };
 
-const pageOfText = (side: number) => paint(`text${side}`, 1400, 1900, (c) => {
+export const pageOfText = (side: number) => paint(`text${side}`, 1400, 1900, (c) => {
   c.fillStyle = '#eadfbf'; c.fillRect(0, 0, 1400, 1900);
   c.fillStyle = 'rgba(52,34,24,0.62)'; c.textAlign = 'center';
   for (let i = 0; i < 26; i++) c.fillRect(170 + (i % 7 === 0 ? 60 : 0), 250 + i * 58, 1060 - ((i * 71 + side * 130) % 260) * (i % 5 === 4 ? 2 : 0.35), 17);
@@ -138,7 +139,7 @@ export const SummonedAndBanned: React.FC = () => {
     <World
       path={[{at: 0, p: [-6.0, 1.3, 3.1], look: [-4.6, 1.1, -0.3]}, {at: 0.46, p: [-3.5, 1.25, 3.0], look: [-4.2, 1.1, -0.3]}, {at: 0.68, p: [3.2, 1.35, 3.3], look: [4.1, 1.1, -0.4]}, {at: 1, p: [4.6, 1.25, 2.7], look: [4.3, 1.0, -0.4]}]} focus={next ? [4.3, 1, 0] : [-4.4, 1, 0.1]} lens={{haze: 0.05}}
       sun={{...PALACE_SUN, area: 10, power: 1.25}} bulbs={[{at: [5.15, 1.05, 0.15], color: '#ffb05a', power: 0.9 * flicker(t), reach: 0.8}]} sky={['#e0cfb0', '#8a5a3a', 0.46]} place={next ? 'Manila' : 'Malacañang, Manila'} year="1887"
-      over={<>{t < dur * 0.48 ? <Tag x={960} y={200} at={0.5}>Gov.-Gen. Emilio Terrero</Tag> : null}{next ? <Tag x={960} y={200} at={dur * 0.66}>Archbishop Pedro Payo</Tag> : null}<g transform={`translate(0 ${-700 * (1 - ramp(t, dur * 0.7, dur * 0.78))})`}><Doc id="order" x={1480} y={480} w={560} h={400} turn={3}><Text y={-110} size={56} weight={700}>Noli Me Tángere</Text><Line d="M-200 -70 H200" w={4} /></Doc></g><Stamp at={dur * 0.84} x={1480} y={520} lines={['BANNED']} /></>}
+      over={(on) => <>{t < dur * 0.44 ? <Name on={on} at={[-5.15, 0, 0.2]}>Gov.-Gen. Emilio Terrero</Name> : null}{next ? <Name on={on} at={[4.3, 0, -0.3]} from={dur * 0.66}>Archbishop Pedro Payo</Name> : null}<g transform={`translate(0 ${-700 * (1 - ramp(t, dur * 0.7, dur * 0.78))})`}><Doc id="order" x={1480} y={480} w={560} h={400} turn={3}><Text y={-110} size={56} weight={700}>Noli Me Tángere</Text><Line d="M-200 -70 H200" w={4} /></Doc></g><Stamp at={dur * 0.84} x={1480} y={520} lines={['BANNED']} /></>}
     >
       <group position={[-4.3, 0, 0]}>
         <Palace><Picture at={[0, 1.95, -2.94]} w={0.75} h={1} file="manila_1851.jpg" /><Rug at={[0, 0, 0.1]} w={4} d={2.4} /><Table at={[0.1, 0, -0.35]} w={1.2} h={0.62} color="#6b3424" /><CoverBook at={[0, 0.62, -0.28]} turn={0.15} /><Inkwell at={[0.45, 0.62, -0.35]} /><Chair at={[-1.9, 0, -0.9]} seat={0.36} turn={0.4} /></Palace>
@@ -244,7 +245,7 @@ export const Deported: React.FC = () => {
     <>
       <World
         path={[{at: 0, p: [2.7, 1.3, 3.2], look: [0.9, 1.1, -0.3]}, {at: 0.58, p: [-1.2, 1.3, 3.0], look: [-0.3, 1.1, -0.3]}, {at: 1, p: [-1.5, 1.3, 2.9], look: [-0.4, 1.1, -0.3]}]} focus={[0, 1, 0.1]} lens={{haze: 0.05}}
-        sun={{...PALACE_SUN, power: 1.3}} sky={['#d0d4d0', '#8a5a3a', 0.46]} place="Manila" year="1892" over={<Tag x={960} y={200} at={dur * 0.2}>Gov.-Gen. Eulogio Despujol</Tag>}
+        sun={{...PALACE_SUN, power: 1.3}} sky={['#d0d4d0', '#8a5a3a', 0.46]} place="Manila" year="1892" over={(on) => <Name on={on} at={[-0.85, 0, 0.1]} from={dur * 0.2}>Gov.-Gen. Eulogio Despujol</Name>}
       >
         <Palace wall="#5f7c80" curtain="#8a2a26"><Picture at={[0, 1.95, -2.94]} w={0.8} h={1.05} fill="#4c3a30" /><Rug at={[0, 0, 0.1]} w={4.4} d={2.6} /><Table at={[-1.6, 0, -1.2]} w={1.4} h={0.66} closed color="#6b3424" /><Candle at={[-1.9, 0.66, -1.2]} t={t} h={0.2} /><Inkwell at={[-1.5, 0.66, -1.1]} /><Books at={[-1.2, 0.66, -1.2]} n={3} /><Bookcase at={[3.0, 0, -2.75]} w={1.2} rows={5} /></Palace>
         <Cutout who={Despujol} view="side" flip position={[-0.85, 0, 0.1]} pose={{armL: [20 + 40 * give, 20 + 20 * give], armR: [6, 10], head: 1 + 3 * give, blink: blinks(t, 1.5, 4.4), holdL: {item: <g transform="translate(0 -60)"><Sheet /></g>, hangs: true}}} />
@@ -252,7 +253,7 @@ export const Deported: React.FC = () => {
       </World>
       {map ? (
         <div style={{position: 'absolute', inset: 0, transform: `translateX(${100 * (1 - map)}%)`}}>
-          <Stage on="desk" tilt={[0.6, 0.15]}><g transform="translate(960 520) scale(0.62)"><IslandsMap /><RouteLine d={r.d} w={18} /><Ship at={r.end} toLeft={r.toLeft} size={0.9} /></g></Stage>
+          <Stage zoom={[1.05, 1.35]} focus={[980, 620]} tilt={[0.8, 0.1]} stand={[shipOnMap(r.end, r.toLeft, 1, 0.62, [960, 520])]}><g transform="translate(960 520) scale(0.62)"><IslandsMap /><RouteLine d={r.d} w={18} /></g></Stage>
         </div>
       ) : null}
     </>
@@ -288,7 +289,7 @@ export const Uprising: React.FC = () => {
   return (
     <World
       path={[{p: [-2.6, 0.8, 3.9], look: [-0.2, 1.15, -0.4]}, {p: [0.4, 1.0, 3.3], look: [0, 1.35, -0.5]}]} focus={[0, 1, 0.2]} lens={{haze: 0.015, bloom: 0.34}} sun={{from: [-2.6, 2.4, -9], to: [0, 0.4, 0], color: '#ffa25a', power: 1.25, area: 9}} bulbs={[{at: [1.8, 1.8, 3.4], color: '#ffd0a0', power: 0.55, reach: 2.4}]} sky={['#c0a0b4', '#6a4a44', 0.42]} year="1896" dust="#ffc080"
-      over={<Tag x={500} y={130} at={0.5}>Andrés Bonifacio</Tag>}
+      over={(on) => <Name on={on} at={[0, 0, 0.35]} from={0.5}>Andrés Bonifacio</Name>}
     >
       <Sky top="#7c4a5c" low="#ffb46a" sun={[-0.28, 0.16, -1]} sunColor="#ffcf86" sunSize={0.06} /><Hills z={-36} h={8} color="#6a4a5a" /><Hills z={-28} h={4} color="#5a4a44" seed={4} />
       <Ground w={100} d={60} at={[0, 0, -10]} of="field" relief={2.5} /><Tufts x={[-7, 7]} z={[-5, 3]} n={1700} color="#8f8a3c" h={0.16} /><Palm at={[-5.2, 0, -5]} h={4.8} t={t} /><Palm at={[5.6, 0, -6]} h={5.4} lean={-0.6} seed={3} t={t} /><Tree at={[8.5, 0, -9]} s={2} color="#5a5a34" /><Hut at={[-8, 0, -10]} turn={0.5} />
@@ -307,9 +308,9 @@ export const Consulted: React.FC = () => {
     <World
       path={[{at: 0, p: [-3.6, 1.5, 4.0], look: [0.6, 1.2, -2]}, {at: 0.4, p: [-1.5, 1.2, 3.2], look: [0, 1.05, -0.4]}, {at: 1, p: [1.2, 1.15, 3.0], look: [0.15, 1.05, -0.4]}]} focus={[0, 1, 0.1]} lens={{blur: 0.014, bloom: 0.46}}
       sun={EVENING_SUN} bulbs={[{at: [-1.5, 1.8, 3.2], color: '#ffd8ac', power: 0.5, reach: 2.4}]} sky={['#d8b4a4', '#8a6a50', 0.5]} place="Dapitan" year="1896" dust="#ffd09a"
-      over={(
+      over={(on) => (
         <>
-          <Tag x={520} y={220} at={dur * 0.12}>Pío Valenzuela</Tag><Tag x={1400} y={220} at={dur * 0.42}>José Rizal</Tag>
+          <Name on={on} at={[-0.75, 0, 0.15]} from={dur * 0.12}>Pío Valenzuela</Name><Name on={on} at={[0.75, 0, 0.15]} from={dur * 0.42}>José Rizal</Name>
           {items.map(([at, label, icon], i) => {
             const k = ramp(t, dur * at, dur * at + 0.35);
             return k ? <g key={label} transform={`translate(${620 + i * 340} 790) scale(${0.5 + 0.35 * k})`} opacity={k}><Doc id={`w${i}`} x={0} y={0} w={310} h={270} turn={[-3, 1, 3][i]}><g transform="translate(0 -34)">{icon}</g><Text y={108} size={44} weight={700}>{label}</Text><Line d={`M-130 90 L${-130 + 260 * ramp(t, dur * at + 0.4, dur * at + 0.7)} ${90 - 180 * ramp(t, dur * at + 0.4, dur * at + 0.7)}`} w={16} color={RED} /></Doc></g> : null;
@@ -333,8 +334,8 @@ export const BroughtBack: React.FC = () => {
   const go = ramp(t, cut, dur);
   if (t < cut) {
     return (
-      <Stage on="desk" zoom={[1, 1.05]} focus={[960, 500]} tilt={[-0.6, 0.6]}>
-        <g transform="translate(960 540) scale(0.64)"><WorldMap places={[STOPS.manila, STOPS.suez, STOPS.barcelona]} /><RouteLine d={r.d} /><Ship at={r.end} toLeft={r.toLeft} size={0.8} /></g>
+      <Stage zoom={[1.04, 1.16]} focus={[900, 480]} tilt={[-0.6, 0.7]} stand={[shipOnMap(r.end, r.toLeft)]}>
+        <g transform="translate(960 540) scale(0.64)"><WorldMap places={[STOPS.manila, STOPS.suez, STOPS.barcelona]} /><RouteLine d={r.d} /></g>
         <g opacity={ramp(t, dur * 0.3, dur * 0.36)}><Doc id="cuba" x={330} y={800} w={430} h={130} turn={-2}><Text y={20} size={52} weight={700}>Plan: Cuba</Text><Line d={`M-160 4 H${-160 + 320 * ramp(t, dur * 0.48, dur * 0.52)}`} w={12} color={RED} /></Doc></g>
       </Stage>
     );

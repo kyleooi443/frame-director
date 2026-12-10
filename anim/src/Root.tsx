@@ -1,6 +1,5 @@
 import {Composition} from 'remotion';
 import {CastSheet} from './CastSheet';
-import {DepthTest} from './DepthTest';
 import {DrawnSheet} from './DrawnSheet';
 import {Board, BoardPage, Film, FILM_FRAMES, FilmSheet, Moves} from './film/Film';
 import {PoseSheet} from './PoseSheet';
@@ -15,7 +14,6 @@ export const Root: React.FC = () => (
     <Composition id="Board" component={Board} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="BoardPage" component={BoardPage} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening'}} />
     <Composition id="Moves" component={Moves} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
-    <Composition id="DepthTest" component={DepthTest} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="DrawnSheet" component={DrawnSheet} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{name: 'rizal'}} />
     <Composition id="CastSheet" component={CastSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="Wood" component={Wood} durationInFrames={1} fps={30} width={2160} height={1220} />
