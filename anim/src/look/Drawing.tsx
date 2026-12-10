@@ -19,6 +19,8 @@ type DrawingProps = {
   order?: number;
   /** Take the scene's lights and cast a shadow, instead of flat color. */
   lit?: boolean;
+  /** 0 to 1, to fade the drawing out. */
+  opacity?: number;
   children: React.ReactNode;
 };
 
@@ -29,7 +31,7 @@ const OWN_COLOR = 0.35;
  * A 2D vector drawing on a flat plane in a three.js scene. The drawing's point (0, 0) lands on `position`.
  * It is redrawn whenever its content changes, and the render waits until the new drawing is on screen.
  */
-export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, lit, children}) => {
+export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, lit, opacity = 1, children}) => {
   const advance = useThree((s) => s.advance);
   const [x, y, w, h] = box;
   const tilted = rotation !== undefined;
@@ -78,8 +80,8 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
       <mesh position={[(x + w / 2) * unit, -(y + h / 2) * unit, 0]} renderOrder={order} castShadow={lit} userData={{depth}}>
         <planeGeometry args={[w * unit, h * unit]} />
         {lit
-          ? <meshStandardMaterial map={texture} emissiveMap={texture} emissive="#ffffff" emissiveIntensity={OWN_COLOR} transparent alphaTest={0.02} roughness={1} />
-          : <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />}
+          ? <meshStandardMaterial map={texture} emissiveMap={texture} emissive="#ffffff" emissiveIntensity={OWN_COLOR} transparent opacity={opacity} alphaTest={0.02} roughness={1} />
+          : <meshBasicMaterial map={texture} transparent opacity={opacity} alphaTest={0.02} toneMapped={false} />}
       </mesh>
     </group>
   );
@@ -95,15 +97,23 @@ export const Cutout: React.FC<{
   flip?: boolean;
   sharpness?: number;
   lit?: boolean;
-}> = ({who, view, pose, position: [x, y, z], flip, sharpness, lit}) => (
+  opacity?: number;
+  /** 0 to 1: how far the figure goes to a dark silhouette (crowds, people in the back of a shot). */
+  dark?: number;
+}> = ({who, view, pose, position: [x, y, z], flip, sharpness, lit, opacity = 1, dark = 0}) => (
   <>
     <mesh renderOrder={1} position={[x, y + 0.004, z + 0.02]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.34 * who.scale, 0.13 * who.scale, 1]}>
       <circleGeometry args={[1, 48]} />
-      <meshBasicMaterial color="#1a0f0c" transparent opacity={0.38} depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial color="#1a0f0c" transparent opacity={0.38 * opacity} depthWrite={false} toneMapped={false} />
     </mesh>
-    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2} lit={lit}>
+    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2} lit={lit} opacity={opacity}>
+      {dark > 0 && (
+        <filter id="dark" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values={`${1 - dark} 0 0 0 ${0.1 * dark} 0 ${1 - dark} 0 0 ${0.09 * dark} 0 0 ${1 - dark} 0 ${0.13 * dark} 0 0 0 1 0`} />
+        </filter>
+      )}
       {/* The extra 9 units lift the ink under the soles above the floor. */}
-      <g transform={`scale(${flip ? -1 : 1} 1) translate(0 -969)`}><Figure who={who} view={view} pose={pose} /></g>
+      <g filter={dark > 0 ? 'url(#dark)' : undefined} transform={`scale(${flip ? -1 : 1} 1) translate(0 -969)`}><Figure who={who} view={view} pose={pose} /></g>
     </Drawing>
   </>
 );

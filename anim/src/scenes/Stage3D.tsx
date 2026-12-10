@@ -12,6 +12,7 @@ import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {INK} from '../characters/ink';
+import {boxUV} from './kit';
 
 // Every .glb the film uses. All are loaded once per render tab, before the first frame.
 const FILES = ['props/steamer.glb', 'props/room.glb', 'props/berlin.glb', 'props/dapitan.glb'];
@@ -55,7 +56,7 @@ const shade = (root: THREE.Object3D) => {
  * Ink outline, `px` wide on the 1920x1080 layout: back faces pushed out along smoothed normals in screen
  * space, so solid props get the same dark line as the drawn characters.
  */
-const inkLine = (px: number) => new THREE.ShaderMaterial({
+export const inkLine = (px: number) => new THREE.ShaderMaterial({
   uniforms: {...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: {value: px}, res: {value: new THREE.Vector2(1920, 1080)}, ink: {value: new THREE.Color(INK)}},
   vertexShader: `uniform float px; uniform vec2 res;
 #include <fog_pars_vertex>
@@ -87,8 +88,11 @@ const hull = (m: THREE.Mesh, line: THREE.Material) => {
   return new THREE.Mesh(welded, line);
 };
 
+/** Painted materials for a set's parts, by name prefix: [prefix, material, texture repeat in metres]. Keep it stable (useMemo). */
+export type Skin = [string, THREE.Material, number][];
+
 /** A Blender set with ink outlines. `hide` takes out parts by name, such as a wall the camera must see through. */
-export const Set: React.FC<{g: GLTF; ink?: number; hide?: string[]}> = ({g, ink = 2.5, hide = []}) => {
+export const Set: React.FC<{g: GLTF; ink?: number; hide?: string[]; skin?: Skin}> = ({g, ink = 2.5, hide = [], skin}) => {
   const root = useMemo(() => {
     const r = g.scene.clone(true);
     shade(r);
@@ -98,10 +102,17 @@ export const Set: React.FC<{g: GLTF; ink?: number; hide?: string[]}> = ({g, ink 
       const m = o as THREE.Mesh;
       if (m.isMesh && !(m.material as THREE.Material & {isMeshBasicMaterial?: boolean}).isMeshBasicMaterial) solid.push(m);
     });
-    for (const m of solid) m.add(hull(m, line));
+    for (const m of solid) {
+      const rule = skin?.find(([prefix]) => m.name.startsWith(prefix));
+      if (rule) {
+        m.geometry = boxUV(m.geometry.clone(), rule[2]);
+        m.material = rule[1];
+      }
+      m.add(hull(m, line));
+    }
     for (const name of hide) r.getObjectByName(name)!.visible = false;
     return r;
-  }, [g, ink, hide.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [g, ink, hide.join(), skin]); // eslint-disable-line react-hooks/exhaustive-deps
   return <primitive object={root} />;
 };
 
