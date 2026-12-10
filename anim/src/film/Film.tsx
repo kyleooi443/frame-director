@@ -1,8 +1,8 @@
-import {AbsoluteFill, Audio, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {PaperGrain} from '../look/PaperGrain';
 import {ClassroomAndChart, HoaxFeed, ManyPhones, OldPapers} from './actv';
 import {Black, ExecutionDate, Ledger, Passport, Petitions, Register, TwoDates, Year1896} from './graphics';
-import {TITLE, useShot} from './parts';
+import {ramp, TITLE, useShot} from './parts';
 import {FourDemands, LongWalk, ToSpain} from './papers';
 import {Boarding, BrothersTalk, CaneField, Dispute, GetOrganized, Library, Mentor, Newspaper, NoBrotherhood, NotAnArmy, ThreePriests} from './worlds1';
 import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './worlds2';
@@ -12,14 +12,31 @@ import shots from './shots.json';
 import voice from './voice.json';
 
 const FPS = 30;
-/** Quiet time after each line, in seconds. */
-const GAP = 0.5;
+/** Quiet time before and after each line, in seconds. A line that goes on in the next shot (it ends with a comma) gets a shorter rest. */
+const LEAD = 0.4;
+const REST = 0.5;
+/** A shot melts into the next one for this long. The first shot of an act comes out of black instead. */
+const MELT = 0.7;
+/** Black between two acts. */
+const DARK = 0.4;
 const VOICE: Record<string, number> = voice;
 const words = (s: string) => s.split(/[\s—]+/).filter(Boolean).length;
 
-/** Each shot lasts as long as its recorded line, plus a short gap and any silence from the shot list. */
-const SHOTS = shots.map((s) => ({...s, frames: Math.round(FPS * ((s.line ? VOICE[s.id] + GAP : 0) + s.silence))}));
-export const FILM_FRAMES = SHOTS.reduce((n, s) => n + s.frames, 0);
+/** Shots that start with a hard cut: the black screen falls with the gunshot, and stays. */
+const CUT = ['4.9', '4.10'];
+
+/** Each shot lasts as long as its recorded line, plus the rests and any silence from the shot list. `tail` is the time it stays under the next shot. */
+let total = 0;
+const SHOTS = shots.map((s, i) => {
+  const next = shots[i + 1];
+  const opens = i > 0 && shots[i - 1].act !== s.act;
+  const closes = !next || next.act !== s.act;
+  const frames = Math.round(FPS * ((s.line ? LEAD + VOICE[s.id] + (s.line.endsWith(',') ? 0.1 : REST) : 0) + s.silence + (closes ? MELT : 0) + (opens ? DARK : 0)));
+  const from = total;
+  total += frames;
+  return {...s, from, frames, opens, closes, tail: closes || CUT.includes(next.id) ? 0 : Math.round(FPS * MELT)};
+});
+export const FILM_FRAMES = total;
 
 const VISUALS: Record<string, React.FC> = {
   'O1': Title,
@@ -90,12 +107,11 @@ const captionsOf = (line: string) =>
     return out;
   });
 
-const Captions: React.FC<{line: string; silence: number}> = ({line, silence}) => {
-  const {t, dur} = useShot();
+const Captions: React.FC<{line: string; spoken: number}> = ({line, spoken}) => {
+  const {t} = useShot();
   const parts = captionsOf(line);
-  const spoken = dur - silence;
   let end = 0;
-  const now = parts.find((p) => t < (end += (spoken * words(p)) / words(line)));
+  const now = t < 0 ? undefined : parts.find((p) => t < (end += (spoken * words(p)) / words(line)));
   return now ? (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 56, textAlign: 'center'}}>
       <span style={{background: 'rgba(15,8,5,0.8)', color: '#fff6e2', font: `46px ${TITLE}`, padding: '10px 28px 14px', borderRadius: 8}}>{now}</span>
@@ -103,19 +119,31 @@ const Captions: React.FC<{line: string; silence: number}> = ({line, silence}) =>
   ) : null;
 };
 
-const Shot: React.FC<{shot: (typeof SHOTS)[number]}> = ({shot}) => {
+type Timed = (typeof SHOTS)[number];
+/** When the voice starts, in seconds after the start of the shot. */
+const speaks = (s: Timed) => LEAD + (s.opens ? DARK : 0);
+
+const Shot: React.FC<{shot: Timed}> = ({shot}) => {
   const Visual = VISUALS[shot.id];
   return (
     <>
       <Visual />
-      {shot.line ? <Captions line={shot.line} silence={shot.silence + GAP} /> : null}
+      {shot.line ? <Sequence from={Math.round(FPS * speaks(shot))} layout="none"><Captions line={shot.line} spoken={VOICE[shot.id]} /></Sequence> : null}
     </>
   );
 };
 
+/** Lets a shot appear over the one before it, or out of black, and lets the last shot of an act go dark. */
+const Melt: React.FC<{shot: Timed; children: React.ReactNode}> = ({shot: {id, from, opens, closes}, children}) => {
+  const {t, dur} = useShot();
+  const opacity = (from === 0 || CUT.includes(id) ? 1 : opens ? ramp(t, DARK, DARK + MELT) : ramp(t, 0, MELT)) * (closes ? 1 - ramp(t, dur - MELT, dur - 0.05) : 1);
+  return <AbsoluteFill style={{opacity}}>{children}</AbsoluteFill>;
+};
+
 export const Film: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    <Series>{SHOTS.map((s) => <Series.Sequence key={s.id} durationInFrames={s.frames}><Shot shot={s} />{s.line ? <Audio src={staticFile(`voice/${s.id}.wav`)} /> : null}</Series.Sequence>)}</Series>
+    {SHOTS.map((s) => <Sequence key={s.id} name={s.id} from={s.from} durationInFrames={s.frames + s.tail}><Melt shot={s}><Shot shot={s} /></Melt></Sequence>)}
+    {SHOTS.map((s) => (s.line ? <Sequence key={s.id} name={`voice ${s.id}`} from={s.from + Math.round(FPS * speaks(s))} layout="none"><Audio src={staticFile(`voice/${s.id}.wav`)} /></Sequence> : null))}
     <PaperGrain opacity={0.1} />
   </AbsoluteFill>
 );

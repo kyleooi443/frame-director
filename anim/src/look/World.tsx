@@ -27,12 +27,14 @@ export type Bulb = Lamp & {shadow?: boolean};
 /** Where the camera is in this frame. Characters use it to face the viewer. */
 export const CameraContext = createContext<{p: V3} | null>(null);
 
-const track = (stops: Stop[], k: number) => {
+/** `k` is how much of the shot is over, `seconds` its length. */
+const track = (stops: Stop[], k: number, seconds: number) => {
   const n = stops.length - 1;
   if (n < 1) return {p: stops[0].p, look: stops[0].look, fov: stops[0].fov ?? 34};
   const when = stops.map((s, i) => s.at ?? i / n);
-  // Slow start and slow stop, but never a full halt: the next shot cuts in while the camera still moves.
-  const e = 0.35 * k + 0.65 * (k * k * (3 - 2 * k));
+  // The camera starts and ends at rest, so that one shot can melt into the next. A short shot shows only the last part of its way: the camera never rushes.
+  const way = Math.min(1, Math.max(0.45, seconds / 9));
+  const e = 1 - way + way * k * k * (3 - 2 * k);
   let i = 0;
   while (i < n - 1 && e > when[i + 1]) i++;
   const u = (i + Math.min(1, Math.max(0, (e - when[i]) / (when[i + 1] - when[i])))) / n;
@@ -149,7 +151,7 @@ export const World: React.FC<{
   const id = useId();
   const {width, height, fps, durationInFrames} = useVideoConfig();
   const t = frame / fps;
-  const at = track(path, Math.min(1, frame / Math.max(1, durationInFrames - 1)));
+  const at = track(path, Math.min(1, frame / Math.max(1, durationInFrames - 1)), durationInFrames / fps);
   // The small drift of a camera held by a person.
   const p: V3 = [at.p[0] + 0.012 * Math.sin(t * 0.9), at.p[1] + 0.008 * Math.sin(t * 1.3 + 1), at.p[2]];
   const f = focus ?? at.look;
