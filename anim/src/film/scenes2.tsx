@@ -97,7 +97,7 @@ export const OutOfTheBook: React.FC = () => {
         {Array.from({length: 13}, (_, i) => <Line key={i} d={`M110 ${-880 + i * 60} H${700 - ((i * 53) % 130)}`} w={7} color="rgba(50,32,24,0.5)" />)}
       </>
     )}>
-      <group position={[-1.62, 0.02, 0.3]} rotation={[-0.16, 0.5, 0]}><Box at={[0, 0.36, 0]} size={[0.46, 0.72, 0.07]} color="#7c5a34" grain={[0.1, 8, 8]} /><Photo file="noli_cover.jpg" w={0.45} h={0.71} position={[0, 0.36, 0.047]} /></group>
+      <group position={[-1.66, 0.02, -0.1]} rotation={[-0.16, 0.5, 0]}><Box at={[0, 0.36, 0]} size={[0.46, 0.72, 0.07]} color="#7c5a34" grain={[0.1, 8, 8]} /><Photo file="noli_cover.jpg" w={0.45} h={0.71} position={[0, 0.36, 0.047]} /></group>
       {([[Guard, -1.0, 0.36, 'Civil guard'], [Alcalde, 0, 0.55, 'Governor'], [Friar, 1.0, 0.75, 'Parish priest']] as const).map(([who, x, at]) => {
         const k = ramp(t, dur * at, dur * at + 1);
         const out = ramp(t, dur * at + 0.6, dur * at + 1.4);

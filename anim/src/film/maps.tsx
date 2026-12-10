@@ -117,7 +117,7 @@ const Lands: React.FC<{pr: Projection; lands: P[][]; ink?: number}> = ({pr, land
 );
 
 export const WorldMap: React.FC<{places: {at: P; name: string; dx?: number; dy?: number; anchor?: 'start' | 'middle' | 'end'}[]}> = ({places}) => (
-  <MapSheet sea={SEA}>
+  <MapSheet sea={SEA} compass={[-30, 540]}>
     <Lands pr={WORLD} lands={[...LANDS, LUZON, MINDANAO, ...VISAYAS]} />
     {/* Small hills and dunes, only to show land. They are not real peaks. */}
     {([[10, 22], [16, 17], [24, 22], [2, 24], [22, 12], [31, 8], [44, 24], [47, 20], [60, 33], [66, 38], [75, 38], [84, 34], [92, 33], [100, 36], [82, 47], [70, 50], [96, 50], [108, 44], [78, 22], [40, 48], [50, 55], [30, 56], [108, 28], [101, 26]] as P[]).map((q, i) => { const [x, y] = project(WORLD, q); return <path key={i} d={`M${x - 42} ${y} Q${x - 4} ${y - 62} ${x + 34} ${y} M${x + 10} ${y - 26} Q${x + 34} ${y - 48} ${x + 62} ${y}`} fill="none" stroke="#8d7444" strokeWidth={6} strokeLinecap="round" opacity={0.65} />; })}
