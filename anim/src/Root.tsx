@@ -1,7 +1,7 @@
 import {Composition} from 'remotion';
 import {CastSheet} from './CastSheet';
 import {DrawnSheet} from './DrawnSheet';
-import {Board, BoardPage, Film, FILM_FRAMES, FilmSheet, Moves} from './film/Film';
+import {Board, BoardPage, Film, FILM_FRAMES, FilmSheet, Moves, Soundtrack} from './film/Film';
 import {PoseSheet} from './PoseSheet';
 import {Paper, Wood} from './Textures';
 
@@ -10,6 +10,7 @@ import {Paper, Wood} from './Textures';
 export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Film} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Soundtrack" component={Soundtrack} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="FilmSheet" component={FilmSheet} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening', at: 0.8}} />
     <Composition id="Board" component={Board} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="BoardPage" component={BoardPage} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening'}} />

@@ -23,9 +23,9 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
-| Narration | Two AI voices: Narrator 1 and Narrator 2. Voice links pending from the team. |
+| Narration | One AI voice, Manny (ElevenLabs), reads every line. The human director decided this on 2026-12-10, because the two voices did not go well together. The script names two narrators, so the team must accept this change. `shots.json` still says which narrator the script gives each line to. |
 | Music | One human-made CC0 or CC-BY track per script music cue. No AI music. |
-| Sound effects | Real recordings only, from the Freesound website, downloaded by hand. |
+| Sound effects | Real recordings only, from Wikimedia Commons (changed 2026-12-10; Freesound by hand is still allowed). `anim/src/film/sound.json` lists the clips and where they play. `scripts/cut_sounds.py` cuts them, and `scripts/cue_sheet.py` lists their licenses. |
 | Captions | Narration text burned into the video, made in Remotion. |
 | Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; a drawn classroom (footage only if the team records some). |
 | Maps | Ink-style maps (`anim/src/film/maps.tsx`) on Natural Earth coastlines, which are public domain (`coast.json`, made by `scripts/coastlines.py`). The Laguna map is drawn by hand. All are labeled "Simplified map" (changed 2026-12-10). |
@@ -114,6 +114,7 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 - three.js has no built-in motion blur. It needs post-processing. Test it before relying on it.
 - To review the camera: `sh scripts/moves.sh` makes one page per act with the start, middle and end of every shot.
 - Shot durations follow the narration tracks, not the script's timestamps.
+- To check only the sound, render the `Soundtrack` composition to a `.wav` file. It takes about one minute.
 
 ## 8. Prompt rules
 

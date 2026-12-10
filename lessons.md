@@ -6,6 +6,8 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [sound] Download from Wikimedia Commons slowly: one file every 12 seconds, and skip a file it refuses. (After about 20 files it answered "429 Too many requests". Six of the 50 sounds never arrived: two printing presses, a steam engine, typing, birdsong and shaken coins. Other recordings stand in for them.)
+- 2026-12-10 [sound] Render the `Soundtrack` composition to check sound: it takes one minute, because it draws no picture. (A WAV render of `Film` still drew every 3D frame and did not finish in ten minutes.)
 - 2026-12-10 [3D] A window must glow at about 1.2, not 3: above that, the bloom and the sunbeams wash out the faces in front of it. (The first print shop, palace and lecture room were white.)
 - 2026-12-10 [3D] Do not put a `Cutout` inside a moved group: it turns toward the camera from its own position, so in a group it turns the wrong way and looks thin. (Terrero and Rizal in shot 3.6.)
 - 2026-12-10 [3D] Metal without surroundings to reflect looks brown or black. Keep `metal` under 0.2 for gold and brass. (The coins in shot 2.3.)

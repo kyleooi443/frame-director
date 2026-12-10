@@ -24,8 +24,8 @@ The script's piano fade-out belongs to the credits, which the team makes separat
 ## Outputs
 
 - `media/sfx/` and `media/music/`: the files. Each has a row in `licenses.csv`.
-- `docs/pilot/cues.csv`: one row per cue: shot, time in, time out, file.
-- The cue sheet from `scripts/cue_sheet.py`.
+- `anim/src/film/sound.json`: the clips (which part of which recording) and the cues (shot, clip, start, length, level). Cut the clips with `scripts/cut_sounds.py`.
+- `docs/pilot/cue_sheet.md`, made by `scripts/cue_sheet.py`.
 
 ## Rules
 
@@ -42,8 +42,8 @@ Stop and ask the human when:
 
 ## Checklist
 
-- [ ] Find each cue on the Freesound website (or a CC0/CC-BY music source). Log it.
-- [ ] Place the cues against the picture. Write `docs/pilot/cues.csv`.
+- [ ] Find each cue on Wikimedia Commons, the Freesound website or a CC0/CC-BY music source. Ask before downloading. Log it.
+- [ ] Place the cues against the picture in `sound.json`. Run `scripts/cut_sounds.py`.
 - [ ] Run `scripts/cue_sheet.py`. It must report no missing licenses.
 
 ## Human gate
