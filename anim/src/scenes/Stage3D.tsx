@@ -118,12 +118,19 @@ export const Set: React.FC<{g: GLTF; ink?: number; hide?: string[]; skin?: Skin}
 
 export const Cam: React.FC<{pos: THREE.Vector3Tuple; look: THREE.Vector3Tuple; fov?: number}> = ({pos, look, fov = 40}) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-  camera.position.set(...pos);
-  camera.fov = fov;
+  const t = useSeconds();
+  // A hand-held operator on top of every planned move: slow drift sized to the subject distance, a hint of roll,
+  // and a lens that breathes. Sums of incommensurate sines, so it never visibly loops and stays frame-exact.
+  const d = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);
+  const w = (a: number, b: number, c: number) => Math.sin(t * a + c) * 0.6 + Math.sin(t * b + c * 1.7) * 0.4;
+  const k = 0.006 * d;
+  camera.position.set(pos[0] + k * w(0.53, 1.31, 0.4), pos[1] + k * 0.7 * w(0.71, 1.67, 2.1), pos[2] + k * 0.5 * w(0.37, 0.97, 4.3));
+  camera.fov = fov * (1 + 0.006 * w(0.29, 0.61, 1.3));
   camera.near = 0.05;
   camera.far = 400;
   camera.updateProjectionMatrix();
-  camera.lookAt(...look);
+  camera.lookAt(look[0] + k * 0.5 * w(0.47, 1.13, 5.2), look[1] + k * 0.4 * w(0.61, 1.41, 3.3), look[2]);
+  camera.rotateZ(0.0035 * w(0.33, 0.83, 0.9));
   return null;
 };
 
