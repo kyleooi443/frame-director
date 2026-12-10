@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 7 (final render). The human director approved stage 6 on 2026-12-10: the voice, the sound effects, the music and the transitions. The 4K render is running. Open before the film is final: the section name on the title card, and the AI disclosure.
+**Current stage:** stage 7 (final render). The human director approved stage 6 on 2026-12-10: the voice, the sound effects, the music and the transitions. The 4K render is finished and checked, and waits for the stage 7 gate. Open before the film is final: the section name on the title card, and the AI disclosure.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -26,6 +26,7 @@
 - 2026-12-10: Shots melt into each other, acts are separated by a moment of black, and the camera is calmer. Added sound effects to every shot, all real recordings, with one gunshot volley when the screen goes black after "sentenced to death".
 - 2026-12-10: Added music with the human director's permission: guitar in Act I (it stops for the three priests), cello in Act II, a low drone in Act IV that ends before the volley, and piano in Act V. All four recordings are CC0 or public domain. The stage 6 gate was approved the same day.
 - 2026-12-10: Started the final render with `scripts/render_final.py`. It draws every shot once in 4K. From that it makes the film with sound, a 1080p copy, and one silent file per shot (asked for by the human director). The title card still says "[Section]": when the name is known, only that shot is drawn again.
+- 2026-12-10: The final render took 69 minutes: 12,174 frames, 6 minutes 46 seconds. Checked: frame count, no gaps, black and silence only where planned, loudness -16.6 LUFS with a peak of -2.6 dBFS, no sound in the 52 shot files, and the same picture as the approved preview.
 
 ## Schedule (deadline 2026-12-11, hard)
 
