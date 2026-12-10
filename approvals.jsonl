@@ -36,3 +36,6 @@
 {"stage": "6-sound", "artifact": "media/music/drone.ogg", "sha256": "7c7cb6b339318b5e9a7ff25b3380f4f3a55986626a286f4a056fa12d7607c86a", "date": "2026-12-10"}
 {"stage": "6-sound", "artifact": "media/music/piano.ogg", "sha256": "419e37656856224227086df32d6d481a00a738961e08fca9f6147e472beea53e", "date": "2026-12-10"}
 {"stage": "6-sound", "artifact": "renders/tests/film_preview_music.mp4", "sha256": "8db84d1ac6748d6d3d0f624ba0261ef2a9f3178075efd7d511cecce1f866baad", "date": "2026-12-10"}
+{"stage": "7-final", "artifact": "renders/final/the-accidental-radical.mp4", "sha256": "2bc398ef34f2be99c8f51507169a88f4d3b1953bd098ae6acc11ef8140aaaf9f", "date": "2026-12-10"}
+{"stage": "7-final", "artifact": "renders/final/the-accidental-radical-1080p.mp4", "sha256": "9bd7acb7ebc3e4e5bce32975b9d7c64ce06c68d9fac71a1ec27ffd3a4a30480a", "date": "2026-12-10"}
+{"stage": "7-final", "artifact": "renders/final/the-accidental-radical-scenes-silent.zip", "sha256": "038fa70c3b1e94e954b269c1d7eaec0768ce11ae9d5c6c94e70a16dd39e729c2", "date": "2026-12-10"}

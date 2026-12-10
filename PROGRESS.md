@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 7 (final render). The human director approved stage 6 on 2026-12-10: the voice, the sound effects, the music and the transitions. The 4K render is finished and checked, and waits for the stage 7 gate. Open before the film is final: the AI disclosure.
+**Current stage:** finished. The human director approved stage 7 on 2026-12-10: the film in `renders/final/` is the final version, and the AI disclosure goes in the team's end card (`docs/pilot/end_card.md`). What is left is for the team: the end card, the upload and the open items below.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -61,9 +61,9 @@ If we fall behind, simplify the motion of the ★ scenes first. Track A always s
 
 - [x] Narrator voice: ElevenLabs, Manny reads every line (decided 2026-12-10). Cut with `scripts/cut_narration.py N1 N2`.
 - [ ] The script names two narrators. The team must accept one voice.
-- [ ] Credit lines for the CC BY sounds go in the team's end card: see `docs/pilot/cue_sheet.md`.
-- [ ] Confirm the ElevenLabs free-plan terms and credit ElevenLabs in the video.
-- [ ] AI disclosure: decide at the stage 7 gate.
+- [ ] Credit lines for the CC BY sounds go in the team's end card: see `docs/pilot/end_card.md`.
+- [x] ElevenLabs free-plan terms, read 2026-12-10: no commercial use, and the title of the published video must include "elevenlabs.io".
+- [x] AI disclosure: in the team's end card (2026-12-10). Draft text in `docs/pilot/end_card.md`.
 - [ ] Notes on the reference video (team, optional).
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
 - [x] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10). Done 2026-12-10: add-on 2.3, protocol 19.

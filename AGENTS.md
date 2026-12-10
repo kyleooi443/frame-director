@@ -9,7 +9,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 - **Script:** `script/GEd 103 Semestral Project Script - Option B.pdf`. Follow it in full. It is the team's final text: agents flag problems, never rewrite it.
 - **Quality bar:** "The Gulf Wars [No AI]" by the Historically channel: https://www.youtube.com/watch?v=W-ESFApYxvA. Agents cannot watch it. On 2026-12-10 the AI director saw four frames of it; the character style taken from them is in `docs/characters/prompts.md`. The team may send notes on what to match.
 - **Deadline:** 2026-12-11. Hard.
-- **AI disclosure:** the form is still undecided. It must be decided at the stage 7 gate, before export.
+- **AI disclosure:** in the team's end card (approved at the stage 7 gate, 2026-12-10). The text is in `docs/pilot/end_card.md`.
 
 ## 2. The video (decided 2026-12-09)
 
