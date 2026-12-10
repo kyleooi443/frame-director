@@ -6,7 +6,8 @@ import {blinks, idle} from '../characters/motions';
 import {Pupil, PupilGirl} from '../characters/People';
 import {Palm} from '../look/Scene';
 import {BLUE, Doc, Illustration, Pic, pick, ramp, RED, Scribble, SHEET, Stage, Text, TITLE, TYPED, useShot} from './parts';
-import {Classroom, SchoolIcon, ShopIcon} from './scenes2';
+import {SchoolIcon, ShopIcon} from './icons';
+import {Classroom} from './worlds2';
 
 // Act V: our own graphics. The phone feed shows no real app, account or post.
 
@@ -90,7 +91,7 @@ const PisaChart: React.FC<{start: number}> = ({start}) => {
 export const ClassroomAndChart: React.FC = () => {
   const {t} = useShot();
   const cut = 2.6;
-  return t < cut ? <Classroom /> : <PisaChart start={cut} />;
+  return t < cut ? <Classroom len={cut} /> : <PisaChart start={cut} />;
 };
 
 const POSTS = [

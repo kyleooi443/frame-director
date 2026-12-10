@@ -47,25 +47,31 @@ export const Pic: React.FC<{file: string; x: number; y: number; w: number; h: nu
   );
 };
 
-/** Full-frame drawing surface with a slow push toward `focus`. */
-export const Stage: React.FC<{on?: keyof typeof SURFACE; zoom?: [number, number]; focus?: [number, number]; children: React.ReactNode}> = ({
-  on = 'paper', zoom = [1, 1.05], focus = [960, 540], children,
+/**
+ * A desk top seen by a moving camera: it starts low and turned, then rises over the papers while it pushes toward `focus`.
+ * `tilt` is how far the desk is turned at the start and at the end, from -1 to 1.
+ */
+export const Stage: React.FC<{on?: keyof typeof SURFACE; zoom?: [number, number]; focus?: [number, number]; tilt?: [number, number]; children: React.ReactNode}> = ({
+  on = 'paper', zoom = [1, 1.05], focus = [960, 540], tilt = [-0.8, 0.5], children,
 }) => {
   const {t, dur} = useShot();
-  const s = interpolate(t, [0, dur], zoom, {easing: Easing.inOut(Easing.sin)});
+  const go = (from: number, to: number) => interpolate(t, [0, dur], [from, to], {easing: Easing.inOut(Easing.sin), extrapolateRight: 'clamp'});
+  const turn = go(...tilt);
   return (
-    <AbsoluteFill style={{background: SURFACE[on]}}>
-      <svg viewBox="0 0 1920 1080" width="100%" height="100%">
-        <InkDefs />
-        <IdPrefix.Provider value={useId()}>
-          <g transform={`translate(${focus[0]} ${focus[1]}) scale(${s}) translate(${-focus[0]} ${-focus[1]})`}>
-            <Pic file={on === 'paper' ? 'paper.jpg' : 'wood.jpg'} x={-120} y={-70} w={2160} h={1220} aged={false} blend={on === 'paper' ? 'multiply' : 'normal'} opacity={on === 'dark' ? 0.26 : 1} />
-            {on === 'desk' ? <><radialGradient id="lamplight" cx="0.42" cy="0.36" r="0.75"><stop offset="0" stopColor="#ffce86" stopOpacity="0.34" /><stop offset="0.5" stopColor="#3a1c10" stopOpacity="0.08" /><stop offset="1" stopColor="#12060a" stopOpacity="0.6" /></radialGradient><rect x={-120} y={-70} width={2160} height={1220} fill="url(#lamplight)" /></> : null}
+    <AbsoluteFill style={{background: SURFACE[on], perspective: 1700, perspectiveOrigin: '50% 42%', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: '-25%', top: '-25%', width: '150%', height: '150%', transformOrigin: `${((focus[0] + 480) / 2880) * 100}% ${((focus[1] + 270) / 1620) * 100}%`, transform: `scale(${go(...zoom)}) rotateX(${go(19, 9)}deg) rotateY(${3.5 * turn}deg) rotateZ(${2.2 * turn}deg)`}}>
+        <svg viewBox="-480 -270 2880 1620" width="100%" height="100%">
+          <InkDefs />
+          <IdPrefix.Provider value={useId()}>
+            <Pic file={on === 'paper' ? 'paper.jpg' : 'wood.jpg'} x={-480} y={-270} w={2880} h={1620} aged={false} blend={on === 'paper' ? 'multiply' : 'normal'} opacity={on === 'dark' ? 0.26 : 1} />
+            {on === 'desk' ? <><radialGradient id="lamplight" cx="0.42" cy="0.36" r="0.75"><stop offset="0" stopColor="#ffce86" stopOpacity="0.42" /><stop offset="0.5" stopColor="#3a1c10" stopOpacity="0.08" /><stop offset="1" stopColor="#12060a" stopOpacity="0.7" /></radialGradient><rect x={-480} y={-270} width={2880} height={1620} fill="url(#lamplight)" /></> : null}
             {children}
-          </g>
-        </IdPrefix.Provider>
-      </svg>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(25,10,4,0.5) 100%)'}} />
+          </IdPrefix.Provider>
+        </svg>
+      </div>
+      {/* The far edge of the desk is out of focus. */}
+      <AbsoluteFill style={{backdropFilter: `blur(${go(5, 2.5)}px)`, maskImage: 'linear-gradient(#000, transparent 20%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(20,8,4,0.62) 100%)'}} />
     </AbsoluteFill>
   );
 };

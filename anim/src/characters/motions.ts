@@ -36,3 +36,6 @@ export const talk = (t: number, amount: number): Pose => ({armL: [8 + 46 * amoun
 
 /** True for a few frames around each blink time. Both are in seconds. */
 export const blinks = (t: number, ...times: number[]) => times.some((at) => t >= at && t < at + 0.13);
+
+/** Seen from behind: the knees rise in turn on a slope or stairs. `t` is in seconds. */
+export const climb = (t: number): Pose => ({legL: [0, 14 * Math.max(0, wave(t * 0.95))], legR: [0, 14 * Math.max(0, -wave(t * 0.95))], armL: [4, 6], armR: [4 + 3 * wave(t * 0.95), 8], head: 1.2 * wave(t * 0.95), y: 5 * Math.abs(wave(t * 0.95))});

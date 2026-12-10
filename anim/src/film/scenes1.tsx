@@ -349,7 +349,7 @@ export const GetOrganized: React.FC = () => {
 };
 
 /** The real first page of the paper (licenses.csv), printed on a sheet. */
-const FrontPage: React.FC<{id: string}> = ({id}) => (
+export const FrontPage: React.FC<{id: string}> = ({id}) => (
   <Doc id={id} x={0} y={0} w={540} h={740} turn={-2}><Pic file="solidaridad.jpg" x={-254} y={-354} w={508} h={708} aged={false} blend="multiply" /></Doc>
 );
 

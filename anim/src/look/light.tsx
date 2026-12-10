@@ -12,7 +12,7 @@ export type Lamp = {
   /** Meters at which the light is half as strong. A window or the sun uses a large number. */
   reach: number;
 };
-export type Lighting = {ambient: string; lamps: Lamp[]};
+export type Lighting = {ambient: string; lamps: Lamp[]; /** The set is solid (World.tsx): shadows are real. */ solid?: boolean};
 
 /** Without a provider everything keeps its own colors. */
 export const LightContext = createContext<Lighting | null>(null);

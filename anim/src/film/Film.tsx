@@ -1,10 +1,11 @@
 import {AbsoluteFill, Audio, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
 import {PaperGrain} from '../look/PaperGrain';
 import {ClassroomAndChart, Closing, GlassCase, HoaxFeed, ManyPhones, OldPapers, RankingSystem, SplitNow, SplitThen} from './actv';
-import {Black, Bookshelf, CafeTable, ExecutionDate, Lamp, Ledger, LotteryAndLand, Passport, Petitions, Register, Title, TwoDates, Year1896} from './graphics';
+import {Black, CafeTable, ExecutionDate, Lamp, Ledger, LotteryAndLand, Passport, Petitions, Register, Title, TwoDates, Year1896} from './graphics';
 import {TITLE, useShot} from './parts';
-import {Boarding, BrothersTalk, CaneField, Dispute, FourDemands, GetOrganized, LongWalk, Mentor, Newspaper, NoBrotherhood, NotAnArmy, ThreePriests, ToSpain} from './scenes1';
-import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './scenes2';
+import {FourDemands, LongWalk, ToSpain} from './scenes1';
+import {Boarding, BrothersTalk, CaneField, Dispute, GetOrganized, Library, Mentor, Newspaper, NoBrotherhood, NotAnArmy, ThreePriests} from './worlds1';
+import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './worlds2';
 import board from './board.json';
 import shots from './shots.json';
 import voice from './voice.json';
@@ -26,7 +27,7 @@ const VISUALS: Record<string, React.FC> = {
   'O4': NotAnArmy,
   'O5': Year1896,
   '1.1': CaneField,
-  '1.2': Bookshelf,
+  '1.2': Library,
   '1.3': TwoDates,
   '1.4': Dispute,
   '1.5': LongWalk,
@@ -131,6 +132,14 @@ export const FilmSheet: React.FC<{act: string; at: number}> = ({act, at}) => {
       ))}
     </AbsoluteFill>
   );
+};
+
+/** Review frames: three moments of every shot, so the route of the camera can be seen. Frame 3n, 3n + 1 and 3n + 2 are the start, middle and end of shot n. */
+export const Moves: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = SHOTS[Math.min(SHOTS.length - 1, Math.floor(frame / 3))];
+  const at = Math.round((s.frames - 1) * [0.07, 0.5, 0.93][frame % 3]);
+  return <Sequence key={frame} from={frame - at} durationInFrames={s.frames}><Shot shot={s} /></Sequence>;
 };
 
 const PLAN: Record<string, {at: number; action: string}> = board;
