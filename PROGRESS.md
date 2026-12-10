@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 4 (animate the four ★ scenes: O2, 1.8, 3.2, 4.4). Stage 3, the cast sheet, the storyboard and the two narrator voices are approved (2026-12-10). The film takes its timing from the recorded narration. Next: animate the four scenes, render a preview with sound, then sound effects and music.
+**Current stage:** gate for the new 3D look. On 2026-12-10 the human director asked for solid 3D backgrounds, a camera that travels inside every shot, more views per shot and better light. Every shot is rebuilt that way except the two black screens (4.9 and 4.10). The four ★ scenes have their motion. The change replaces the approved storyboard pictures, so it needs a new approval. Next: approval, then sound effects and music, then the 4K render.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -20,6 +20,8 @@
 - 2026-12-10: The human director asked for richer elements, backgrounds and lighting, with real images only on props. Added a lighting system (lamps, rim light, shadows, sunbeams, candle glow, dust), redrew every set with more detail, textured the desks, papers and maps, and put real scans on the Noli cover, the La Solidaridad front page, the Liga booklet and a wall map. Fixed the bug that stopped the first full render. The *El filibusterismo* cover stays drawn: the free scan is a modern facsimile design, not the 1891 cover.
 
 - 2026-12-10: The world and Philippine maps now use real coastlines (Natural Earth, public domain), and the ship routes stay on water.
+- 2026-12-10: Narration recorded with ElevenLabs (Manny and Nene), cut into one file per line. The film takes its length from it: 11,010 frames, 6 minutes 7 seconds.
+- 2026-12-10: Rebuilt the picture as solid 3D sets: rooms, harbor, print shop, arcade, city wall, country, shore, plaza and classroom, with real shadows, sunbeams, bright windows, blurred distance and dust. The camera travels through every shot. Papers and maps lie on a 3D desk, and name labels follow the people. The storyboard text (`board.json`) is updated.
 
 ## Schedule (deadline 2026-12-11, hard)
 
