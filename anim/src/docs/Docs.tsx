@@ -19,17 +19,61 @@ const Sheet: React.FC<{w: number; h: number; x?: number; y?: number; rot?: numbe
   );
 };
 
-const Stamp: React.FC<{text: string; x: number; y: number; at: number; color?: string; size?: number}> = ({text, x, y, at, color = C.red, size = 54}) => {
+// Rubber-stamp ink: fine speckle where the rubber missed, and heavier ink on one side, as a hand-pressed stamp leaves.
+const GRIT = `url("data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.75'/></filter><rect width='520' height='260' filter='url(#g)'/></svg>")}")`;
+const PRESS = 'linear-gradient(104deg, rgba(0,0,0,0.62), #000 38%, #000 70%, rgba(0,0,0,0.78))';
+
+/** Frame of a stamp's impact: the stamp lands at `at` (a fraction of the shot). */
+const useImpact = (at: number) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
-  const f = at * durationInFrames;
-  const s = interpolate(frame, [f, f + 6], [2.2, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const o = interpolate(frame, [f, f + 3], [0, 0.85], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return frame - Math.round(at * durationInFrames);
+};
+
+/** Shakes its contents for a moment when a stamp lands on them. */
+const Thud: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
+  const k = useImpact(at);
+  const amp = k >= 0 && k < 10 ? 7 * Math.pow(1 - k / 10, 2) : 0;
+  const jx = amp * Math.sin(k * 2.7);
+  const jy = amp * Math.cos(k * 3.4) + (k >= 0 && k < 3 ? 3 - k : 0);
+  return <AbsoluteFill style={{transform: `translate(${jx}px, ${jy}px) scale(${1 + (k >= 0 && k < 6 ? 0.008 * (1 - k / 6) : 0)})`}}>{children}</AbsoluteFill>;
+};
+
+/**
+ * A rubber stamp coming down on the paper: its shadow grows as it descends, it lands with a slight squash, the ink
+ * goes on unevenly with speckle and a thick double rule, and a few ink specks scatter.
+ */
+const Stamp: React.FC<{text: string; x: number; y: number; at: number; color?: string; size?: number; rot?: number}> = ({text, x, y, at, color = C.red, size = 54, rot = -11}) => {
+  const k = useImpact(at);
+  if (k < -8) return null;
+  const down = Math.min(1, (k + 8) / 8);
+  const landed = k >= 0;
+  const squash = landed ? 1 + 0.05 * Math.max(0, 1 - k / 4) : 1;
+  const box = (
+    <div style={{border: `${size * 0.13}px solid ${color}`, borderRadius: size * 0.22, padding: size * 0.1}}>
+      <div style={{border: `${Math.max(2, size * 0.045)}px solid ${color}`, borderRadius: size * 0.14, padding: `${size * 0.12}px ${size * 0.42}px`,
+        fontFamily: F.title, fontWeight: 800, fontSize: size, letterSpacing: size * 0.14, color, whiteSpace: 'nowrap', lineHeight: 1}}>{text}</div>
+    </div>
+  );
   return (
-    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(-12deg) scale(${s})`, opacity: o,
-      border: `6px solid ${color}`, borderRadius: 10, padding: '6px 22px', color, fontFamily: F.label, fontWeight: 900, fontSize: size,
-      letterSpacing: 4, whiteSpace: 'nowrap', mixBlendMode: 'multiply'}}>
-      {text}
+    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg)`}}>
+      {/* the stamp's shadow, shrinking and darkening as it comes down */}
+      {!landed && (
+        <div style={{position: 'absolute', inset: -size * 0.3, borderRadius: size * 0.4, backgroundColor: 'rgba(20,10,4,1)', opacity: 0.38 * down,
+          filter: `blur(${18 - 14 * down}px)`, transform: `translate(${(1 - down) * 60}px, ${(1 - down) * 80}px) scale(${1.5 - 0.48 * down})`}} />
+      )}
+      {landed && (
+        <div style={{opacity: 0.9, mixBlendMode: 'multiply', transform: `scale(${squash}, ${2 - squash})`, filter: `blur(${k < 3 ? 1.4 - k * 0.35 : 0.35}px)`,
+          maskImage: `${GRIT}, ${PRESS}`, WebkitMaskImage: `${GRIT}, ${PRESS}`, maskComposite: 'intersect', WebkitMaskComposite: 'source-in', maskSize: '520px 260px, 100% 100%'}}>
+          {box}
+        </div>
+      )}
+      {landed && k < 14 && Array.from({length: 9}, (_, i) => {
+        const a = i * 2.4 + 0.7;
+        const r = (60 + (i % 3) * 30) * (1 - Math.pow(1 - k / 14, 3)) + size * 1.6;
+        return <div key={i} style={{position: 'absolute', left: '50%', top: '50%', width: 4 + (i % 3) * 2, height: 4 + (i % 3) * 2, borderRadius: '50%', backgroundColor: color,
+          opacity: 0.7 * (1 - k / 14), transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r * 0.6}px)`}} />;
+      })}
     </div>
   );
 };
@@ -41,6 +85,7 @@ const Line: React.FC<{w: string; dark?: boolean}> = ({w, dark}) => (
 /** Opening: the 1882 travel papers under the name "José Mercado" (the script's visual). */
 export const Passport: React.FC = () => (
   <Paper color="#cbb68e">
+    <Thud at={0.35}>
     <Sheet w={980} h={700} rot={-2}>
       <div style={{textAlign: 'center', fontFamily: F.title, fontSize: 64, letterSpacing: 6}}>PASAPORTE</div>
       <div style={{textAlign: 'center', fontStyle: 'italic', fontSize: 28, marginBottom: 40}}>Islas Filipinas · 1882</div>
@@ -49,6 +94,7 @@ export const Passport: React.FC = () => (
       <Line w="80%" /><Line w="60%" /><Line w="70%" />
     </Sheet>
     <Stamp text="MANILA · MAYO 1882" x={1210} y={690} at={0.35} color="#2f4a7a" size={46} />
+    </Thud>
     <Recreation />
     <YearTag text="1882" />
   </Paper>
@@ -97,6 +143,7 @@ export const Demands: React.FC<{ignored?: boolean}> = ({ignored}) => {
   const items = ['Make the Philippines an official province of Spain', 'Replace friars with local secular priests', 'Establish freedom of assembly', 'Give Filipinos seats in the Spanish parliament'];
   return (
     <Paper>
+      <Thud at={ignored ? 0.15 : 2}>
       <Print src="archival/act2/la_solidaridad_1.jpg" w={520} h={722} x={420} y={520} rot={-2} zoom={[1, 1.04]} />
       <div style={{position: 'absolute', left: 820, top: 230, width: 980}}>
         {items.map((t, i) => {
@@ -112,6 +159,7 @@ export const Demands: React.FC<{ignored?: boolean}> = ({ignored}) => {
         })}
       </div>
       {ignored && <Stamp text="IGNORED" x={1300} y={500} at={0.15} size={120} />}
+      </Thud>
       <Credit text="La Solidaridad, Barcelona, 1889 · Wikimedia Commons (PD)" />
     </Paper>
   );
@@ -143,6 +191,7 @@ export const Ledger: React.FC = () => {
 /** Act III: the governor-general summons Rizal; the censors call the book subversive. */
 export const Censor: React.FC = () => (
   <Paper>
+    <Thud at={0.45}>
     <Print src="archival/act3/terrero.jpg" w={430} h={615} x={420} y={500} rot={-2.5} />
     <Label x={420} y={870} text="Gov.-Gen. Emilio Terrero" size={36} />
     <Sheet w={820} h={640} x={1200} y={520} rot={1.5}>
@@ -153,6 +202,7 @@ export const Censor: React.FC = () => (
       <Line w="90%" /><Line w="75%" /><Line w="85%" />
     </Sheet>
     <Stamp text="SUBVERSIVA" x={1260} y={700} at={0.45} size={80} />
+    </Thud>
     {/* "...while the Archbishop of Manila formally banned the book": he points at the report as the stamp lands. */}
     <Group members={[{who: Payo, x: 1765, y: 980, s: 0.38, flip: true, at: 96, pose: (t) => point(t, pop((t - 3.9) / 0.4))}]} />
     <Label x={1690} y={1030} text="Archbishop of Manila" size={26} delay={104} />
