@@ -31,3 +31,13 @@ export const Pointer: React.FC = () => (
     <path d="M6 0 L-10 250" stroke="#a97b4c" strokeWidth={6} strokeLinecap="round" />
   </>
 );
+
+/** A printed sheet held up to read, for a hand reaching forward in the side view. */
+export const Sheet: React.FC = () => (
+  <g transform="rotate(-18)">
+    <Part id="sheet" d="M-20 20 H150 V230 H-20 Z" fill="#efe6cf" light="#fffaf0" ink={6}>
+      <Line d="M0 52 H130" w={9} color="#2b2620" />
+      {[86, 108, 130, 152, 174, 196].map((y) => <Line key={y} d={`M0 ${y} H${y % 44 ? 128 : 96}`} w={3.5} color="#8a8070" />)}
+    </Part>
+  </g>
+);
