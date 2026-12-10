@@ -20,4 +20,49 @@ media/props/wood.jpg,texture (in video),scripts/textures.sh,made by us in code,o
 media/props/paper.jpg,texture (in video),scripts/textures.sh,made by us in code,own work,2026-12-10,Paper surface
 anim/src/film/coast.json,map data (in video),https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson,Natural Earth,Public domain,2026-12-10,Coastlines of the world and Philippine maps. Cut and simplified by scripts/coastlines.py.
 media/voice/elevenlabs/N1.mp3,AI narration,https://elevenlabs.io,"ElevenLabs, voice: Manny - Filipino, Youthful and Fun",ElevenLabs free plan terms (not yet checked),2026-12-10,"Non-commercial school use. Credit ElevenLabs in the video. A person must confirm the current terms."
-media/voice/elevenlabs/N2.mp3,AI narration,https://elevenlabs.io,"ElevenLabs, voice: Nene - Warm Filipino Storyteller",ElevenLabs free plan terms (not yet checked),2026-12-10,"Non-commercial school use. Credit ElevenLabs in the video. A person must confirm the current terms."
+media/voice/elevenlabs/N2.mp3,AI narration,https://elevenlabs.io,"ElevenLabs, voice: Manny - Filipino, Youthful and Fun",ElevenLabs free plan terms (not yet checked),2026-12-10,"Non-commercial school use. Credit ElevenLabs in the video. A person must confirm the current terms."
+media/voice/elevenlabs/N2_nene.mp3,AI narration,https://elevenlabs.io,"ElevenLabs, voice: Nene - Warm Filipino Storyteller",ElevenLabs free plan terms (not yet checked),2026-12-10,"Not used in the film any more. Non-commercial school use. Credit ElevenLabs in the video. A person must confirm the current terms."
+media/sfx/classroom.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Ambient_classroom_mono.ogg,rcrossley,Public domain,2026-12-10,Commons title: Ambient classroom mono.ogg
+media/sfx/wharf.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Boat_by_a_wharf_2.ogg,ezwa,Public domain,2026-12-10,Commons title: Boat by a wharf 2.ogg
+media/sfx/paper.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg,stephan,Public domain,2026-12-10,Commons title: Book paper pages assorted.ogg
+media/sfx/chalk.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Chalkboard-writing.ogg,Tomproberts,CC0,2026-12-10,Commons title: Chalkboard-writing.ogg
+media/sfx/hall.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Church_people_walking_steps_with_reverb.ogg,stephan,Public domain,2026-12-10,Commons title: Church people walking steps with reverb.ogg
+media/sfx/horn.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg,Tvabutzku1234,CC0,2026-12-10,Commons title: Cruise ship Albatros ship horn.ogg
+media/sfx/kids.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Douzen_kids_on_playground.ogg,stephan,Public domain,2026-12-10,Commons title: Douzen kids on playground.ogg
+media/sfx/thud.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Dull_thud.ogg,gregoryweir,Public domain,2026-12-10,Commons title: Dull thud.ogg
+media/sfx/crowd.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Festival_concert_people_crowd.ogg,stephan,Public domain,2026-12-10,Commons title: Festival concert people crowd.ogg
+media/sfx/murmur.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Group_discussion_1.ogg,ezwa,Public domain,2026-12-10,Commons title: Group discussion 1.ogg
+media/sfx/murmur2.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Group_discussion_3.ogg,ezwa,Public domain,2026-12-10,Commons title: Group discussion 3.ogg
+media/sfx/gull.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Gull_1.ogg,avphillips,Public domain,2026-12-10,Commons title: Gull 1.ogg
+media/sfx/book.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Hardcover_books_dropped.ogg,stilgar,Public domain,2026-12-10,Commons title: Hardcover books dropped.ogg
+media/sfx/hurray.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Hurray.ogg,starlite,Public domain,2026-12-10,Commons title: Hurray.ogg
+media/sfx/dictionary.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Looking_up_a_word_in_the_dictionary.ogg,ezwa,Public domain,2026-12-10,Commons title: Looking up a word in the dictionary.ogg
+media/sfx/schoolbell.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg,ezwa,Public domain,2026-12-10,Commons title: Old school bell 1.ogg
+media/sfx/waves.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg,earthcalling,Public domain,2026-12-10,Commons title: On a pebble beach.ogg
+media/sfx/pencil.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg,gypsygirl,Public domain,2026-12-10,Commons title: Pencil scratchings.ogg
+media/sfx/cutpaper.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Rejection_letter_cut_into_pieces.ogg,hugh,Public domain,2026-12-10,Commons title: Rejection letter cut into pieces.ogg
+media/sfx/cafe.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg,stephan,Public domain,2026-12-10,Commons title: Restaurant ambience.ogg
+media/sfx/stamp.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Rubber_seal_dabbed_on_ink_pad.ogg,Subhashish Panigrahi,CC BY 3.0,2026-12-10,Credit needed. Commons title: Rubber seal dabbed on ink pad.ogg
+media/sfx/softbook.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Softcover_books_dropped.ogg,stilgar,Public domain,2026-12-10,Commons title: Softcover books dropped.ogg
+media/sfx/page.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg,planish,Public domain,2026-12-10,Commons title: Turning a page.ogg
+media/sfx/pen.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Writing_with_inkpen.ogg,stephan,Public domain,2026-12-10,Commons title: Writing with inkpen.ogg
+media/sfx/click.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Clickick_switch.ogg,stephan,Public domain,2026-12-10,Commons title: Clickick switch.ogg
+media/sfx/clock.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg,natalie,Public domain,2026-12-10,Commons title: Clock ticking.ogg
+media/sfx/door.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Closing_an_old_door.ogg,ezwa,Public domain,2026-12-10,Commons title: Closing an old door.ogg
+media/sfx/coins.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Coins_dropped_in_wooden_moneybox.ogg,ezwa,Public domain,2026-12-10,Commons title: Coins dropped in wooden moneybox.ogg
+media/sfx/coins2.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Coins_dropped_on_wooden_floor.ogg,ezwa,Public domain,2026-12-10,Commons title: Coins dropped on wooden floor.ogg
+media/sfx/night.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Country_night_noise.ogg,hc,Public domain,2026-12-10,Commons title: Country night noise.ogg
+media/sfx/creak.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Creaky_wooden_casket.ogg,stephan,Public domain,2026-12-10,Commons title: Creaky wooden casket.ogg
+media/sfx/fire.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg,ezwa,Public domain,2026-12-10,Commons title: Dry grass burning in open fireplace.ogg
+media/sfx/gravel.mp3,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Feet_shuffling_in_gravel_(Gravity_Sound).mp3,Gravity Sound,CC BY 4.0,2026-12-10,Credit needed. Commons title: Feet shuffling in gravel (Gravity Sound).mp3
+media/sfx/breeze.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg,ezwa,Public domain,2026-12-10,Commons title: Gentle breeze and birds singing.ogg
+media/sfx/gunshot.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg,aradlaw,Public domain,2026-12-10,Commons title: Gunshots 8.ogg
+media/sfx/pole.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Hitting_wooden_pole.ogg,stephan,Public domain,2026-12-10,Commons title: Hitting wooden pole.ogg
+media/sfx/storm.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Killiney_Hill_Storm_Floris_20250804_1537.ogg,Karlunun,CC0,2026-12-10,Commons title: Killiney Hill Storm Floris 20250804 1537.ogg
+media/sfx/knock.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg,stephan,Public domain,2026-12-10,Commons title: Knocking on wood or door.ogg
+media/sfx/rooster.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg,alys,Public domain,2026-12-10,Commons title: Medium rooster crowing.ogg
+media/sfx/clasp.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg,stephan,Public domain,2026-12-10,Commons title: Rusty metal door clasp.ogg
+media/sfx/cough.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Short_coughs.ogg,stilgar,Public domain,2026-12-10,Commons title: Short coughs.ogg
+media/sfx/belt.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:WWS_Conveyorbelt.ogg,Work With Sounds / Konrad Gutkowski,CC BY 4.0,2026-12-10,Credit needed. Commons title: WWS Conveyorbelt.ogg
+media/sfx/glass.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Wine_glass.ogg,hugh,Public domain,2026-12-10,Commons title: Wine glass.ogg
+media/sfx/applause.ogg,sound effect (real recording),https://commons.wikimedia.org/wiki/File:Slow_starting_applause.ogg,stephan,Public domain,2026-12-10,Commons title: Slow starting applause.ogg
