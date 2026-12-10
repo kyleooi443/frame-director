@@ -10,12 +10,13 @@ This track is most of the video. It always ships, even if the 3D scenes are cut.
 
 ## Outputs
 
-- `media/archival/<act>/`: collected images. Each file has a row in `licenses.csv`.
-- `anim/src/archival/`: one Remotion component per archival shot: slow zoom or pan over an image, timed to the narration.
-- `anim/src/maps/`: animated maps from Natural Earth data. Examples: the Laguna map with the red Calamba-Santa Cruz line, the Singapore-Suez-Barcelona-Madrid route, the Dapitan locator.
-- `anim/src/text/`: title card, date cards ("December 30, 1896 • Bagumbayan"), document highlights, the closing line "Verification is civic work."
-- `anim/src/actv/`: our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart drawn from published data, with the source on screen; the split-screen comparison.
-- Recreated graphics where the script asks for one, such as the Viola loan ledger, labeled as a recreation.
+- `anim/src/film/shots.json`: the approved shot list as data. `Film.tsx` turns it into the timeline, with captions. Until the narration exists, each shot's length is an estimate at 130 words a minute.
+- `anim/src/film/graphics.tsx` and `actv.tsx`: the drawn graphics. A drawn document that looks real carries the label "Illustration". Phone feeds show no real app, account or post.
+- `anim/src/film/parts.tsx`: paper, stamps, handwriting and `Archival`, the slow zoom over a photo.
+- `media/images/<short name>`: the photos. `VISUALS` in `Film.tsx` lists the short names. A missing file shows an "IMAGE NEEDED" card. Every file has a row in `licenses.csv`.
+- Maps, drawn from Natural Earth data: the route to Madrid, the route of the *Noli*, the Dapitan locator, and the red line from Calamba to Santa Cruz.
+
+To review an act: `cd anim && npx remotion still FilmSheet ../renders/tests/act1.png --scale=1 --props='{"act":"Act I","at":0.8}'`.
 
 ## Who does what
 

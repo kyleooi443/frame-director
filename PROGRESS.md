@@ -14,6 +14,8 @@
 - 2026-12-10: The human director chose 2D drawings in 3D scenes. Drew all four characters on one shared puppet and tested them in a 3D room (`DepthTest`). The Blender characters and their code are no longer used.
 - 2026-12-10: Stage 1 written: fact check, shot list (52 shots), image list.
 - 2026-12-10: **Gate 1a and gate 2 approved.** With the approval, the human director asked for a higher resolution and sharper characters: lines are now bent as vectors instead of through a pixel filter, and everything renders at 4K. Deleted the old Blender character code.
+- 2026-12-10: Stage 3 poses drawn (`renders/characters/poses.png`). Waiting for the gate.
+- 2026-12-10: Track A started: the whole film runs as a timeline with captions (`Film`), and the drawn graphics of all acts are in. Photos, maps and the four character scenes still show a placeholder card.
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -38,7 +40,6 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 ## Risks
 
 - **Deadline.** A 7:30 video in two days. The 3D scenes are where time runs out.
-- **Untested poses.** Standing, arm and blink poses work. Sitting, walking and writing are not drawn yet.
 - **8 GB RAM.** Blender and a Remotion render at the same time may be slow. Close one while using the other.
 - **Unaudited skill pack.** Audit each EL4CTEO skill before first use.
 - **Script facts.** Three claims are contradicted by the sources (`docs/pilot/factcheck.md`). Stage 1 flags; the team fixes.
