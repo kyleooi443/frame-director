@@ -206,49 +206,143 @@ export const LagunaMap: React.FC = () => {
 };
 
 /** Act II: the 1882 voyage. By sea from Manila to Marseille, by train to Barcelona, later on to Madrid. */
+/** Arc-length table for a polyline: cumulative distance at each point. */
+const arcs = (pts: Pt[]) => {
+  const L = [0];
+  for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return L;
+};
+/** Point at arc fraction q (0..1) of a polyline with arc table L. */
+const along = (pts: Pt[], L: number[], q: number): Pt => {
+  const d = Math.min(1, Math.max(0, q)) * L[L.length - 1];
+  let lo = 0;
+  let hi = L.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (L[mid] <= d) lo = mid; else hi = mid;
+  }
+  const t = (d - L[lo]) / Math.max(1e-6, L[hi] - L[lo]);
+  return [lerp(pts[lo][0], pts[hi][0], t), lerp(pts[lo][1], pts[hi][1], t)];
+};
+/** Path of a polyline up to arc fraction q. */
+const pathTo = (pts: Pt[], L: number[], q: number) => {
+  const d = Math.min(1, Math.max(0, q)) * L[L.length - 1];
+  const keep = pts.filter((_, i) => L[i] <= d);
+  const h = along(pts, L, q);
+  return keep.length ? 'M' + keep.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L') + `L${h[0].toFixed(1)},${h[1].toFixed(1)}` : '';
+};
+
+/** A small steamer or train, seen from above at an angle, with smoke trailing behind. */
+const Craft: React.FC<{p: Pt; angle: number; train: boolean}> = ({p, angle, train}) => {
+  const frame = useCurrentFrame();
+  const flip = Math.cos(angle) < 0;
+  return (
+    <g transform={`translate(${p[0]} ${p[1]})`}>
+      {[0, 1, 2, 3].map((k) => {
+        const ph = ((frame + k * 6) % 24) / 24;
+        const back = -(16 + 30 * ph);
+        return <circle key={k} cx={Math.cos(angle) * back} cy={Math.sin(angle) * back - 18 - 10 * ph} r={5 + 9 * ph} fill="rgba(250,246,236,0.85)" opacity={0.75 * (1 - ph)} />;
+      })}
+      <g transform={`rotate(${(angle * 180) / Math.PI + (flip ? 180 : 0)}) scale(${flip ? -1 : 1} 1)`}>
+        <ellipse cx={0} cy={9} rx={30} ry={6} fill="rgba(20,30,40,0.25)" />
+        {train ? (
+          <g stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round">
+            <rect x={-26} y={-10} width={34} height={16} rx={3} fill="#3c3530" />
+            <rect x={-6} y={-22} width={16} height={14} rx={2} fill="#5a4c42" />
+            <rect x={10} y={-16} width={8} height={10} fill="#2a2420" />
+            <path d="M18 6 L30 6 L26 -2 L18 -2 Z" fill="#8a2c22" />
+            {[-18, -6, 6].map((x) => <circle key={x} cx={x} cy={7} r={5} fill="#1d1916" />)}
+          </g>
+        ) : (
+          <g stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round">
+            <path d="M-30 -2 L28 -2 L20 9 L-24 9 Z" fill="#2b2a2e" />
+            <rect x={-18} y={-12} width={30} height={10} rx={2} fill="#f2ead8" />
+            <rect x={-6} y={-26} width={9} height={15} fill="#b3352b" />
+            <rect x={-6} y={-26} width={9} height={4} fill="#1d1916" />
+          </g>
+        )}
+      </g>
+    </g>
+  );
+};
+
+/**
+ * Act II: Manila to Madrid as one continuous journey: by steamer to Marseille, then by train through Barcelona.
+ * The camera rides a smoothed point on the route (an average over a window around the craft), so it never jerks
+ * at the route's corners, and its zoom eases with the leg of the journey.
+ */
 export const VoyageMap: React.FC = () => {
   const m = maps.route;
   const P = m.places as Record<string, Pt>;
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const tr = ease(Math.min(1, Math.max(0, (frame / d - 0.6) / 0.1)));
-  const tm = ease(Math.min(1, Math.max(0, (frame / d - 0.7) / 0.1)));
-  const fb = Math.round(0.7 * d);
-  const fm = Math.round(0.8 * d);
+  const sea = m.voyage_pts as Pt[];
+  const rail = [...(m.train_pts as Pt[]), ...(m.madrid_pts as Pt[]).slice(1)];
+  const all = [...sea, ...rail.slice(1)];
+  const L = arcs(all);
+  const total = L[L.length - 1];
+  const seaEnd = L[sea.length - 1] / total;
+  const t = Math.min(1, Math.max(0, (frame / d - 0.05) / 0.83));
+  const pr = 0.5 - 0.5 * Math.cos(Math.PI * t);
+  // camera: weighted average of route points around the craft (a little ahead), and a zoom that follows the leg
+  const zoomAt = (q: number) => interpolate(q, [0, 0.07, 0.3, 0.62, 0.8, 0.93, 1], [2.9, 2.2, 1.5, 1.6, 2.1, 2.9, 3.2], clamp);
+  let cx = 0, cy = 0, cs = 0, wsum = 0;
+  for (let k = -8; k <= 8; k++) {
+    const q = pr + k * 0.012 + 0.01;
+    const w = Math.exp(-(k * k) / 18);
+    const pt = along(all, L, q);
+    cx += pt[0] * w; cy += pt[1] * w; cs += zoomAt(Math.min(1, Math.max(0, q))) * w; wsum += w;
+  }
+  const cam = fit({x: cx / wsum, y: cy / wsum, s: cs / wsum});
+  const head = along(all, L, pr);
+  const ahead = along(all, L, pr + 0.006);
+  const behind = along(all, L, pr - 0.006);
+  const angle = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
+  const passed = (name: string) => {
+    const q = fracOf(all, P[name]);
+    const i = Math.round(q * (all.length - 1));
+    return L[i] / total;
+  };
+  const reachFrame = (q: number) => {
+    const tt = Math.acos(1 - 2 * Math.min(1, Math.max(0, q))) / Math.PI;
+    return Math.round((0.05 + 0.83 * tt) * d);
+  };
+  const stops: Stop[] = [
+    {name: 'Manila', side: 'above'}, {name: 'Singapore', side: 'below', minS: 1.4}, {name: 'Colombo', side: 'left', minS: 1.4, size: 34},
+    {name: 'Aden', side: 'below', minS: 1.5, size: 34}, {name: 'Suez', label: 'Suez Canal', side: 'right', minS: 1.5}, {name: 'Naples', side: 'right', minS: 1.8, size: 34},
+    {name: 'Marseille', side: 'above', minS: 1.8, size: 34}, {name: 'Barcelona', side: 'below', minS: 2.0, size: 36}, {name: 'Madrid', side: 'left', size: 50},
+  ];
+  const seaPath = pathTo(sea, arcs(sea), Math.min(1, pr / seaEnd));
+  const railPath = pr > seaEnd ? pathTo(rail, arcs(rail), (pr - seaEnd) / (1 - seaEnd)) : '';
   return (
     <AbsoluteFill>
-      <RouteMap m={m} pts={m.voyage_pts} draw={[0.03, 0.6]} start={{x: 1700, y: 640, s: 2.4}} follow={2.1} end={{x: 960, y: 540, s: 1}} endAt={0.7}
-        stops={[
-          {name: 'Manila', side: 'above', at: 0},
-          {name: 'Singapore', side: 'below', minS: 1.3},
-          {name: 'Colombo', side: 'left', minS: 1.6, size: 34},
-          {name: 'Aden', side: 'below', minS: 1.6, size: 34},
-          {name: 'Suez', label: 'Suez Canal', side: 'right', minS: 1.3},
-          {name: 'Naples', side: 'right', minS: 1.6, size: 34},
-          {name: 'Marseille', side: 'above', minS: 1.6, size: 34},
-        ]}
-        layers={<>
-          <Land d={m.land} fill={C.land} width={1.2} />
-          <Land d={m.highlight} fill={C.ph} width={1.2} />
-          {tr > 0 && <Line d={upTo(m.train_pts, tr)} color={C.ink} width={6} dash="10 9" />}
-          {tm > 0 && <Line d={upTo(m.madrid_pts, tm)} color={C.ink} width={6} dash="10 9" />}
-        </>}
-        overlay={(cam) => {
-          const b = toScreen(cam, P['Barcelona']);
-          const md = toScreen(cam, P['Madrid']);
-          const near = interpolate(cam.s, [1.45, 1.6], [0, 1], clamp);
-          return <>
-            <svg width="1920" height="1080" style={{position: 'absolute'}}>
-              {tr >= 1 && <Pin p={b} f={frame - fb} />}
-              {tm >= 1 && <Pin p={md} f={frame - fm} color={C.ink} big />}
-            </svg>
-            {tr >= 1 && <Label x={b[0] + 22} y={b[1] + 30} text="Barcelona" size={34} align="left" delay={fb + 6} opacity={near} />}
-            {tm >= 1 && <Label x={md[0] - 10} y={md[1] + 46} text="Madrid" size={46} align="left" delay={fm + 4} />}
-          </>;
-        }}
-      />
-      <YearTag text="1882" />
-      <Credit text="Map data: Natural Earth (public domain) · Route simplified: by sea to Marseille, then by train" />
+      <Paper color={C.sea}>
+        <svg width="1920" height="1080" style={{position: 'absolute'}}>
+          <g transform={`translate(960 540) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`}>
+            <Land d={m.land} fill={C.land} width={1.2} />
+            <Land d={m.highlight} fill={C.ph} width={1.2} />
+            {seaPath && <Line d={seaPath} />}
+            {railPath && <Line d={railPath} color={C.ink} width={6} dash="10 9" />}
+          </g>
+        </svg>
+        <svg width="1920" height="1080" style={{position: 'absolute'}}>
+          {stops.map((s) => (
+            <Pin key={s.name} p={toScreen(cam, P[s.name])} f={frame - reachFrame(s.name === 'Manila' ? 0 : passed(s.name))} color={s.name === 'Madrid' ? C.ink : C.red} big={s.name === 'Madrid'} />
+          ))}
+          {pr > 0.002 && pr < 0.998 && <Craft p={toScreen(cam, head)} angle={angle} train={pr > seaEnd} />}
+        </svg>
+        {stops.map((s) => {
+          const [x, y] = toScreen(cam, P[s.name]);
+          const side = s.side ?? 'above';
+          const lx = side === 'left' ? x - 26 : side === 'right' ? x + 26 : x;
+          const ly = side === 'above' ? y - 64 : side === 'below' ? y + 44 : y - 24;
+          const onScreen = x > 60 && x < 1860 && y > 60 && y < 1020 ? 1 : 0;
+          return <Label key={s.name} x={lx} y={ly} text={s.label ?? s.name} size={s.size ?? 40} delay={reachFrame(s.name === 'Manila' ? 0 : passed(s.name)) + 6}
+            align={side === 'left' ? 'right' : side === 'right' ? 'left' : 'center'} opacity={onScreen * interpolate(cam.s, [(s.minS ?? 0) - 0.15, s.minS ?? 0], [0, 1], clamp)} />;
+        })}
+        <YearTag text="1882" />
+        <Credit text="Map data: Natural Earth (public domain) · Route simplified: by sea to Marseille, then by train" />
+      </Paper>
     </AbsoluteFill>
   );
 };
