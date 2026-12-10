@@ -6,6 +6,9 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [3D] A window must glow at about 1.2, not 3: above that, the bloom and the sunbeams wash out the faces in front of it. (The first print shop, palace and lecture room were white.)
+- 2026-12-10 [3D] Do not put a `Cutout` inside a moved group: it turns toward the camera from its own position, so in a group it turns the wrong way and looks thin. (Terrero and Rizal in shot 3.6.)
+- 2026-12-10 [3D] Metal without surroundings to reflect looks brown or black. Keep `metal` under 0.2 for gold and brass. (The coins in shot 2.3.)
 - 2026-12-10 [assets] Look at a scan before using it as a period prop. (The Commons "El Filibusterismo facsimile cover" is a modern design, and the trial title page is from a 1913 printing: neither belongs in an 1891 or 1896 scene.)
 - 2026-12-10 [render] Render the whole film once at low resolution before calling it ready; stills miss errors on other frames. Use `--scale=0.5`: a scale that gives a fractional height, such as 0.3333, fails. (The first full render stopped because a very small number was written as `1e-15`, which the path reader in `ink.tsx` took for a command.)
 - 2026-12-10 [drawing] Do not use SVG pixel filters (`feDisplacementMap`, `feTurbulence`) on the characters: edges get ragged and soft, and rendering is slow. Bend the path points instead (`wobble` in `anim/src/characters/ink.tsx`).

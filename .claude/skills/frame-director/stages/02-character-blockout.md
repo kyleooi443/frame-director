@@ -12,7 +12,6 @@
 
 - `anim/src/characters/`: the shared puppet (`Figure.tsx`, `ink.tsx`) and one file per character.
 - `renders/characters/<name>_2d_sheet.png`: front, side and back views, from the `DrawnSheet` composition.
-- `renders/tests/depth_test.mp4`: two characters moving in a 3D room, from the `DepthTest` composition.
 
 ## Steps
 

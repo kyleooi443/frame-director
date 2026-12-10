@@ -1,4 +1,4 @@
-import {Color, DepthTexture, FloatType, HalfFloatType, LinearFilter, Matrix4, NearestFilter, NoBlending, PerspectiveCamera, ShaderMaterial, Vector2, Vector3, WebGLRenderTarget, type DirectionalLight, type Scene, type Texture, type WebGLRenderer} from 'three';
+import {Color, DepthTexture, FloatType, HalfFloatType, LinearFilter, Matrix4, NearestFilter, NoBlending, PerspectiveCamera, ShaderMaterial, Vector2, WebGLRenderTarget, type DirectionalLight, type Scene, type Texture, type WebGLRenderer} from 'three';
 import {FullScreenQuad} from 'three/examples/jsm/postprocessing/Pass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
@@ -184,4 +184,3 @@ export class Fx {
 }
 
 /** A point on the line from `a` to `b`. */
-export const between = (a: readonly number[], b: readonly number[], k: number) => new Vector3(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k);

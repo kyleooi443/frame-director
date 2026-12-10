@@ -167,15 +167,6 @@ export const FloorShadow: React.FC<{map: Texture; left: number; right: number; h
   return geometry ? <mesh geometry={geometry} position={[0, 0.006, 0.01]} renderOrder={1}><primitive object={material} attach="material" /></mesh> : null;
 };
 
-/** A soft dark patch under furniture. */
-export const Contact: React.FC<{x: number; z: number; w: number; d: number; dark?: number}> = ({x, z, w, d, dark = 0.6}) => {
-  const material = useMemo(() => new ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: {dark: {value: dark}}, vertexShader: UV_VERTEX,
-    fragmentShader: `varying vec2 vUv; uniform float dark; void main() { vec2 p = abs(vUv - 0.5) * 2.0; float a = (1.0 - smoothstep(0.55, 1.0, p.x)) * (1.0 - smoothstep(0.4, 1.0, p.y)); gl_FragColor = vec4(0.04, 0.015, 0.04, a * dark); }`,
-  }), [dark]);
-  return <mesh position={[x, 0.005, z]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}><planeGeometry args={[w, d]} /><primitive object={material} attach="material" /></mesh>;
-};
-
 /** A round glow that adds light, for lamps, candles and the sun. */
 export const Glow: React.FC<{at: [number, number, number]; size: number; color?: string; power?: number}> = ({at, size, color = '#ffc46b', power = 0.8}) => {
   const material = useMemo(() => new ShaderMaterial({
@@ -185,34 +176,6 @@ export const Glow: React.FC<{at: [number, number, number]; size: number; color?:
   material.uniforms.color.value.set(color);
   material.uniforms.power.value = power;
   return <mesh position={at} renderOrder={5}><planeGeometry args={[size, size]} /><primitive object={material} attach="material" /></mesh>;
-};
-
-/** Sunlight that falls from a window at `from` to the floor, with the window's bars in the bright patch. */
-export const Sunbeam: React.FC<{x: number; y?: number; w?: number; h?: number; wall?: number; lean?: number; out?: number; color?: string; power?: number}> = ({
-  x, y = 1.75, w = 1.0, h = 1.15, wall = -1.48, lean = 0.9, out = 1.5, color = '#ffdf9c', power = 0.3,
-}) => {
-  const beam = useMemo(() => quad(
-    [[x - w / 2, y + h / 2, wall], [x + w / 2, y + h / 2, wall], [x + lean - w * 0.62, 0.01, wall + out], [x + lean + w * 0.62, 0.01, wall + out]], [[0, 1], [1, 1], [0, 0], [1, 0]],
-  ), [x, y, w, h, wall, lean, out]);
-  const patch = useMemo(() => quad(
-    [[x + lean * 0.72 - w * 0.55, 0.012, wall + out * 0.5], [x + lean * 0.72 + w * 0.55, 0.012, wall + out * 0.5], [x + lean * 1.25 - w * 0.62, 0.012, wall + out * 1.15], [x + lean * 1.25 + w * 0.62, 0.012, wall + out * 1.15]], [[0, 1], [1, 1], [0, 0], [1, 0]],
-  ), [x, w, wall, lean, out]);
-  const [air, floor] = useMemo(() => {
-    const make = (body: string) => new ShaderMaterial({
-      transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, uniforms: {color: {value: new Color(color)}, power: {value: power}}, vertexShader: UV_VERTEX,
-      fragmentShader: `varying vec2 vUv; uniform vec3 color; uniform float power; void main() { ${body} gl_FragColor = vec4(color * a * power, 1.0); }`,
-    });
-    return [
-      make('float a = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x) * mix(0.15, 1.0, vUv.y * vUv.y); a *= 0.8 + 0.2 * sin(vUv.x * 21.0 + vUv.y * 2.0);'),
-      make('vec2 p = vUv; float a = smoothstep(0.0, 0.05, p.x) * smoothstep(1.0, 0.95, p.x) * smoothstep(0.0, 0.06, p.y) * smoothstep(1.0, 0.94, p.y); a *= smoothstep(0.02, 0.045, abs(p.x - 0.5)) * smoothstep(0.02, 0.05, abs(p.y - 0.56)); a *= 1.7;'),
-    ];
-  }, [color, power]);
-  return (
-    <>
-      <mesh geometry={patch} renderOrder={1}><primitive object={floor} attach="material" /></mesh>
-      <mesh geometry={beam} renderOrder={3}><primitive object={air} attach="material" /></mesh>
-    </>
-  );
 };
 
 /** Dust that drifts in the light. `t` is in seconds. */

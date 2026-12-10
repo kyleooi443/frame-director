@@ -4,7 +4,6 @@ import {INK, Line, Part} from '../characters/ink';
 
 // Building blocks for the archival and graphic shots. Everything is laid out at 1920x1080.
 
-export const PAPER = '#dcc9a1';
 export const SHEET = '#efe3c4';
 export const RED = '#a12a22';
 export const BLUE = '#23689b';

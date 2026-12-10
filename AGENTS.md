@@ -17,7 +17,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 |------|----------|
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
 | Format | 4K master: 3840x2160, 30 fps, MP4 (decided 2026-12-10). Plus a 1920x1080 copy made from it, because the script asks for 1080p or 720p. Scenes are laid out at 1920x1080; `anim/remotion.config.ts` doubles it. |
-| Main visuals | Drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. Real images appear only on props, such as a book cover, a newspaper front page or a framed map: never as a full-frame photo or a portrait card (decided 2026-12-10). |
+| Main visuals | Drawn characters acting in solid 3D sets, seen by a camera that travels from one place to another in every shot (asked for by the human director on 2026-12-10, with three pages of reference pictures: textured rooms and landscapes, bright windows, sunbeams, dust, blurred distance, a yellow year plate and the place name on screen). Papers and maps lie on a real 3D desk. Earlier decision, still valid: drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. Real images appear only on props, such as a book cover, a newspaper front page or a framed map: never as a full-frame photo or a portrait card (decided 2026-12-10). |
 | Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). ★ = the four scenes with the closest acting, 5-10 seconds each. See the scene table below. |
 | Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). The supporting cast (Gomez, Burgos, Zamora, del Pilar, López Jaena, Ventura, Terrero, Payo, Despujol, Bonifacio, Valenzuela, guards, students and others) is in `People.tsx`, on the same puppet (added 2026-12-10). People with no usable portrait are drawn as types, not as real persons. Do not show two real people meeting unless a source says they met: put one of them on a card. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
@@ -88,9 +88,11 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 
 - Each character is a file in `anim/src/characters/`. `Figure.tsx` holds the shared joints: head, shoulders, elbows, hips, knees. `ink.tsx` holds the shared lines, shading, face and filters.
 - `Cutout` in `anim/src/look/Drawing.tsx` places a character in a three.js scene. It takes a view (`front`, `side`, `back`) and a `pose`: angles in degrees, computed from the frame number.
-- Light comes from `anim/src/look/light.tsx`: give a `Scene` its own `lamps`, placed where the window, candle or sun is. The first lamp throws the shadows. Do not paint light into a wall drawing.
-- Sets, furniture and landscapes are in `anim/src/look/Scene.tsx`. Reuse them before drawing a new one. `Photo` (3D) and `Pic` (flat) put a real image on a prop.
-- Keep the camera within about 20 degrees of straight on. The drawings are flat and look thin from the side.
+- `World` in `anim/src/look/World.tsx` is one shot: the `path` of the camera (two or three stops), the `sun`, the `bulbs` (lamps and candles), the light of the sky, the year plate and the place name. It also makes the shadows, sunbeams, depth of field and bloom (`fx.ts`).
+- Sets are in `anim/src/film/sets.tsx` (rooms, harbor, print shop, arcade, city wall, country, shore, plaza, classroom). Furniture, plants and tools are in `anim/src/look/props.tsx`. Painted surfaces such as planks, brick and stone are in `surfaces.ts`. Reuse them before making a new one. `Photo` (3D) and `Pic` (flat) put a real image on a prop.
+- Papers, maps and phones use `Stage` in `anim/src/film/desk.tsx`. It lays a drawing on the 3D desk with the perspective of the same camera, so text stays sharp. Nothing in the set can stand in front of such a drawing.
+- A `Cutout` turns toward the camera by itself. Give it its place in the world: do not put it inside a moved or turned `<group>`.
+- Use `Name` (`papers.tsx`) for a person's label. It follows the person while the camera moves.
 - Never change an approved character file without a new approval.
 
 **Props (Blender, glTF)**
@@ -110,6 +112,7 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 - Agents see stills, not motion. Review animation with contact sheets (`scripts/contact_sheet.py`).
 - Relight in a separate pass, with geometry and camera animation frozen.
 - three.js has no built-in motion blur. It needs post-processing. Test it before relying on it.
+- To review the camera: `sh scripts/moves.sh` makes one page per act with the start, middle and end of every shot.
 - Shot durations follow the narration tracks, not the script's timestamps.
 
 ## 8. Prompt rules
