@@ -6,6 +6,7 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [3D] Never let two surfaces share a plane: keep paths at least 1 cm above the ground and give overlapping wall pieces different depths; spin repeating parts (fan blades) slowly enough that each moves well under its own spacing per frame. (The Calamba cross path, a classroom pillar edge and the ceiling fan flickered in the render; a second-difference heatmap over 12 frames found all three.)
 - 2026-12-10 [render] On the Linux edit machine, render the full film with `--concurrency=2` and nothing else running. (At the default concurrency the heavier three.js sets lost the WebGL context after 2.4 minutes; a render beside still renders was killed for memory, exit 137.)
 - 2026-12-10 [remotion] Give every `<Sequence>` that holds a scene an explicit `durationInFrames`. (Without one, `useVideoConfig().durationInFrames` inside it is the whole shot's length, so the `useDolly` cameras in the second half of split shots stopped halfway and the library shot never reached Pepe.)
 - 2026-12-10 [puppet] In front view, `talk()` lifts the arm out sideways into whoever stands beside the figure: in front view use a head motion, not `talk()`. (Rizal at the head of the Liga table seemed to pat a member's head.)

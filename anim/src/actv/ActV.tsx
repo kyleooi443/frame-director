@@ -380,13 +380,31 @@ export const GlassCase: React.FC = () => {
           <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,230,180,0.18), rgba(0,0,0,0) 40%, rgba(0,0,0,0.25))'}} />
         </div>
         {/* glass case: sits on the plinth top, lifts away */}
-        <div style={{position: 'absolute', left: 650, top: 180 - lift * 1100, width: 620, height: 594, opacity: 1 - lift * 0.3}}>
-          <div style={{position: 'absolute', left: 0, right: 0, top: -26, height: 26, background: 'rgba(200,225,235,0.16)', transform: 'skewX(-30deg)', transformOrigin: 'bottom', borderTop: '2px solid rgba(230,245,250,0.5)'}} />
-          <div style={{position: 'absolute', inset: 0, border: '3px solid rgba(225,240,245,0.55)', background: 'linear-gradient(180deg, rgba(200,225,235,0.10), rgba(200,225,235,0.04))', overflow: 'hidden'}}>
+        <AbsoluteFill style={{transform: `translateY(${-lift * 1100}px)`, opacity: 1 - lift * 0.3}}>
+          {/* a glass box seen from a little above: the back face sits higher and narrower, so the top and both sides show */}
+          <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+            {(() => {
+              const F = {l: 650, r: 1270, t: 200, b: 790}, B = {l: 690, r: 1230, t: 160, b: 772};
+              const face = (pts: number[][], fill: number, line: number, w = 2) => (
+                <polygon points={pts.map((p) => p.join(',')).join(' ')} fill={`rgba(200,225,235,${fill})`} stroke={`rgba(230,245,250,${line})`} strokeWidth={w} strokeLinejoin="round" />
+              );
+              return (
+                <>
+                  {face([[B.l, B.t], [B.r, B.t], [B.r, B.b], [B.l, B.b]], 0.03, 0.22, 1.5)}
+                  {face([[F.l, F.t], [B.l, B.t], [B.l, B.b], [F.l, F.b]], 0.1, 0.4)}
+                  {face([[F.r, F.t], [B.r, B.t], [B.r, B.b], [F.r, F.b]], 0.06, 0.4)}
+                  {face([[F.l, F.t], [F.r, F.t], [B.r, B.t], [B.l, B.t]], 0.16, 0.55)}
+                  {face([[F.l, F.t], [F.r, F.t], [F.r, F.b], [F.l, F.b]], 0.05, 0.6, 3)}
+                  <line x1={F.l + 4} y1={F.t + 6} x2={F.l + 4} y2={F.b - 6} stroke="rgba(255,255,255,0.35)" strokeWidth={2} />
+                </>
+              );
+            })()}
+          </svg>
+          <div style={{position: 'absolute', left: 650, top: 200, width: 620, height: 590, overflow: 'hidden'}}>
             <div style={{position: 'absolute', top: -200, left: glint, width: 90, height: 1000, transform: 'rotate(22deg)', background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.16), rgba(255,255,255,0))'}} />
             <div style={{position: 'absolute', top: -200, left: glint + 140, width: 30, height: 1000, transform: 'rotate(22deg)', background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.1), rgba(255,255,255,0))'}} />
           </div>
-        </div>
+        </AbsoluteFill>
       </AbsoluteFill>
       <Vignette strength={0.7} />
       <Credit text="Noli Me Tángere, first edition cover, 1887 · Wikimedia Commons (PD)" />

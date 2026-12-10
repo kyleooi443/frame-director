@@ -623,7 +623,7 @@ export const TalisayScene: React.FC = () => {
         <Sun pos={[7, 6, -5]} color="#ffe0b0" intensity={2.6} size={12} />
         <Sea y={-0.4} z={-120} size={[600, 200]} color="#1f82c4" shallow="#44c4c6" amp={0.35} facet={1.2} />
         <Block at={[0, -0.05, -6]} size={[120, 0.1, 30]} mat={matte('#ffffff', ground('#649f3f', 400))} tile={3} line={0} cast={false} />
-        <Block at={[-0.3, -0.03, -2]} size={[1.1, 0.04, 16]} mat={matte('#ffffff', ground('#b59a6c'))} tile={1.5} line={0} cast={false} />
+        <Block at={[-0.3, 0.01, -2]} size={[1.1, 0.04, 16]} mat={matte('#ffffff', ground('#b59a6c'))} tile={1.5} line={0} cast={false} />
         <Cane x={[0.8, 9]} z={[-9, -1]} h={1.1} gap={0.7} seed={7} />
         <Cane x={[-12, -2.5]} z={[-14, -8]} h={1.0} gap={0.7} seed={8} />
         <NipaHut at={[-3.2, 0, -3.4]} rot={0.4} />
@@ -747,8 +747,9 @@ export const ClassroomScene: React.FC = () => {
         <Block at={[-2.52, 1.3, -0.5]} size={[0.05, 0.95, 2.1]} mat={mats.frame} line={1.5} />
         <mesh position={[-2.49, 1.3, -0.5]} rotation={[0, Math.PI / 2, 0]} material={mats.board}><planeGeometry args={[2.0, 0.85]} /></mesh>
         {[[-1.7, 0.5, 2.2, 1.0], [-1.7, 2.2, 2.2, 0.4]].map(([x, y, w, h], i) => <Block key={i} at={[x, y, -2.5]} size={[w, h, 0.12]} mat={i ? mats.upper : mats.lower} tile={1.5} line={1.5} />)}
-        {[0.2, 2.1].map((x) => <Block key={x} at={[x, 1.25, -2.5]} size={[0.5, 2.5, 0.12]} mat={mats.upper} tile={1.5} line={1.5} />)}
-        <Block at={[2.9, 1.25, -2.5]} size={[1.1, 2.5, 0.12]} mat={mats.upper} tile={1.5} line={1.5} />
+        {/* pillars a hair deeper than the wall under the windows, so their faces never share a plane (z-fighting) */}
+        {[0.2, 2.1].map((x) => <Block key={x} at={[x, 1.25, -2.5]} size={[0.5, 2.5, 0.16]} mat={mats.upper} tile={1.5} line={1.5} />)}
+        <Block at={[2.9, 1.25, -2.5]} size={[1.1, 2.5, 0.16]} mat={mats.upper} tile={1.5} line={1.5} />
         {[-0.6 + 0, 1.15].map((x) => (
           <group key={x}>
             <Block at={[x, 0.5, -2.5]} size={[1.4, 1.0, 0.12]} mat={mats.lower} tile={1.5} line={1.5} />
@@ -762,7 +763,7 @@ export const ClassroomScene: React.FC = () => {
         {[[-0.3, -0.5], [1.4, 0.4]].map(([x, z], i) => (
           <group key={i} position={[x, 2.3, z]}>
             <Block at={[0, 0.07, 0]} size={[0.03, 0.14, 0.03]} mat={matte('#e8e4da')} line={1} />
-            <group rotation={[0, t * 5 + i, 0]}>
+            <group rotation={[0, t * 1.6 + i, 0]}>
               {[0, 1, 2].map((b) => <Block key={b} rot={[0, (b * 2 * Math.PI) / 3, 0]} at={[0, 0, 0]} size={[0.75, 0.012, 0.08]} mat={matte('#f1ede4')} line={1} />)}
             </group>
           </group>
@@ -824,8 +825,8 @@ export const CalambaScene: React.FC = () => {
         <hemisphereLight args={['#e8f0ff', '#6a6040', 0.7]} />
         <Sun pos={[9, 7, -6]} color="#fff0d6" intensity={2.6} size={14} />
         <Block at={[0, -0.05, -40]} size={[300, 0.1, 110]} mat={field.soil} tile={3} line={0} cast={false} />
-        <Block at={[-1.0, -0.03, -6]} size={[1.3, 0.04, 26]} mat={field.road} tile={1.5} line={0} cast={false} />
-        <Block at={[2, -0.02, -6.3]} size={[30, 0.04, 1.1]} mat={field.road} tile={1.5} line={0} cast={false} />
+        <Block at={[-1.0, 0.01, -6]} size={[1.3, 0.04, 26]} mat={field.road} tile={1.5} line={0} cast={false} />
+        <Block at={[2, 0.0, -6.3]} size={[30, 0.04, 1.1]} mat={field.road} tile={1.5} line={0} cast={false} />
         <Cane x={[-36, -1.9]} z={[-60, -7.2]} seed={1} />
         <Cane x={[-0.1, 36]} z={[-60, -7.2]} seed={2} />
         <Cane x={[1.7, 9]} z={[-5.4, 6.4]} seed={3} />
