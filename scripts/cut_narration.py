@@ -1,4 +1,5 @@
 """Cuts one long recording per narrator into one file per shot: media/voice/<shot id>.wav.
+Also writes the length of every line to anim/src/film/voice.json, which sets the length of each shot.
 
 Usage: python3 scripts/cut_narration.py N1 [N2]     Reads media/voice/elevenlabs/N1.mp3 and N2.mp3.
 The recording must hold that narrator's lines from shots.json in order. Each cut falls in a pause. The pauses are
@@ -56,6 +57,10 @@ def main():
             chain = f"{trim},areverse,{trim},areverse,aresample=48000,asetrate={int(48000 * pitch)},aresample=48000,atempo={speed / pitch:.4f},loudnorm=I=-16:TP=-1.5"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-to", str(b), "-i", source, "-af", chain, "-ar", "48000", "-ac", "1", VOICE / f"{shot['id']}.wav"], check=True)
             print(f"  {shot['id']:5} {b - a:5.1f} s, expected {w:5.1f}{'   <-- check' if abs(b - a - w) > 0.35 * w + 0.8 else ''}")
+
+    files = [(s["id"], VOICE / f"{s['id']}.wav") for s in shots]
+    lengths = {i: round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])), 3) for i, f in files if f.exists()}
+    (ROOT / "anim/src/film/voice.json").write_text(json.dumps(lengths, indent=1) + "\n")
 
 
 main()

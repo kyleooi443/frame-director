@@ -1,4 +1,4 @@
-import {AbsoluteFill, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
 import {PaperGrain} from '../look/PaperGrain';
 import {ClassroomAndChart, Closing, GlassCase, HoaxFeed, ManyPhones, OldPapers, RankingSystem, SplitNow, SplitThen} from './actv';
 import {Black, Bookshelf, CafeTable, ExecutionDate, Lamp, Ledger, LotteryAndLand, Passport, Petitions, Register, Title, TwoDates, Year1896} from './graphics';
@@ -7,13 +7,16 @@ import {Boarding, BrothersTalk, CaneField, Dispute, FourDemands, GetOrganized, L
 import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './scenes2';
 import board from './board.json';
 import shots from './shots.json';
+import voice from './voice.json';
 
 const FPS = 30;
-const WORDS_PER_MINUTE = 130;
+/** Quiet time after each line, in seconds. */
+const GAP = 0.5;
+const VOICE: Record<string, number> = voice;
 const words = (s: string) => s.split(/[\s—]+/).filter(Boolean).length;
 
-/** Estimated length until the narration exists. Then each shot takes the length of its audio. */
-const SHOTS = shots.map((s) => ({...s, frames: Math.round(FPS * ((words(s.line) / WORDS_PER_MINUTE) * 60 + s.silence + (s.line ? 0.3 : 0)))}));
+/** Each shot lasts as long as its recorded line, plus a short gap and any silence from the shot list. */
+const SHOTS = shots.map((s) => ({...s, frames: Math.round(FPS * ((s.line ? VOICE[s.id] + GAP : 0) + s.silence))}));
 export const FILM_FRAMES = SHOTS.reduce((n, s) => n + s.frames, 0);
 
 const VISUALS: Record<string, React.FC> = {
@@ -103,14 +106,14 @@ const Shot: React.FC<{shot: (typeof SHOTS)[number]}> = ({shot}) => {
   return (
     <>
       <Visual />
-      {shot.line ? <Captions line={shot.line} silence={shot.silence} /> : null}
+      {shot.line ? <Captions line={shot.line} silence={shot.silence + GAP} /> : null}
     </>
   );
 };
 
 export const Film: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    <Series>{SHOTS.map((s) => <Series.Sequence key={s.id} durationInFrames={s.frames}><Shot shot={s} /></Series.Sequence>)}</Series>
+    <Series>{SHOTS.map((s) => <Series.Sequence key={s.id} durationInFrames={s.frames}><Shot shot={s} />{s.line ? <Audio src={staticFile(`voice/${s.id}.wav`)} /> : null}</Series.Sequence>)}</Series>
     <PaperGrain opacity={0.1} />
   </AbsoluteFill>
 );

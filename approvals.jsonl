@@ -12,3 +12,16 @@
 {"stage": "2-character-design", "artifact": "renders/characters/pepe_2d_sheet.png", "sha256": "eb543711eb8070cf3ffd58eb7e9f12d22355db90b285b29164168a3f5cbc3ff6", "date": "2026-12-10"}
 {"stage": "2-character-design", "artifact": "renders/characters/paciano_2d_sheet.png", "sha256": "80eeb2ae767ddb26ad88f89719791a55e45a5f2f854f0090e5ec6edf4941b635", "date": "2026-12-10"}
 {"stage": "2-character-design", "artifact": "renders/characters/teodora_2d_sheet.png", "sha256": "81781fc1dcdf9df530b27899b30568b954a260610cc95831d257629aed65ff14", "date": "2026-12-10"}
+{"stage": "2-character-design", "artifact": "anim/src/characters/ink.tsx", "sha256": "85147617845ea11baa24c45013b19c83e8529e7f0055d6ccafbf5c3365708ae4", "date": "2026-12-10"}
+{"stage": "3-character-poses", "artifact": "renders/characters/poses.png", "sha256": "10957a0d4c10db6f0b0370863f7f3270a3c01055dd114de38db2821024ffca23", "date": "2026-12-10"}
+{"stage": "3-character-poses", "artifact": "renders/characters/cast.png", "sha256": "d84b3895c929bc2f2b20532f1ab47017423bc20cc0f49128f3375328be7a5880", "date": "2026-12-10"}
+{"stage": "3-character-poses", "artifact": "anim/src/characters/People.tsx", "sha256": "0fe80d25841749c1d9fb08069182d80661141e7a8dca9839675e13a74f538de6", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/0.png", "sha256": "ee7158e7bbefe779eaa800c4604e319721adcc4aa32b76778d4a8798c4ce462e", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/1.png", "sha256": "89fc1e1ee548f4e0f0a5d5f05371afe26d317aa41cfce8489b2e4b9039a4d319", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/2.png", "sha256": "22983ea1aff882ea47230dbcdc98b68eb52f39039b98602beef5a93d9b095661", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/3.png", "sha256": "64e21d91cd368bf80cb6dda96a797b81fef93c00f833581bc89b82ba4713beec", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/4.png", "sha256": "63856658d61dac370454856776cb05ba6b9a15d57eac1c5aa2e8563cf0ef566a", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "renders/storyboard/5.png", "sha256": "615d40182cb2425199195339f0a9d1e784dae3597de6c5a21ade52aefe720ee6", "date": "2026-12-10"}
+{"stage": "A-storyboard", "artifact": "anim/src/film/board.json", "sha256": "1713c8de3ed061e1f5ec817997fed67aa64f5c15fa8cd7f4b0afe745d0664d7d", "date": "2026-12-10"}
+{"stage": "1b-narration-voices", "artifact": "media/voice/elevenlabs/N1.mp3", "sha256": "b4b30e5341f4fec49defb4731fed3cef18bba70c5bf2c6aa13f1b12da62f9364", "date": "2026-12-10"}
+{"stage": "1b-narration-voices", "artifact": "media/voice/elevenlabs/N2.mp3", "sha256": "7e6f3cc61eee340edad2b82854acbb1aaa52568f45a99d5a2e3d677d5718f530", "date": "2026-12-10"}

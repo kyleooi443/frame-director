@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 3 (character poses) and track A (drawn scenes and graphics). Waiting for approval of the poses, the cast sheet and the storyboard. Gate 1b (narration) waits for the voice links.
+**Current stage:** stage 4 (animate the four ★ scenes: O2, 1.8, 3.2, 4.4). Stage 3, the cast sheet, the storyboard and the two narrator voices are approved (2026-12-10). The film takes its timing from the recorded narration. Next: animate the four scenes, render a preview with sound, then sound effects and music.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -51,7 +51,8 @@ If we fall behind, simplify the motion of the ★ scenes first. Track A always s
 
 ## Open items
 
-- [ ] Voice links for Narrator 1 and Narrator 2 (team). Needed for gate 1b.
+- [x] Narrator voices: ElevenLabs, Manny (Narrator 1) and Nene (Narrator 2). Cut with `scripts/cut_narration.py N1 N2`.
+- [ ] Confirm the ElevenLabs free-plan terms and credit ElevenLabs in the video.
 - [ ] AI disclosure: decide at the stage 7 gate.
 - [ ] Notes on the reference video (team, optional).
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
