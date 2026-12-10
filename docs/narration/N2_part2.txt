@@ -1,0 +1,15 @@
+The book depicted a failed bombing plot, basically arguing that if the colonial government blocked peaceful avenues, an explosion was inevitable.
+<break time="1.5s" />
+Every year on December 30th, government offices lay wreaths at Rizal monuments across the country.
+<break time="1.5s" />
+But looking back at his writing, his primary concern wasn't national pride. It was whether people were educated enough to maintain a free society.
+<break time="1.5s" />
+In his 1890 essay, The Indolence of the Filipinos, Rizal addressed the Spanish claim that locals were inherently lazy and unproductive.
+<break time="1.5s" />
+He went through historical tax records, pre-colonial trade accounts, and friar estate leases to prove that economic stagnation was the result of bad policy, monopolies, and deliberate neglect of public schools.
+<break time="1.5s" />
+As computer science students, we deal directly with the architecture that distributes this information. Building systems without understanding how they handle bias, factual accuracy, and manipulation misses the point of technical education.
+<break time="1.5s" />
+Rizal didn't write his books to be placed inside glass display cases. He wrote them to force his contemporaries to look at uncomfortable facts.
+<break time="1.5s" />
+The minimum standard for honoring that work isn't memorizing his dates; it is applying the same scrutiny to what we read, build, and share today.
