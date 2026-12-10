@@ -1,6 +1,7 @@
 import {AbsoluteFill, interpolate} from 'remotion';
 import {INK, Line, Part} from '../characters/ink';
-import {Archival, BLUE, Doc, Illustration, pick, ramp, RED, Scribble, SHEET, Stage, Text, TITLE, TYPED, useShot} from './parts';
+import {BLUE, Doc, Illustration, pick, ramp, RED, Scribble, SHEET, Stage, Text, TITLE, TYPED, useShot} from './parts';
+import {Classroom} from './scenes2';
 
 // Act V: our own graphics. The phone feed shows no real app, account or post.
 
@@ -83,7 +84,7 @@ const PisaChart: React.FC<{start: number}> = ({start}) => {
 export const ClassroomAndChart: React.FC = () => {
   const {t} = useShot();
   const cut = 2.6;
-  return t < cut ? <Archival file="classroom.jpg" from={[40, 50, 1]} to={[60, 50, 1.2]} /> : <PisaChart start={cut} />;
+  return t < cut ? <Classroom /> : <PisaChart start={cut} />;
 };
 
 const POSTS = [

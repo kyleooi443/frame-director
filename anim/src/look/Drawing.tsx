@@ -17,6 +17,8 @@ type DrawingProps = {
   rotation?: [number, number, number];
   /** Higher numbers are drawn later. Sets use 0, shadows 1, characters 2. */
   order?: number;
+  /** Multiplies every color. White changes nothing; a dark color turns the drawing into a silhouette. */
+  tone?: string;
   children: React.ReactNode;
 };
 
@@ -24,7 +26,7 @@ type DrawingProps = {
  * A 2D vector drawing on a flat plane in a three.js scene. The drawing's point (0, 0) lands on `position`.
  * It is redrawn whenever its content changes, and the render waits until the new drawing is on screen.
  */
-export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, children}) => {
+export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, position, rotation, order = 0, tone = '#ffffff', children}) => {
   const advance = useThree((s) => s.advance);
   const [x, y, w, h] = box;
   const tilted = rotation !== undefined;
@@ -70,7 +72,7 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
     <group position={position} rotation={rotation}>
       <mesh position={[(x + w / 2) * unit, -(y + h / 2) * unit, 0]} renderOrder={order}>
         <planeGeometry args={[w * unit, h * unit]} />
-        <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />
+        <meshBasicMaterial map={texture} color={tone} transparent alphaTest={0.02} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -85,13 +87,14 @@ export const Cutout: React.FC<{
   /** Mirror the drawing, so a side view faces the viewer's right. */
   flip?: boolean;
   sharpness?: number;
-}> = ({who, view, pose, position: [x, y, z], flip, sharpness}) => (
+  tone?: string;
+}> = ({who, view, pose, position: [x, y, z], flip, sharpness, tone}) => (
   <>
     <mesh renderOrder={1} position={[x, y + 0.004, z + 0.02]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.34 * who.scale, 0.13 * who.scale, 1]}>
       <circleGeometry args={[1, 48]} />
       <meshBasicMaterial color="#1a0f0c" transparent opacity={0.38} depthWrite={false} toneMapped={false} />
     </mesh>
-    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2}>
+    <Drawing box={[-460, -1060, 920, 1080]} unit={METERS} position={[x, y, z]} sharpness={sharpness} order={2} tone={tone}>
       {/* The extra 9 units lift the ink under the soles above the floor. */}
       <g transform={`scale(${flip ? -1 : 1} 1) translate(0 -969)`}><Figure who={who} view={view} pose={pose} /></g>
     </Drawing>

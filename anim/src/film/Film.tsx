@@ -1,8 +1,11 @@
-import {AbsoluteFill, Sequence, Series} from 'remotion';
+import {AbsoluteFill, Img, Sequence, Series, staticFile, useCurrentFrame} from 'remotion';
 import {PaperGrain} from '../look/PaperGrain';
 import {ClassroomAndChart, Closing, GlassCase, HoaxFeed, ManyPhones, OldPapers, RankingSystem, SplitNow, SplitThen} from './actv';
 import {Black, Bookshelf, CafeTable, ExecutionDate, Lamp, Ledger, LotteryAndLand, Passport, Petitions, Register, Title, TwoDates, Year1896} from './graphics';
-import {Archival, RED, TITLE, TYPED, useShot} from './parts';
+import {TITLE, useShot} from './parts';
+import {Boarding, BrothersTalk, CaneField, Dispute, FourDemands, GetOrganized, LongWalk, Mentor, Newspaper, NoBrotherhood, NotAnArmy, ThreePriests, ToSpain} from './scenes1';
+import {BerlinNight, BroughtBack, Cargo, Consulted, Court, DapitanClass, Dedication, Deported, EducatedEnough, Ghent, Indolence, LaLiga, OutOfTheBook, RizalDay, SummonedAndBanned, TurnsToFiction, Uprising} from './scenes2';
+import board from './board.json';
 import shots from './shots.json';
 
 const FPS = 30;
@@ -13,54 +16,50 @@ const words = (s: string) => s.split(/[\s—]+/).filter(Boolean).length;
 const SHOTS = shots.map((s) => ({...s, frames: Math.round(FPS * ((words(s.line) / WORDS_PER_MINUTE) * 60 + s.silence + (s.line ? 0.3 : 0)))}));
 export const FILM_FRAMES = SHOTS.reduce((n, s) => n + s.frames, 0);
 
-const Waiting: React.FC<{what: string}> = ({what}) => (
-  <AbsoluteFill style={{background: '#2a1a14', color: '#efe3c4', justifyContent: 'center', alignItems: 'center', textAlign: 'center', border: `10px dashed ${RED}`, font: `48px ${TYPED}`, padding: 160}}>{what}</AbsoluteFill>
-);
-
 const VISUALS: Record<string, React.FC> = {
   'O1': Title,
-  'O2': () => <Waiting what="Character scene: Rizal boards the steamer" />,
+  'O2': Boarding,
   'O3': Passport,
-  'O4': () => <Archival file="proceso_1.jpg" from={[50, 10, 1.1]} to={[50, 90, 1.25]} />,
+  'O4': NotAnArmy,
   'O5': Year1896,
-  '1.1': () => <Archival file="atlas_laguna.jpg" from={[50, 50, 1]} to={[40, 60, 1.6]} label="Calamba, Laguna" />,
+  '1.1': CaneField,
   '1.2': Bookshelf,
   '1.3': TwoDates,
-  '1.4': () => <Archival fit="frame" file="teodora.jpg" label="Teodora Alonso" />,
-  '1.5': () => <Archival file="atlas_laguna.jpg" from={[40, 60, 1.6]} to={[60, 60, 1.9]} label="Calamba to Santa Cruz" />,
-  '1.6': () => <Archival fit="frame" file="gomburza.jpg" label="Gomez, Burgos, Zamora" />,
-  '1.7': () => <Archival fit="frame" file="burgos.jpg" label="Father José Burgos" />,
-  '1.8': () => <Waiting what="Character scene: Paciano talks to Pepe" />,
+  '1.4': Dispute,
+  '1.5': LongWalk,
+  '1.6': ThreePriests,
+  '1.7': Mentor,
+  '1.8': BrothersTalk,
   '1.9': Register,
-  '2.1': () => <Waiting what="Animated map: Manila, Singapore, Suez, Barcelona, Madrid" />,
-  '2.2': () => <Archival file="ilustrados_1890.jpg" from={[15, 40, 1.25]} to={[85, 40, 1.25]} label="Filipinos in Madrid, about 1890" />,
+  '2.1': ToSpain,
+  '2.2': NoBrotherhood,
   '2.3': CafeTable,
-  '2.4': () => <Archival file="rizal_delpilar_madrid.jpg" label="Madrid" />,
-  '2.5': () => <Archival fit="frame" file="delpilar.jpg" label="Marcelo H. del Pilar" />,
-  '2.6': () => <Archival fit="frame" file="la_solidaridad.jpg" label="La Solidaridad, 1889" />,
+  '2.4': GetOrganized,
+  '2.5': Newspaper,
+  '2.6': FourDemands,
   '2.7': Petitions,
-  '3.1': () => <Archival fit="frame" file="noli_manuscript.png" label="Manuscript of the Noli" />,
-  '3.2': () => <Waiting what="Character scene: Rizal writes the Noli in Berlin" />,
+  '3.1': TurnsToFiction,
+  '3.2': BerlinNight,
   '3.3': Ledger,
-  '3.4': () => <Waiting what="Animated map: Berlin, Hong Kong, Manila" />,
-  '3.5': () => <Archival fit="frame" file="noli_cover.jpg" label="Noli Me Tángere, 1887" />,
-  '3.6': () => <Archival fit="frame" file="terrero.jpg" label="Governor-General Emilio Terrero" />,
-  '3.7': () => <Archival fit="frame" file="fili_cover.jpg" label="El Filibusterismo, Ghent, 1891" />,
-  '3.8': () => <Archival fit="frame" file="fili_dedication.jpg" label="Dedicated to Gomez, Burgos and Zamora" />,
+  '3.4': Cargo,
+  '3.5': OutOfTheBook,
+  '3.6': SummonedAndBanned,
+  '3.7': Ghent,
+  '3.8': Dedication,
   '3.9': Lamp,
-  '4.1': () => <Archival fit="frame" file="liga.jpg" label="La Liga Filipina, 1892" />,
-  '4.2': () => <Archival fit="frame" file="despujol.jpg" label="Governor-General Eulogio Despujol" />,
+  '4.1': LaLiga,
+  '4.2': Deported,
   '4.3': LotteryAndLand,
-  '4.4': () => <Waiting what="Character scene: Rizal teaches in Dapitan" />,
-  '4.5': () => <Archival fit="frame" file="bonifacio.jpg" label="Andrés Bonifacio, 1896" />,
-  '4.6': () => <Archival fit="frame" file="valenzuela.jpg" label="Pío Valenzuela" />,
-  '4.7': () => <Archival file="fort_santiago_gate.jpg" label="Fort Santiago, 1880" />,
-  '4.8': () => <Archival file="proceso_2.jpg" from={[50, 20, 1.2]} to={[50, 70, 1.4]} label="Record of the trial" />,
+  '4.4': DapitanClass,
+  '4.5': Uprising,
+  '4.6': Consulted,
+  '4.7': BroughtBack,
+  '4.8': Court,
   '4.9': ExecutionDate,
   '4.10': Black,
-  '5.1': () => <Archival file="rizal_monument.jpg" label="Rizal Monument, Manila" />,
-  '5.2': () => <Archival fit="frame" file="rizal.jpg" from={[50, 20, 1]} to={[50, 22, 1.25]} />,
-  '5.3': () => <Archival fit="frame" file="la_solidaridad.jpg" label="Sobre la indolencia de los filipinos, 1890" />,
+  '5.1': RizalDay,
+  '5.2': EducatedEnough,
+  '5.3': Indolence,
   '5.4': OldPapers,
   '5.5': ClassroomAndChart,
   '5.6': HoaxFeed,
@@ -130,3 +129,26 @@ export const FilmSheet: React.FC<{act: string; at: number}> = ({act, at}) => {
     </AbsoluteFill>
   );
 };
+
+const PLAN: Record<string, {at: number; action: string}> = board;
+
+/** Storyboard pictures: frame n is shot n, at the moment set in board.json as a share of the shot's length. */
+export const Board: React.FC = () => {
+  const n = useCurrentFrame();
+  const s = SHOTS[n];
+  return s ? <Sequence key={s.id} from={n - Math.floor(s.frames * PLAN[s.id].at)} durationInFrames={s.frames}><Shot shot={s} /><PaperGrain opacity={0.1} /></Sequence> : null;
+};
+
+/** One storyboard page per act. It reads the pictures that scripts/storyboard.sh rendered into media/board/. */
+export const BoardPage: React.FC<{act: string}> = ({act}) => (
+  <AbsoluteFill style={{background: '#efe9dc', color: '#17100e', fontFamily: TITLE}}>
+    <div style={{position: 'absolute', left: 30, top: 14, fontSize: 34, fontWeight: 700}}>The Accidental Radical: storyboard, {act}</div>
+    <div style={{position: 'absolute', right: 30, top: 24, fontSize: 20}}>★ character scene, animated after the poses are approved</div>
+    {SHOTS.filter((s) => s.act === act).map((s, i) => (
+      <div key={s.id} style={{position: 'absolute', left: 30 + (i % 4) * 468, top: 68 + Math.floor(i / 4) * 338, width: 452}}>
+        <Img src={staticFile(`board/${SHOTS.indexOf(s)}.jpeg`)} style={{width: 452, height: 254, display: 'block', outline: '3px solid #17100e'}} />
+        <div style={{display: 'flex', gap: 10, marginTop: 8, fontSize: 17.5, lineHeight: 1.18}}><b style={{fontSize: 24, lineHeight: 1}}>{s.id}</b><span>{PLAN[s.id].action}</span></div>
+      </div>
+    ))}
+  </AbsoluteFill>
+);

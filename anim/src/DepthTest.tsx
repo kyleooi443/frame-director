@@ -1,22 +1,15 @@
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import {BackSide} from 'three';
 import {Line, Part} from './characters/ink';
 import {Paciano} from './characters/Paciano';
 import {Pepe} from './characters/Pepe';
 import {Cutout, Drawing} from './look/Drawing';
 import {PaperGrain} from './look/PaperGrain';
+import {Box} from './look/Scene';
 
 // Test of the "2D drawings in a 3D scene" look: a moving camera, two drawn characters, a solid table and drawn walls.
 // The room is a stand-in, not the set of the Act I scene.
-
-const Box: React.FC<{at: [number, number, number]; size: [number, number, number]; color: string}> = ({at, size, color}) => (
-  <group position={at}>
-    <mesh><boxGeometry args={size} /><meshLambertMaterial color={color} /></mesh>
-    <mesh><boxGeometry args={[size[0] + 0.022, size[1] + 0.022, size[2] + 0.022]} /><meshBasicMaterial color="#17100e" side={BackSide} /></mesh>
-  </group>
-);
 
 const Wall: React.FC = () => (
   <Drawing box={[-1500, -1100, 3000, 1100]} unit={0.0026} position={[0, 0, -1.5]}>

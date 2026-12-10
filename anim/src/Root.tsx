@@ -1,16 +1,21 @@
 import {Composition} from 'remotion';
+import {CastSheet} from './CastSheet';
 import {DepthTest} from './DepthTest';
 import {DrawnSheet} from './DrawnSheet';
-import {Film, FILM_FRAMES, FilmSheet} from './film/Film';
+import {Board, BoardPage, Film, FILM_FRAMES, FilmSheet} from './film/Film';
 import {PoseSheet} from './PoseSheet';
 
 // Every composition is laid out at 1920x1080 and 30 fps. The config renders it at twice that size, 4K.
+// FilmSheet and Board are stills, but they are as long as the film: a shot cannot be longer than its composition.
 export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Film} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
-    <Composition id="FilmSheet" component={FilmSheet} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening', at: 0.8}} />
+    <Composition id="FilmSheet" component={FilmSheet} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening', at: 0.8}} />
+    <Composition id="Board" component={Board} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BoardPage" component={BoardPage} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{act: 'Opening'}} />
     <Composition id="DepthTest" component={DepthTest} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="DrawnSheet" component={DrawnSheet} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{name: 'rizal'}} />
+    <Composition id="CastSheet" component={CastSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="PoseSheet" component={PoseSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );

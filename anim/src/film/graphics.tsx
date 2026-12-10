@@ -309,8 +309,8 @@ const House: React.FC<{id: string; x: number; y: number; label: string; show: nu
 
 export const LotteryAndLand: React.FC = () => {
   const {t, dur} = useShot();
-  const land = ramp(t, dur * 0.5, dur * 0.58);
-  const pop = (i: number) => ramp(t, dur * 0.6 + i * 0.35, dur * 0.6 + i * 0.35 + 0.3);
+  const land = ramp(t, dur * 0.69, dur * 0.76);
+  const pop = (i: number) => ramp(t, dur * 0.78 + i * 0.35, dur * 0.78 + i * 0.35 + 0.3);
   return (
     <>
       <Stage on="desk" zoom={[1, 1.06]}>
