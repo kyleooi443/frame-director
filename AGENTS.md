@@ -18,8 +18,8 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
 | Format | 1920x1080, 30 fps, MP4 |
 | Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
-| 3D characters | Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
-| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Cartoon style after the reference video (`docs/characters/prompts.md`): big round heads with dot eyes, likeness from hair, mustache and clothes, flat colors, dark outlines. Jointed rigid parts, all built from one shared base body. Anyone else is a still silhouette. |
+| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
+| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). Anyone else is a silhouette or a simple drawn figure; the supporting cast from the human director's cast sheet (2026-12-10) is drawn on the same puppet in `anim/src/characters/cast.tsx` and stands beside the archival prints in the 2D shots. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
@@ -152,9 +152,9 @@ Load a skill with the Skill tool before the task it covers. Names are written `p
 
 | Skill | When |
 |-------|------|
-| `blender-agent-skills:blender-core` | First, for any Blender or MCP task (stages 2, 3, 5). |
-| `blender-agent-skills:blender-asset-qa` | Before showing any model at a gate (stages 2, 3). |
-| `blender-agent-skills:blender-export-pipelines` | Exporting `.glb` files for three.js (stage 3). |
+| `blender-agent-skills:blender-core` | First, for any Blender or MCP task. |
+| `blender-agent-skills:blender-asset-qa` | Before showing any Blender prop at a gate. |
+| `blender-agent-skills:blender-export-pipelines` | Exporting `.glb` props for three.js. |
 | `ponytail:ponytail-review` | Reviewing code in `anim/` and `scripts/` before a gate. |
 | `superpowers:systematic-debugging` | When a render, export or MCP call fails. |
 | `superpowers:verification-before-completion` | Before saying that anything is done or ready for a gate. |
