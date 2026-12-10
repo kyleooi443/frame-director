@@ -23,10 +23,10 @@ export const Tag: React.FC<{x: number; y: number; at?: number; w?: number; child
 };
 
 /** A name above a person at `at` (the floor under them). It follows them while the camera moves. */
-export const Name: React.FC<{on: OnScreen; at: V3; from?: number; high?: number; /** The highest place on the screen, under the year and the place name. */ top?: number; children: string}> = ({on, at: [x, y, z], from, high = 1.82, top = 175, children}) => {
+export const Name: React.FC<{on: OnScreen; at: V3; from?: number; high?: number; children: string}> = ({on, at: [x, y, z], from, high = 1.82, children}) => {
   const [u, v] = on([x, y + high, z]);
   const half = children.length * 10.5 + 28;
-  return <Tag x={Math.min(1860 - half, Math.max(60 + half, u))} y={Math.min(700, Math.max(top, v))} at={from}>{children}</Tag>;
+  return <Tag x={Math.min(1860 - half, Math.max(60 + half, u))} y={Math.min(700, Math.max(80, v))} at={from}>{children}</Tag>;
 };
 
 /** The part of a route that is already traveled, with a moving point at its end. `show` goes from 0 to 1. */

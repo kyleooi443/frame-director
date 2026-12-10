@@ -41,7 +41,7 @@ export const TurnsToFiction: React.FC = () => {
   return (
     <World
       path={[{p: [-2.0, 0.55, 2.5], look: [-0.9, 0.6, 0]}, {at: 0.4, p: [-0.9, 1.05, 2.9], look: [-0.35, 0.9, 0]}, {p: [1.1, 1.3, 2.7], look: [0.25, 0.95, 0]}]} focus={[-0.1, 0.9, 0.2]} lens={{haze: 0.06}}
-      sun={{from: [2.4, 6, -8], to: [0.2, 0, 0], power: 1.4, area: 6}} sky={['#d8cfc0', '#7a5236', 0.46]} place="Madrid"
+      sun={{from: [2.4, 6, -8], to: [0.2, 0, 0], power: 1.4, area: 6}} sky={['#d8cfc0', '#7a5236', 0.46]}
     >
       <Study wall={{of: 'wallpaper', color: '#8f9a78', second: '#7e8968'}} curtain="#46604e" power={1.1}>
         <Bookcase at={[2.4, 0, -2.55]} w={1.7} rows={5} /><Picture at={[-2.2, 1.75, -2.74]} w={0.8} h={0.56} file="manila_1851.jpg" /><Rug at={[0, 0, 0]} w={3.6} d={2.2} color="#4a3a5c" />
@@ -63,7 +63,7 @@ export const BerlinNight: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [-1.5, 1.5, 0.9], look: [-1.75, 1.6, -2.6]}, {at: 0.3, p: [-1.7, 1.45, 2.5], look: [-0.5, 1.05, -0.4]}, {at: 1, p: [0.75, 1.0, 2.15], look: [0.0, 0.85, 0]}]} focus={[-0.1, 0.9, 0.2]} lens={{blur: 0.018, vignette: 0.72}}
-      bulbs={[{at: [0.5, 0.94, 0.28], color: '#ffab52', power: 1.45 * flicker(t), reach: 0.95, shadow: true}, {at: [-1.7, 1.75, -2.1], color: '#8fb0f0', power: 1.1, reach: 1.1}]} sky={['#6a78a8', '#4a3830', 0.26]} place="Berlin" year="1886" dust="#ffc87a"
+      bulbs={[{at: [0.5, 0.94, 0.28], color: '#ffab52', power: 1.45 * flicker(t), reach: 0.95, shadow: true}, {at: [-1.7, 1.75, -2.1], color: '#8fb0f0', power: 1.1, reach: 1.1}]} sky={['#6a78a8', '#4a3830', 0.26]} dust="#ffc87a"
     >
       <Study wall={{of: 'wallpaper', color: '#5c6684', second: '#525c7a'}} panel="#463028" floor="#5f3f2c" curtain="#3d3350" window={{x: -1.75, y: 0.95, w: 1.5, h: 1.45}} night={<NightView w={1.5} h={1.45} t={t} snow />}>
         <group position={[2.35, 0, -2.2]}><Block at={[0, 0.62, 0]} size={[0.85, 1.1, 0.6]} of="plain" color="#2b2d34" metal={0.4} rough={0.5} ink={0.008} /><Block at={[0, 1.2, 0]} size={[0.97, 0.07, 0.7]} of="plain" color="#2b2d34" metal={0.4} rough={0.5} />{[-1, 1].flatMap((a) => [-1, 1].map((b) => <Block key={`${a}${b}`} at={[a * 0.36, 0.04, b * 0.24]} size={[0.07, 0.08, 0.07]} color="#1d1f25" />))}<Block at={[0, 0.5, 0.31]} size={[0.5, 0.34, 0.03]} of="plain" color="#15161b" ink={0.008} /><Round at={[0, 2.1, -0.05]} r={0.1} h={1.8} color="#2b2d34" metal={0.4} rough={0.5} /></group>
@@ -82,7 +82,7 @@ export const BerlinNight: React.FC = () => {
 export const Cargo: React.FC = () => {
   const {t} = useShot();
   return (
-    <World path={[{p: [-2.4, 1.9, 4.2], look: [-0.2, 0.9, -0.6]}, {p: [0.25, 1.25, 2.35], look: [0, 0.35, 0.5]}]} focus={[0, 0.4, 0.6]} lens={{blur: 0.016}} sun={{from: [-6, 6, 5], to: [0, 0, 0], color: '#ffd29a', power: 1.2, area: 8}} sky={['#d8c8d0', '#8a6a50', 0.46]} place="Manila" year="1887" dust="#ffe0b0">
+    <World path={[{p: [-2.4, 1.9, 4.2], look: [-0.2, 0.9, -0.6]}, {p: [0.25, 1.25, 2.35], look: [0, 0.35, 0.5]}]} focus={[0, 0.4, 0.6]} lens={{blur: 0.016}} sun={{from: [-6, 6, 5], to: [0, 0, 0], color: '#ffd29a', power: 1.2, area: 8}} sky={['#d8c8d0', '#8a6a50', 0.46]} dust="#ffe0b0">
       <Harbor t={t} dusk plank={false} />
       <Crate at={[-1.5, 0, -0.5]} size={[0.95, 0.65, 0.7]} turn={0.15} /><Crate at={[-1.45, 0.65, -0.5]} size={[0.7, 0.45, 0.55]} turn={-0.1} seed={2} /><Crate at={[1.5, 0, -0.35]} size={[1, 0.6, 0.7]} turn={-0.2} seed={4} /><Barrel at={[0.35, 0, -0.9]} /><Barrel at={[-0.6, 0, -1]} /><Crate at={[2.3, 0, 0.7]} size={[0.7, 0.5, 0.6]} turn={0.3} seed={5} />
       <Crate at={[0, 0, 0.6]} size={[1.05, 0.46, 0.66]} open seed={7}>
@@ -108,7 +108,7 @@ export const OutOfTheBook: React.FC = () => {
   return (
     <World
       path={[{p: [-2.9, 2.5, 3.8], look: [-0.2, 0.35, -0.2]}, {at: 0.45, p: [-0.9, 1.55, 4.2], look: [0, 0.9, -0.3]}, {p: [0.7, 1.35, 3.9], look: [0.05, 0.95, -0.2]}]} focus={[0, 0.8, 0]} lens={{blur: 0.02}}
-      bulbs={[{at: [-2.5, 2.75, -0.9], color: '#ffb35c', power: 1.75 * flicker(t), reach: 2.4, shadow: true}, {at: [2.6, 2.4, 2.4], color: '#ffd9a8', power: 0.5, reach: 2.6}, {at: [0.5, 2.2, -4.6], color: '#ff9a50', power: 0.9, reach: 2.2}]} sky={['#8a7a94', '#5a3a28', 0.36]} year="1887" dust="#ffc87a"
+      bulbs={[{at: [-2.5, 2.75, -0.9], color: '#ffb35c', power: 1.75 * flicker(t), reach: 2.4, shadow: true}, {at: [2.6, 2.4, 2.4], color: '#ffd9a8', power: 0.5, reach: 2.6}, {at: [0.5, 2.2, -4.6], color: '#ff9a50', power: 0.9, reach: 2.2}]} sky={['#8a7a94', '#5a3a28', 0.36]} dust="#ffc87a"
     >
       <Ground w={30} d={20} of="planks" color="#6a3f26" relief={5} /><Bookcase at={[0, -2.5, -7]} w={15} rows={4} color="#3a2116" seed={2} />
       {[-1, 1].map((s) => (
@@ -138,7 +138,7 @@ export const SummonedAndBanned: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [-6.0, 1.3, 3.1], look: [-4.6, 1.1, -0.3]}, {at: 0.46, p: [-3.5, 1.25, 3.0], look: [-4.2, 1.1, -0.3]}, {at: 0.68, p: [3.2, 1.35, 3.3], look: [4.1, 1.1, -0.4]}, {at: 1, p: [4.6, 1.25, 2.7], look: [4.3, 1.0, -0.4]}]} focus={next ? [4.3, 1, 0] : [-4.4, 1, 0.1]} lens={{haze: 0.05}}
-      sun={{...PALACE_SUN, area: 10, power: 1.25}} bulbs={[{at: [5.15, 1.05, 0.15], color: '#ffb05a', power: 0.9 * flicker(t), reach: 0.8}]} sky={['#e0cfb0', '#8a5a3a', 0.46]} place={next ? 'Manila' : 'Malacañang, Manila'} year="1887"
+      sun={{...PALACE_SUN, area: 10, power: 1.25}} bulbs={[{at: [5.15, 1.05, 0.15], color: '#ffb05a', power: 0.9 * flicker(t), reach: 0.8}]} sky={['#e0cfb0', '#8a5a3a', 0.46]}
       over={(on) => <>{t < dur * 0.44 ? <Name on={on} at={[-5.15, 0, 0.2]}>Gov.-Gen. Emilio Terrero</Name> : null}{next ? <Name on={on} at={[4.3, 0, -0.3]} from={dur * 0.66}>Archbishop Pedro Payo</Name> : null}<g transform={`translate(0 ${-700 * (1 - ramp(t, dur * 0.7, dur * 0.78))})`}><Doc id="order" x={1480} y={480} w={560} h={400} turn={3}><Text y={-110} size={56} weight={700}>Noli Me Tángere</Text><Line d="M-200 -70 H200" w={4} /></Doc></g><Stamp at={dur * 0.84} x={1480} y={520} lines={['BANNED']} /></>}
     >
       <group position={[-4.3, 0, 0]}>
@@ -162,7 +162,7 @@ export const Ghent: React.FC = () => {
   const pull = Math.max(0, Math.sin(t * 2.1));
   return (
     <World
-      path={[{p: [1.9, 1.2, 3.2], look: [0.5, 1.05, -0.6]}, {p: [-1.0, 1.3, 3.1], look: [-0.15, 1.1, -0.7]}]} focus={[-0.4, 1, 0]} lens={{haze: 0.04}} sun={{...SHOP_SUN, color: '#e6ecf4'}} bulbs={[{at: [1.9, 2.2, 0.2], color: '#ffb765', power: 0.9, reach: 1.4}]} sky={['#b4bccc', '#6a4630', 0.42]} place="Ghent" year="1891"
+      path={[{p: [1.9, 1.2, 3.2], look: [0.5, 1.05, -0.6]}, {p: [-1.0, 1.3, 3.1], look: [-0.15, 1.1, -0.7]}]} focus={[-0.4, 1, 0]} lens={{haze: 0.04}} sun={{...SHOP_SUN, color: '#e6ecf4'}} bulbs={[{at: [1.9, 2.2, 0.2], color: '#ffb765', power: 0.9, reach: 1.4}]} sky={['#b4bccc', '#6a4630', 0.42]}
       over={(
         <><g transform={`translate(330 ${560 - 1050 * (1 - ramp(t, dur * 0.7, dur * 0.8))})`}><Doc id="ventura" x={0} y={0} w={380} h={560} turn={-3}><clipPath id="ve"><path d="M-165 -255 H165 V160 H-165 Z" /></clipPath><path d="M-165 -255 H165 V160 H-165 Z" fill="#9aa79c" /><g clipPath="url(#ve)"><g transform="translate(0 -225) scale(0.62)"><Figure who={Ventura} view="front" pose={{...idle(t), blink: blinks(t, dur * 0.92)}} /></g></g><path d="M-165 -255 H165 V160 H-165 Z" fill="none" stroke={INK} strokeWidth={6} /><Text y={212} size={42} weight={700}>Valentín Ventura</Text><Text y={254} size={32}>paid for the printing</Text></Doc></g>
           <g transform={`translate(1590 ${560 + 900 * (1 - book)}) scale(0.95)`}><FiliBook /></g></>
@@ -212,7 +212,7 @@ export const LaLiga: React.FC = () => {
   return (
     <World
       path={[{p: [-2.4, 1.75, 3.7], look: [-0.3, 0.95, -0.6]}, {at: 0.55, p: [-0.5, 1.45, 3.0], look: [0, 1.0, -0.8]}, {p: [0.4, 1.35, 2.5], look: [0.05, 1.05, -0.8]}]} focus={[0, 1, -0.5]} lens={{blur: 0.018}}
-      bulbs={[{at: [-0.75, 2.0, 0.1], color: '#ffba66', power: 1.2, reach: 1.5, shadow: true}, {at: [0.9, 2.0, 0.1], color: '#ffba66', power: 1.0, reach: 1.5}, {at: [0, 1.5, -2.2], color: '#8fa8e8', power: 0.6, reach: 1.1}]} sky={['#a08a80', '#6a4028', 0.36]} place="Manila" year="1892" dust="#ffc87a"
+      bulbs={[{at: [-0.75, 2.0, 0.1], color: '#ffba66', power: 1.2, reach: 1.5, shadow: true}, {at: [0.9, 2.0, 0.1], color: '#ffba66', power: 1.0, reach: 1.5}, {at: [0, 1.5, -2.2], color: '#8fa8e8', power: 0.6, reach: 1.1}]} sky={['#a08a80', '#6a4028', 0.36]} dust="#ffc87a"
       over={(
         <>
           <Tag x={960} y={150} at={dur * 0.28}>La Liga Filipina</Tag>
@@ -245,7 +245,7 @@ export const Deported: React.FC = () => {
     <>
       <World
         path={[{at: 0, p: [2.7, 1.3, 3.2], look: [0.9, 1.1, -0.3]}, {at: 0.58, p: [-1.2, 1.3, 3.0], look: [-0.3, 1.1, -0.3]}, {at: 1, p: [-1.5, 1.3, 2.9], look: [-0.4, 1.1, -0.3]}]} focus={[0, 1, 0.1]} lens={{haze: 0.05}}
-        sun={{...PALACE_SUN, power: 1.3}} sky={['#d0d4d0', '#8a5a3a', 0.46]} place="Manila" year="1892" over={(on) => <Name on={on} at={[-0.85, 0, 0.1]} from={dur * 0.2}>Gov.-Gen. Eulogio Despujol</Name>}
+        sun={{...PALACE_SUN, power: 1.3}} sky={['#d0d4d0', '#8a5a3a', 0.46]} over={(on) => <Name on={on} at={[-0.85, 0, 0.1]} from={dur * 0.2}>Gov.-Gen. Eulogio Despujol</Name>}
       >
         <Palace wall="#5f7c80" curtain="#8a2a26"><Picture at={[0, 1.95, -2.94]} w={0.8} h={1.05} fill="#4c3a30" /><Rug at={[0, 0, 0.1]} w={4.4} d={2.6} /><Table at={[-1.6, 0, -1.2]} w={1.4} h={0.66} closed color="#6b3424" /><Candle at={[-1.9, 0.66, -1.2]} t={t} h={0.2} /><Inkwell at={[-1.5, 0.66, -1.1]} /><Books at={[-1.2, 0.66, -1.2]} n={3} /><Bookcase at={[3.0, 0, -2.75]} w={1.2} rows={5} /></Palace>
         <Cutout who={Despujol} view="side" flip position={[-0.85, 0, 0.1]} pose={{armL: [20 + 40 * give, 20 + 20 * give], armR: [6, 10], head: 1 + 3 * give, blink: blinks(t, 1.5, 4.4), holdL: {item: <g transform="translate(0 -60)"><Sheet /></g>, hangs: true}}} />
@@ -268,7 +268,7 @@ export const DapitanClass: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [-4.2, 2.3, 5.2], look: [0.9, 1.5, -3.5]}, {at: 0.5, p: [-1.3, 1.6, 4.0], look: [0.2, 1.15, -0.9]}, {at: 1, p: [0.5, 1.35, 3.1], look: [0.4, 1.1, -0.9]}]} focus={[0.4, 1.1, -0.5]} lens={{blur: 0.014}}
-      sun={BEACH_SUN} sky={['#cfe4f0', '#8a8a58', 0.5]} place="Talisay, Dapitan" dust="#fff4d0"
+      sun={BEACH_SUN} sky={['#cfe4f0', '#8a8a58', 0.5]} dust="#fff4d0"
     >
       <Shore t={t} grass><Hut at={[4.2, 0, -3.6]} turn={-0.35} /><Palm at={[-3.6, 0, -2.4]} h={4.6} lean={0.7} t={t} /><Palm at={[2.5, 0, -2.6]} h={5.2} lean={-0.5} seed={3} t={t} /><Palm at={[7, 0, -1.8]} h={4.4} lean={0.4} seed={5} t={t} /></Shore>
       <Blackboard at={[-0.25, 1.35, -1.5]} w={2.1} h={1.15} size={0.2} lines={['Hello. Bonjour.', 'Guten Tag.']} legs />
@@ -288,7 +288,7 @@ export const Uprising: React.FC = () => {
   const up = ramp(t, 0.6, 1.5);
   return (
     <World
-      path={[{p: [-2.6, 0.8, 3.9], look: [-0.2, 1.15, -0.4]}, {p: [0.4, 1.0, 3.3], look: [0, 1.35, -0.5]}]} focus={[0, 1, 0.2]} lens={{haze: 0.015, bloom: 0.34}} sun={{from: [-2.6, 2.4, -9], to: [0, 0.4, 0], color: '#ffa25a', power: 1.25, area: 9}} bulbs={[{at: [1.8, 1.8, 3.4], color: '#ffd0a0', power: 0.55, reach: 2.4}]} sky={['#c0a0b4', '#6a4a44', 0.42]} year="1896" dust="#ffc080"
+      path={[{p: [-2.6, 0.8, 3.9], look: [-0.2, 1.15, -0.4]}, {p: [0.4, 1.0, 3.3], look: [0, 1.35, -0.5]}]} focus={[0, 1, 0.2]} lens={{haze: 0.015, bloom: 0.34}} sun={{from: [-2.6, 2.4, -9], to: [0, 0.4, 0], color: '#ffa25a', power: 1.25, area: 9}} bulbs={[{at: [1.8, 1.8, 3.4], color: '#ffd0a0', power: 0.55, reach: 2.4}]} sky={['#c0a0b4', '#6a4a44', 0.42]} dust="#ffc080"
       over={(on) => <Name on={on} at={[0, 0, 0.35]} from={0.5}>Andrés Bonifacio</Name>}
     >
       <Sky top="#7c4a5c" low="#ffb46a" sun={[-0.28, 0.16, -1]} sunColor="#ffcf86" sunSize={0.06} /><Hills z={-36} h={8} color="#6a4a5a" /><Hills z={-28} h={4} color="#5a4a44" seed={4} />
@@ -307,7 +307,7 @@ export const Consulted: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [-3.6, 1.5, 4.0], look: [0.6, 1.2, -2]}, {at: 0.4, p: [-1.5, 1.2, 3.2], look: [0, 1.05, -0.4]}, {at: 1, p: [1.2, 1.15, 3.0], look: [0.15, 1.05, -0.4]}]} focus={[0, 1, 0.1]} lens={{blur: 0.014, bloom: 0.46}}
-      sun={EVENING_SUN} bulbs={[{at: [-1.5, 1.8, 3.2], color: '#ffd8ac', power: 0.5, reach: 2.4}]} sky={['#d8b4a4', '#8a6a50', 0.5]} place="Dapitan" year="1896" dust="#ffd09a"
+      sun={EVENING_SUN} bulbs={[{at: [-1.5, 1.8, 3.2], color: '#ffd8ac', power: 0.5, reach: 2.4}]} sky={['#d8b4a4', '#8a6a50', 0.5]} dust="#ffd09a"
       over={(on) => (
         <>
           <Name on={on} at={[-0.75, 0, 0.15]} from={dur * 0.12}>Pío Valenzuela</Name><Name on={on} at={[0.75, 0, 0.15]} from={dur * 0.42}>José Rizal</Name>
@@ -343,7 +343,7 @@ export const BroughtBack: React.FC = () => {
   const k = cut / dur;
   return (
     <World
-      path={[{at: k, p: [-1.7, 1.2, 5.0], look: [0, 1.45, -1.5]}, {at: 1, p: [0, 1.3, 3.5], look: [0, 1.25, -2.4]}]} focus={[0, 1, 0.6 - 1.9 * go]} lens={{vignette: 0.72}} bulbs={[...GATE_BULBS(t), {at: [-3.5, 3.6, 3.5], color: '#9fb4ee', power: 0.6, reach: 3}]} sky={['#6a78b4', '#5a4a40', 0.34]} place="Fort Santiago, Manila" year="1896" dust="#ffb060"
+      path={[{at: k, p: [-1.7, 1.2, 5.0], look: [0, 1.45, -1.5]}, {at: 1, p: [0, 1.3, 3.5], look: [0, 1.25, -2.4]}]} focus={[0, 1, 0.6 - 1.9 * go]} lens={{vignette: 0.72}} bulbs={[...GATE_BULBS(t), {at: [-3.5, 3.6, 3.5], color: '#9fb4ee', power: 0.6, reach: 3}]} sky={['#6a78b4', '#5a4a40', 0.34]} dust="#ffb060"
     >
       <Gate t={t} />
       <Cutout who={Guard} view="front" position={[-1.45, 0, -1.0]} pose={{...idle(t), blink: blinks(t, dur * 0.85)}} /><Cutout who={Guard} view="front" position={[1.45, 0, -1.0]} pose={{...idle(t, 0.5), blink: blinks(t, dur * 0.9)}} />
@@ -358,7 +358,7 @@ export const Court: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [2.6, 1.5, 3.4], look: [0.2, 1.15, -1]}, {at: 0.5, p: [0.5, 1.35, 3.5], look: [0, 1.1, -0.8]}, {at: 1, p: [-0.5, 1.1, 2.5], look: [-0.75, 1.1, 0]}]} focus={[-0.6, 1.1, -0.2]} lens={{haze: 0.07, vignette: 0.68}}
-      sun={{...PALACE_SUN, color: '#ffdcaa', power: 1.2}} sky={['#c8b8b0', '#7a5240', 0.52]} place="Manila" year="1896"
+      sun={{...PALACE_SUN, color: '#ffdcaa', power: 1.2}} sky={['#c8b8b0', '#7a5240', 0.52]}
       over={<g opacity={ramp(t, dur * 0.34, dur * 0.4)}><Doc id="q" x={1430} y={700} w={640} h={170} turn={2}><Text y={-14} size={42}>Question the witnesses</Text><Text y={46} size={36} font={TYPED} color={RED} weight={700}>NOT ALLOWED</Text><Line d={`M-250 -28 H${-250 + 500 * ramp(t, dur * 0.45, dur * 0.55)}`} w={10} color={RED} /></Doc></g>}
     >
       <Palace wall="#7a3f38" curtain="#4a1a24"><Picture at={[0, 2.1, -2.94]} w={0.7} h={0.9} fill="#4c3a30" /><Block at={[0, 0.12, -1.6]} size={[4.8, 0.24, 2.2]} of="planks" color="#5f3722" ink={0.012} /></Palace>
@@ -378,7 +378,7 @@ export const RizalDay: React.FC = () => {
   const bow = ramp(t, dur * 0.5, dur * 0.62) * (1 - ramp(t, dur * 0.8, dur * 0.9));
   return (
     <World
-      path={[{at: 0, p: [-3.2, 0.9, 3.9], look: [0, 1.9, -2]}, {at: 1, p: [1.2, 1.4, 3.8], look: [0, 1.45, -2]}]} focus={[0, 1.6, -1.6]} lens={{blur: 0.01}} sun={{from: [-6, 9, 5], to: [0, 0, -1], color: '#fff0d0', power: 1.15, area: 9}} sky={['#cfe4f4', '#a09880', 0.52]} place="Rizal Day" over={<Tag x={1600} y={110} at={0.5}>December 30</Tag>} dust={false}
+      path={[{at: 0, p: [-3.2, 0.9, 3.9], look: [0, 1.9, -2]}, {at: 1, p: [1.2, 1.4, 3.8], look: [0, 1.45, -2]}]} focus={[0, 1.6, -1.6]} lens={{blur: 0.01}} sun={{from: [-6, 9, 5], to: [0, 0, -1], color: '#fff0d0', power: 1.15, area: 9}} sky={['#cfe4f4', '#a09880', 0.52]} dust={false}
     >
       <Plaza t={t} />
       <Cutout who={{...Rizal, scale: 1.02}} view="front" tone="#a88c5e" position={[0, 1.37, -2.15]} pose={{armR: [-12, -74], holdR: {item: <Book />, hangs: true}}} />

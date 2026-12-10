@@ -55,7 +55,7 @@ export const CafeTable: React.FC = () => {
   return (
     <World
       path={[{p: [-0.85, 1.75, 1.5], look: [-0.58, 0.45, 0.08]}, {at: 0.55, p: [-0.5, 1.2, 1.4], look: [-0.58, 0.6, 0.05]}, {p: [0.25, 1.35, 2.7], look: [-0.5, 0.85, -0.2]}]} focus={[-0.6, 0.52, 0.2]} lens={{blur: 0.016, vignette: 0.72}}
-      bulbs={CAFE_BULBS(t)} sky={['#b88a7c', '#6a3a2c', 0.46]} place="Madrid" dust="#ffc880"
+      bulbs={CAFE_BULBS(t)} sky={['#b88a7c', '#6a3a2c', 0.46]} dust="#ffc880"
     >
       <Cafe table={false} /><RoundTable at={[-0.6, 0, 0.15]} r={0.52} />
       {[0, 1, 2, 3].map((i) => <PlayingCard key={i} at={[-0.72 + i * 0.05, 0.508 + i * 0.002, 0.24 + 0.008 * Math.abs(i - 1.5)]} turn={0.36 - i * 0.24} />)}
@@ -106,7 +106,7 @@ export const LotteryAndLand: React.FC = () => {
   if (t < dur * cut) return <Ticket />;
   return (
     <World
-      path={[{at: cut, p: [-7, 6.6, 12], look: [0, 0.6, -1.5]}, {at: 1, p: [-1.6, 4.4, 10], look: [0.2, 0.8, -0.8]}]} focus={[0, 0.8, 0]} lens={{blur: 0.008}} sun={{...BEACH_SUN, area: 12}} sky={['#cfe4f0', '#8a8a58', 0.5]} place="Talisay, Dapitan" dust={false}
+      path={[{at: cut, p: [-7, 6.6, 12], look: [0, 0.6, -1.5]}, {at: 1, p: [-1.6, 4.4, 10], look: [0.2, 0.8, -0.8]}]} focus={[0, 0.8, 0]} lens={{blur: 0.008}} sun={{...BEACH_SUN, area: 12}} sky={['#cfe4f0', '#8a8a58', 0.5]} dust={false}
       over={(on) => <>{([['Clinic', -2.6, -0.2, 0], ['School', 0.35, -0.9, 1], ['Waterworks', 3.0, 0.1, 2]] as const).map(([name, x, z, i]) => <Name key={name} on={on} at={[x, 0, z]} high={[2.3, 2.6, 1.35][i]} from={dur * (cut + 0.08) + i * 0.3}>{name}</Name>)}<Tag x={960} y={880} at={dur * (cut + 0.04)}>16 hectares</Tag></>}
     >
       <Shore t={t} grass><Palm at={[-5, 0, -2.2]} h={4.2} t={t} /><Palm at={[1.9, 0, -2.4]} h={4.6} lean={-0.5} seed={3} t={t} /><Palm at={[5.6, 0, -1.6]} h={4.4} seed={5} t={t} /><Tree at={[5.4, 0, 1.5]} s={1.2} /><Tree at={[-5.6, 0, 1.4]} s={1.1} seed={3} /></Shore>
@@ -157,7 +157,7 @@ const ThenAndNow: React.FC<{now: boolean}> = ({now}) => {
           {posts.map(([label, color, move], i) => <g key={label} transform={`translate(650 ${680 + (i + move) * 640})`}><rect x={-590} y={-270} width={1180} height={560} rx={40} fill="#fffaf0" stroke={INK} strokeWidth={12} /><rect x={-590} y={-270} width={70} height={560} rx={30} fill={color} /><circle cx={-430} cy={-170} r={54} fill="#b8ab98" /><rect x={-340} y={-200} width={420} height={30} rx={15} fill="#b8ab98" /><rect x={-340} y={-150} width={260} height={22} rx={11} fill="#d6cbb9" /><Text x={-480} y={50} size={100} anchor="start" weight={700} color={color === RED ? RED : INK}>{label}</Text>{['♥', '↻', '✉'].map((s, k) => <Text key={s} x={-420 + k * 190} y={220} size={84} color="#7d6d5c">{s}</Text>)}</g>)}
           <path d="M0 2560 L760 0 H980 L220 2560 Z" fill="#fff" opacity={0.07} /></>,
       }] : []}
-      over={(on) => now && t > dur * 0.26 ? <Name on={on} at={[phone[0], 3.0, phone[2]]} high={0.12} top={90} from={dur * 0.38}>Now: outrage ranked first</Name> : <Name on={on} at={[school[0], 4.0, school[2] + 1]} high={0.15} top={90} from={now ? -1 : dur * 0.25}>Then: schooling kept limited</Name>}
+      over={(on) => now && t > dur * 0.26 ? <Name on={on} at={[phone[0], 3.0, phone[2]]} high={0.12} from={dur * 0.38}>Now: outrage ranked first</Name> : <Name on={on} at={[school[0], 4.0, school[2] + 1]} high={0.15} from={now ? -1 : dur * 0.25}>Then: schooling kept limited</Name>}
     >
       <Country t={t}><Tufts x={[-8, 7]} z={[-4, 3]} n={1700} /><Ground w={1.2} d={5} at={[school[0], 0.006, 1.2]} of="earth" /><Palm at={[-6.4, 0, -3]} h={4.6} t={t} /><Palm at={[-0.4, 0, -4.4]} h={5} lean={-0.5} seed={3} t={t} /><Tree at={[0.6, 0, -7]} s={1.9} /><Tree at={[6.4, 0, -6]} s={2} seed={4} /><Palm at={[5.8, 0, -3.4]} h={4.6} seed={6} t={t} /></Country>
       <ClosedSchool at={school} />
@@ -185,10 +185,10 @@ export const RankingSystem: React.FC = () => {
   return (
     <World
       path={[{at: 0, p: [-3.1, 1.35, 3.3], look: [-1.1, 1.25, 0]}, {at: 0.5, p: [0.2, 1.5, 3.7], look: [0, 1.45, 0]}, {at: 1, p: [0.5, 1.7, 5.4], look: [0, 1.62, 0]}]} focus={[0, 1.3, 0.4]} lens={{blur: 0.014}}
-      bulbs={[{at: [-2.2, 2.6, 1.8], color: '#ffc27a', power: 1.0, reach: 2, shadow: true}, {at: [2.3, 2.6, 1.8], color: '#ffc27a', power: 0.9, reach: 2}, {at: [0, 1.5, 1.3], color: '#ffb050', power: 0.35 + 0.15 * busy, reach: 0.9}]} sky={['#8a8ca8', '#5a3a2a', 0.42]} dust="#ffc880"
+      bulbs={[{at: [-2.6, 2.3, 2.6], color: '#ffc27a', power: 1.0, reach: 2, shadow: true}, {at: [2.6, 2.3, 2.6], color: '#ffc27a', power: 0.9, reach: 2}, {at: [0, 1.5, 1.3], color: '#ffb050', power: 0.35 + 0.15 * busy, reach: 0.9}]} sky={['#8a8ca8', '#5a3a2a', 0.42]} dust="#ffc880"
     >
       <Room w={11} d={5.4} h={3.6} wall={{of: 'brick', color: '#7a4030', relief: 4}} floor={{of: 'concrete', color: '#7d7468'}} ceiling="#2a2020" beams="#2a1c16" base="#2a1a14" />
-      {[-2.2, 2.3].map((x) => <Globe key={x} at={[x, 2.85, 1.2]} hang={0.6} />)}
+      {[-3.4, 3.4].map((x) => <Globe key={x} at={[x, 2.75, 0.2]} hang={0.6} />)}
       <Block at={[0, 0.72, 0.2]} size={[9.4, 0.07, 0.72]} of="plain" color="#2a2628" rough={0.6} ink={0.008} />{[-1, 1].map((s) => <Block key={s} at={[0, 0.7, 0.2 + s * 0.4]} size={[9.4, 0.14, 0.05]} {...iron} />)}
       {Array.from({length: 15}, (_, i) => <group key={i} position={[-4.4 + i * 0.63, 0.7, 0.64]} rotation={[0, 0, -t * 4]}><Round r={0.06} h={0.04} rot={[Math.PI / 2, 0, 0]} color="#a0a2aa" metal={0.5} rough={0.35} /><Block at={[0, 0, 0.022]} size={[0.11, 0.02, 0.01]} of="plain" color="#2a2628" /></group>)}
       {[-4, -2.4, 2.4, 4].flatMap((x) => [-0.12, 0.52].map((z) => <Block key={`${x}${z}`} at={[x, 0.33, z]} size={[0.09, 0.68, 0.09]} {...iron} />))}
@@ -208,7 +208,7 @@ export const RankingSystem: React.FC = () => {
       {['Bias?', 'Accuracy?', 'Manipulation?'].map((q, i) => {
         const on = ramp(t, dur * 0.55 + i * 0.9, dur * 0.55 + i * 0.9 + 0.3) > 0.5;
         const x = [-1.62, 0, 1.62][i];
-        return <group key={q} position={[x, 2.42, 0.95]}>{[-0.5, 0.5].map((s) => <Round key={s} at={[s, 0.65, 0]} r={0.01} h={1} color="#1d1613" />)}<Block at={[0, 0, 0]} size={[1.5, 0.4, 0.06]} of="plain" color={on ? '#c9962e' : '#2a1f1c'} ink={0.01} /><mesh position={[0, 0, 0.034]}><planeGeometry args={[1.44, 0.34]} /><meshBasicMaterial map={sign(q, 900, 212, on ? '#17100e' : '#8a7767', on ? '#f0c63a' : '#2e2320', 'Baskerville, serif', 0.56)} color={on ? [1.25, 1.2, 1.1] : [0.5, 0.5, 0.5]} toneMapped={false} /></mesh></group>;
+        return <group key={q} position={[x, 2.42, 0.95]}>{[-0.5, 0.5].map((s) => <Round key={s} at={[s, 0.65, 0]} r={0.01} h={1} color="#1d1613" />)}<Block at={[0, 0, 0]} size={[1.5, 0.4, 0.06]} of="plain" color={on ? '#c9962e' : '#2a1f1c'} ink={0.01} /><mesh position={[0, 0, 0.034]}><planeGeometry args={[1.44, 0.34]} /><meshBasicMaterial map={sign(q, 900, 212, on ? '#17100e' : '#8a7767', on ? '#f0c63a' : '#2e2320', 'Baskerville, serif', 0.56)} color={on ? [0.9, 0.88, 0.82] : [0.5, 0.5, 0.5]} toneMapped={false} /></mesh></group>;
       })}
     </World>
   );

@@ -88,25 +88,6 @@ const SunLight: React.FC<{sun: Sun}> = ({sun: {from, to = [0, 0, 0], color = '#f
   return <><primitive object={light} /><primitive object={light.target} /></>;
 };
 
-const FONT = '"Bodoni 72", Didot, Baskerville, serif';
-
-/** The yellow year plate in the upper right corner and the name of the place in the upper left. */
-const Labels: React.FC<{year?: string; place?: string}> = ({year, place}) => {
-  const t = useCurrentFrame() / useVideoConfig().fps;
-  const k = Math.min(1, Math.max(0, (t - 0.15) / 0.35));
-  const pop = 1 - (1 - k) ** 3;
-  return (
-    <>
-      {year ? (
-        <div style={{position: 'absolute', top: 52, right: 62, transform: `skewX(-10deg) translateY(${-130 * (1 - pop)}px)`, background: 'linear-gradient(#f0c63a, #d9a41c)', border: '5px solid #17100e', boxShadow: '9px 10px 0 #17100e', padding: '3px 34px 7px'}}>
-          <div style={{transform: 'skewX(10deg)', font: `700 66px ${FONT}`, letterSpacing: 3, color: '#17100e', lineHeight: 1.16}}>{year}</div>
-        </div>
-      ) : null}
-      {place ? <div style={{position: 'absolute', top: 68, left: 72, opacity: pop, font: `700 46px ${FONT}`, letterSpacing: 6, color: '#fff3d6', textShadow: '0 0 4px #17100e, 0 3px 5px rgba(23,16,14,0.95), 0 0 26px rgba(23,16,14,0.8)'}}>{place.toUpperCase()}</div> : null}
-    </>
-  );
-};
-
 /**
  * A drawing that lies or stands in the set, such as a map on a desk or the screen of a phone. It is drawn as SVG over the picture, with the
  * perspective of the same camera, so its text is sharp at every size. Nothing in the set can stand in front of it.
@@ -159,12 +140,11 @@ export const World: React.FC<{
   focus?: V3;
   dust?: string | false;
   dustBox?: [number, number, number, number];
-  year?: string; place?: string;
   sheets?: Sheet[];
   /** Labels and drawings on top of the picture, laid out at 1920x1080. As a function it can follow points of the set. */
   over?: React.ReactNode | ((on: OnScreen) => React.ReactNode);
   children: React.ReactNode;
-}> = ({path, sun, bulbs = [], sky = ['#fff4e0', '#8a6a50', 0.5], fog, lens, focus, dust = '#ffe3b0', dustBox, year, place, sheets = [], over, children}) => {
+}> = ({path, sun, bulbs = [], sky = ['#fff4e0', '#8a6a50', 0.5], fog, lens, focus, dust = '#ffe3b0', dustBox, sheets = [], over, children}) => {
   const frame = useCurrentFrame();
   const id = useId();
   const {width, height, fps, durationInFrames} = useVideoConfig();
@@ -199,7 +179,6 @@ export const World: React.FC<{
         </CameraContext.Provider>
       </ThreeCanvas>
       {sheets.length ? <AbsoluteFill style={{perspective: 540 / Math.tan((at.fov * Math.PI) / 360), overflow: 'hidden'}}>{sheets.map((s, i) => <FlatSheet key={i} sheet={s} camera={camera} />)}</AbsoluteFill> : null}
-      <Labels year={year} place={place} />
       {over ? <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%"><InkDefs /><IdPrefix.Provider value={id}>{typeof over === 'function' ? over(on) : over}</IdPrefix.Provider></svg></AbsoluteFill> : null}
     </AbsoluteFill>
   );

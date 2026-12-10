@@ -84,7 +84,7 @@ export const Stamp: React.FC<{at: number; x: number; y: number; turn?: number; l
 
 /** Marks a drawn document, so nobody takes it for a real one. */
 export const Illustration: React.FC = () => (
-  <div style={{position: 'absolute', top: 44, right: 52, padding: '8px 20px', borderRadius: 6, background: 'rgba(23,16,14,0.78)', color: '#f5ead2', font: `26px ${TITLE}`}}>Illustration</div>
+  <div style={{position: 'absolute', bottom: 60, right: 52, padding: '8px 20px', borderRadius: 6, background: 'rgba(23,16,14,0.78)', color: '#f5ead2', font: `26px ${TITLE}`}}>Illustration</div>
 );
 
 /** Lines of writing too small to read. */

@@ -25,3 +25,5 @@
 {"stage": "A-storyboard", "artifact": "anim/src/film/board.json", "sha256": "1713c8de3ed061e1f5ec817997fed67aa64f5c15fa8cd7f4b0afe745d0664d7d", "date": "2026-12-10"}
 {"stage": "1b-narration-voices", "artifact": "media/voice/elevenlabs/N1.mp3", "sha256": "b4b30e5341f4fec49defb4731fed3cef18bba70c5bf2c6aa13f1b12da62f9364", "date": "2026-12-10"}
 {"stage": "1b-narration-voices", "artifact": "media/voice/elevenlabs/N2.mp3", "sha256": "7e6f3cc61eee340edad2b82854acbb1aaa52568f45a99d5a2e3d677d5718f530", "date": "2026-12-10"}
+{"stage": "A-3d-look", "artifact": "anim/src/film/board.json", "sha256": "d4a874b33429df0ca4b682c271aa4a82539a42968f5484eeed4c22eee2b63363", "date": "2026-12-10"}
+{"stage": "A-3d-look", "artifact": "renders/tests/film_preview_3d.mp4", "sha256": "ce20279be17729fc1dadd954a96c55737e84dcfcba3cc0ce0ec86e29aaefdb10", "date": "2026-12-10"}

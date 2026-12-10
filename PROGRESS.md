@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** gate for the new 3D look. On 2026-12-10 the human director asked for solid 3D backgrounds, a camera that travels inside every shot, more views per shot and better light. Every shot is rebuilt that way except the two black screens (4.9 and 4.10). The four ★ scenes have their motion. The change replaces the approved storyboard pictures, so it needs a new approval. Next: approval, then sound effects and music, then the 4K render.
+**Current stage:** stage 6 (sound). The human director approved the 3D look on 2026-12-10, with changes: no year or place name in the corners, two shots fixed (2.5 and 5.10), sound effects that match the picture, and perhaps another voice for Narrator 2. Next: sounds, voice, music, then the 4K render.
 **Last updated:** 2026-12-10
 
 ## Done
