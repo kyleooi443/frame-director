@@ -6,6 +6,7 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-11 [edit] Keep every on-screen text inside a safe frame of 96 px from the left and right edges and 54 px from the top and bottom. Anchor long labels by their left or right edge, not their centre, and keep corner tags apart (credit and recreation top left, year tag top right). Use dark ink for labels over bright sky. (Centred location labels such as "La Liga Filipina · Tondo" ran off the left edge, the recreation tag sat on the year tag, and a caption was cut at the bottom of the frame.)
 - 2026-12-10 [3D] Never let two surfaces share a plane: keep paths at least 1 cm above the ground and give overlapping wall pieces different depths; spin repeating parts (fan blades) slowly enough that each moves well under its own spacing per frame. (The Calamba cross path, a classroom pillar edge and the ceiling fan flickered in the render; a second-difference heatmap over 12 frames found all three.)
 - 2026-12-10 [render] On the Linux edit machine, render the full film with `--concurrency=2` and nothing else running. (At the default concurrency the heavier three.js sets lost the WebGL context after 2.4 minutes; a render beside still renders was killed for memory, exit 137.)
 - 2026-12-10 [remotion] Give every `<Sequence>` that holds a scene an explicit `durationInFrames`. (Without one, `useVideoConfig().durationInFrames` inside it is the whole shot's length, so the `useDolly` cameras in the second half of split shots stopped halfway and the library shot never reached Pepe.)

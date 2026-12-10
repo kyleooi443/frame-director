@@ -117,9 +117,9 @@ export const SHOTS: Record<string, React.FC> = {
   'A4-2': () => (
     <AbsoluteFill>
       <DapitanMap />
-      <Print src="archival/act4/despujol.jpg" w={240} h={380} x={250} y={560} rot={-2} border={10} delay={10} />
-      <Label x={250} y={785} text="Gov.-Gen. Despujol" size={30} delay={28} />
-      <Group members={[{who: Despujol, x: 480, y: 800, s: 0.3, at: 24, pose: (t) => point(t, pop((t - 1.6) / 0.4))}]} />
+      <Print src="archival/act4/despujol.jpg" w={240} h={380} x={290} y={560} rot={-2} border={10} delay={10} />
+      <Label x={290} y={785} text="Gov.-Gen. Despujol" size={30} delay={28} />
+      <Group members={[{who: Despujol, x: 520, y: 800, s: 0.3, at: 24, pose: (t) => point(t, pop((t - 1.6) / 0.4))}]} />
     </AbsoluteFill>
   ),
   // "...bought sixteen hectares in Talisay" starts about 150 frames in

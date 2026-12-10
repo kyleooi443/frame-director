@@ -197,8 +197,8 @@ export const LagunaMap: React.FC = () => {
         </>}
         regions={(f, cam) => <Region cam={cam} p={[1010, 380]} text="Laguna de Bay" f={f} color="#405a6e" />}
       />
-      <Print src="archival/act1/teodora.jpg" w={250} h={330} x={1700} y={600} rot={2.5} zoom={[1, 1.03]} border={12} delay={20} />
-      <Label x={1700} y={805} text="Teodora Alonso" size={30} delay={34} />
+      <Print src="archival/act1/teodora.jpg" w={250} h={330} x={1660} y={600} rot={2.5} zoom={[1, 1.03]} border={12} delay={20} />
+      <Label x={1660} y={805} text="Teodora Alonso" size={30} delay={34} />
       <YearTag text="1871" />
       <Credit text="Map data: Natural Earth (public domain) · Route along the old shore road, simplified · Portrait: Wikimedia Commons (PD)" />
     </AbsoluteFill>

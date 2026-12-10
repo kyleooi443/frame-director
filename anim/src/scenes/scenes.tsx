@@ -98,7 +98,7 @@ export const SteamerScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1882" />
-        <Label x={300} y={150} text="Manila" size={50} delay={10} />
+        <Label x={96} y={150} align="left" text="Manila" size={50} delay={10} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -168,7 +168,7 @@ export const BrothersScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1872" />
-        <Label x={300} y={150} text="Calamba" size={46} delay={8} />
+        <Label x={96} y={150} align="left" text="Calamba" size={46} delay={8} />
       </Overlay>
     </AbsoluteFill>
   );
@@ -223,7 +223,7 @@ export const BerlinScene: React.FC = () => {
       </Stage>
       <Overlay>
         <YearTag text="1886" />
-        <Label x={300} y={150} text="Berlin" size={46} delay={8} color="#f3e6c8" />
+        <Label x={96} y={150} align="left" text="Berlin" size={46} delay={8} color="#f3e6c8" />
       </Overlay>
     </AbsoluteFill>
   );
@@ -283,7 +283,7 @@ export const DapitanScene: React.FC = () => {
         <Cam pos={cam} look={[0.8, 0.95, -0.9]} fov={36} />
       </Stage>
       <Overlay>
-        <Label x={300} y={150} text="Talisay, Dapitan" size={46} delay={8} />
+        <Label x={96} y={150} align="left" text="Talisay, Dapitan" size={46} delay={8} />
       </Overlay>
     </AbsoluteFill>
   );

@@ -201,8 +201,8 @@ export const Censor: React.FC = () => (
     <Stamp text="SUBVERSIVA" x={1260} y={700} at={0.45} size={80} />
     </Thud>
     {/* "...while the Archbishop of Manila formally banned the book": he points at the report as the stamp lands. */}
-    <Group members={[{who: Payo, x: 1765, y: 980, s: 0.38, flip: true, at: 96, pose: (t) => point(t, pop((t - 3.9) / 0.4))}]} />
-    <Label x={1690} y={1030} text="Archbishop of Manila" size={26} delay={104} />
+    <Group members={[{who: Payo, x: 1745, y: 930, s: 0.38, flip: true, at: 96, pose: (t) => point(t, pop((t - 3.9) / 0.4))}]} />
+    <Label x={1670} y={980} text="Archbishop of Manila" size={26} delay={104} />
     <Credit text="Emilio Terrero, engraving · Wikimedia Commons (PD)" />
     <Recreation text="Report: recreation" />
   </Paper>
