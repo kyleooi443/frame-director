@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F} from '../style';
 import {Credit, Label, Paper, Print, Recreation, Rise, Vignette, ease, pop, tween, useLinear} from '../ui';
 
@@ -233,82 +233,69 @@ export const Split: React.FC = () => {
   );
 };
 
-const LAYERS = [
-  {title: 'Signals in', nodes: ['Outrage', 'Novelty', 'Shares', 'Sourced', 'Accurate', 'Context']},
-  {title: 'Ranking model', nodes: Array(7).fill('')},
-  {title: '', nodes: Array(7).fill('')},
-  {title: 'Your feed', nodes: ['Shown first', '', '', 'Buried']},
-];
-const LX = [470, 860, 1180, 1520];
-const HOT = 3; // the first three signals carry the heavy weights
+// Three signals, one ranking layer, two places in the feed: the simple input-hidden-output diagram.
+const INS = ['Outrage', 'Shares', 'Accurate'];
+const OUTS = ['Shown first', 'Buried'];
+const COL = [560, 960, 1360];
+const col = (n: number, gap: number) => Array.from({length: n}, (_, i) => 590 + (i - (n - 1) / 2) * gap);
+const YS = [col(3, 190), col(4, 150), col(2, 240)];
+/** Hot edges: outrage and shares feed the top two ranking nodes, and those push a post to "Shown first". */
+const hotEdge = (layer: number, i: number, j: number) => (layer === 0 ? i < 2 && j < 2 : i < 2 && j === 0);
 
 /**
- * Our own illustration of a ranking model, drawn like a feed-forward network diagram:
- * signals on the left, weighted connections, a ranked feed on the right. The heavy (red)
- * paths come from engagement signals; accuracy signals barely reach the top.
+ * Our own illustration of a ranking model, drawn as a small feed-forward network: signals on the left,
+ * a ranking layer, the feed on the right. The red path carries outrage and shares to the top of the feed.
  */
 export const Network: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const ny = (n: number, i: number) => 560 + (i - (n - 1) / 2) * (n > 6 ? 82 : 104);
-  const nodes = LAYERS.map((L, li) => L.nodes.map((_, i) => [LX[li], ny(L.nodes.length, i)]));
-  // weight of an edge: fixed seed; edges fed by the engagement signals stay hot all the way to "Shown first"
-  const heat = LAYERS.map((L) => L.nodes.map(() => 0));
-  LAYERS[0].nodes.forEach((_, i) => (heat[0][i] = i < HOT ? 1 : 0.1));
-  for (let li = 1; li < LAYERS.length; li++) {
-    heat[li] = heat[li].map((_, j) => {
-      const w = heat[li - 1].map((h, i) => h * (0.4 + 0.6 * random(`w${li}-${i}-${j}`)));
-      return Math.min(1, Math.max(...w) * (li === LAYERS.length - 1 ? (j === 0 ? 1.3 : 0.5 - j * 0.1) : 1.1));
-    });
-  }
-  const layerIn = (li: number) => 10 + li * 22;
+  const layerIn = (li: number) => 10 + li * 24;
   const hotOn = tween(frame, 0.32 * d, 0.5 * d, 0, 1, ease);
+  const R = 34;
   return (
     <AbsoluteFill style={{backgroundColor: '#14151a'}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 55% at 50% 52%, rgba(90,96,120,0.28), rgba(0,0,0,0) 70%)'}} />
       <svg width="1920" height="1080" style={{position: 'absolute'}}>
         <defs>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+          <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9aa0b4" /></marker>
+          <marker id="tipHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill={C.red} /></marker>
         </defs>
-        {nodes.slice(1).map((col, li) => col.map((b, j) => nodes[li].map((a2, i) => {
-          const k = tween(frame, layerIn(li + 1) - 8 + i, layerIn(li + 1) + 10 + i, 0, 1);
-          const h = Math.min(heat[li][i], heat[li + 1][j] + 0.2);
-          const hot = h > 0.55;
-          const x2 = a2[0] + (b[0] - a2[0]) * k;
-          const y2 = a2[1] + (b[1] - a2[1]) * k;
-          const stroke = hot ? `rgba(226,74,58,${0.25 + 0.65 * hotOn})` : 'rgba(150,156,175,0.22)';
-          return <line key={`${li}-${i}-${j}`} x1={a2[0]} y1={a2[1]} x2={x2} y2={y2} stroke={stroke} strokeWidth={hot ? 1.5 + 3 * hotOn * h : 1.3} />;
-        })))}
-        {/* signals travelling along the hot paths */}
-        {nodes.slice(1).map((col, li) => col.map((b, j) => nodes[li].map((a2, i) => {
-          const h = Math.min(heat[li][i], heat[li + 1][j] + 0.2);
-          if (h <= 0.55 || hotOn <= 0) return null;
-          const ph = ((frame + random(`p${li}${i}${j}`) * 40) % 40) / 40;
-          return <circle key={`s${li}-${i}-${j}`} cx={a2[0] + (b[0] - a2[0]) * ph} cy={a2[1] + (b[1] - a2[1]) * ph} r={4} fill="#ffb3a6" opacity={hotOn * Math.sin(Math.PI * ph)} />;
-        })))}
-        {nodes.map((col, li) => col.map((q, i) => {
-          const k = tween(frame, layerIn(li) + i * 2, layerIn(li) + i * 2 + 14, 0, 1, pop);
-          const h = heat[li][i];
-          const hot = h > 0.55 && hotOn > 0;
-          const r = (li === 0 || li === LAYERS.length - 1 ? 22 : 17) * k;
+        {[0, 1].map((layer) => YS[layer].map((ya, i) => YS[layer + 1].map((yb, j) => {
+          // each edge grows from its node to just short of the next one, where the arrowhead sits
+          const k = tween(frame, layerIn(layer + 1) - 10 + i * 2, layerIn(layer + 1) + 8 + i * 2, 0, 1, ease);
+          const [x1, x2] = [COL[layer], COL[layer + 1]];
+          const len = Math.hypot(x2 - x1, yb - ya);
+          const ux = (x2 - x1) / len, uy = (yb - ya) / len;
+          const hot = hotEdge(layer, i, j) && hotOn > 0;
+          const end = R + 6 + (len - 2 * R - 6) * k;
           return (
-            <g key={`n${li}-${i}`}>
-              {hot && <circle cx={q[0]} cy={q[1]} r={r * 1.9} fill={C.red} opacity={0.45 * hotOn} filter="url(#glow)" />}
-              <circle cx={q[0]} cy={q[1]} r={r} fill={hot ? C.red : '#2a2c35'} stroke={hot ? '#ffd2c8' : '#9aa0b4'} strokeWidth={3} />
-            </g>
+            <line key={`${layer}-${i}-${j}`} x1={x1 + ux * R} y1={ya + uy * R} x2={x1 + ux * end} y2={ya + uy * end}
+              stroke={hot ? C.red : 'rgba(154,160,180,0.45)'} strokeOpacity={hot ? 0.4 + 0.6 * hotOn : 1} strokeWidth={hot ? 2 + 2.5 * hotOn : 1.6}
+              markerEnd={k > 0.95 ? `url(#${hot ? 'tipHot' : 'tip'})` : undefined} />
           );
+        })))}
+        {/* one pulse travelling along each hot edge */}
+        {hotOn > 0 && [0, 1].map((layer) => YS[layer].map((ya, i) => YS[layer + 1].map((yb, j) => {
+          if (!hotEdge(layer, i, j)) return null;
+          const ph = ((frame + layer * 20 + i * 7) % 40) / 40;
+          return <circle key={`p${layer}-${i}-${j}`} cx={COL[layer] + (COL[layer + 1] - COL[layer]) * ph} cy={ya + (yb - ya) * ph} r={5} fill="#ffb3a6" opacity={hotOn * Math.sin(Math.PI * ph)} />;
+        })))}
+        {YS.map((ys, li) => ys.map((y, i) => {
+          const k = tween(frame, layerIn(li) + i * 3, layerIn(li) + i * 3 + 14, 0, 1, pop);
+          const hot = hotOn > 0 && (li === 2 ? i === 0 : i < 2);
+          return <circle key={`n${li}-${i}`} cx={COL[li]} cy={y} r={R * k} fill={hot ? `rgba(226,74,58,${0.85 * hotOn})` : '#1c1e25'} stroke={hot ? '#ffd2c8' : '#9aa0b4'} strokeWidth={3} />;
         }))}
-        {LAYERS[0].nodes.map((t, i) => (
-          <text key={t} x={LX[0] - 44} y={ny(6, i) + 10} textAnchor="end" style={{fontFamily: F.label, fontWeight: 900, fontSize: 32, fill: i < HOT ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
-            opacity={tween(frame, layerIn(0) + i * 2, layerIn(0) + i * 2 + 14, 0, 1)}>{t.toUpperCase()}</text>
+        {INS.map((t, i) => (
+          <text key={t} x={COL[0] - R - 24} y={YS[0][i] + 11} textAnchor="end" style={{fontFamily: F.label, fontWeight: 900, fontSize: 34, fill: i < 2 ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
+            opacity={tween(frame, layerIn(0) + i * 3, layerIn(0) + i * 3 + 14, 0, 1)}>{t.toUpperCase()}</text>
         ))}
-        {LAYERS[3].nodes.map((t, i) => t && (
-          <text key={t} x={LX[3] + 44} y={ny(4, i) + 10} style={{fontFamily: F.label, fontWeight: 900, fontSize: 32, fill: i === 0 ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
-            opacity={tween(frame, layerIn(3) + 10, layerIn(3) + 24, 0, 1)}>{t.toUpperCase()}</text>
+        {OUTS.map((t, i) => (
+          <text key={t} x={COL[2] + R + 24} y={YS[2][i] + 11} style={{fontFamily: F.label, fontWeight: 900, fontSize: 34, fill: i === 0 ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
+            opacity={tween(frame, layerIn(2) + 10, layerIn(2) + 24, 0, 1)}>{t.toUpperCase()}</text>
         ))}
-        {LAYERS.map((L, li) => L.title && (
-          <text key={L.title} x={li === 1 ? (LX[1] + LX[2]) / 2 : LX[li]} y={215} textAnchor="middle" style={{fontFamily: F.body, fontWeight: 700, fontSize: 26, fill: '#8d93a8', letterSpacing: 4}}
-            opacity={tween(frame, layerIn(li), layerIn(li) + 16, 0, 1)}>{L.title.toUpperCase()}</text>
+        {['Signals in', 'Ranking model', 'Your feed'].map((t, li) => (
+          <text key={t} x={COL[li]} y={250} textAnchor="middle" style={{fontFamily: F.body, fontWeight: 700, fontSize: 26, fill: '#8d93a8', letterSpacing: 4}}
+            opacity={tween(frame, layerIn(li), layerIn(li) + 16, 0, 1)}>{t.toUpperCase()}</text>
         ))}
       </svg>
       <div style={{position: 'absolute', left: 0, right: 0, top: 88, textAlign: 'center', fontFamily: F.label, fontWeight: 900, fontSize: 54, color: '#f0e6d2', letterSpacing: 2}}>
