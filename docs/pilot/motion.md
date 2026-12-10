@@ -15,7 +15,7 @@ We measured the downloaded copy frame by frame (1920x960, 60 fps, 27.6 minutes).
 | Slow drifts on stills | constant speed (linear) | `Pan` and `Print` drift with `useLinear` |
 | Props and characters entering | pop in with a small overshoot, 0.3-0.4 s | `pop` (back-out) for pins, year tags, dots |
 | On-screen text | appears word by word, left to right | `Rise`: one masked word at a time |
-| Characters between actions | idle loops never stop | 3D clips keep playing under every hold |
+| Characters between actions | idle loops never stop | idle sway and blinks keep playing under every hold |
 
 ### 2. The team's own sites
 
@@ -59,13 +59,14 @@ What we took:
 
 ## 3D (`anim/src/scenes/Stage3D.tsx`)
 
-The 3D look follows the zach-d-films skill (claude-animation-skills, MIT). We read its repo; we did not install it.
+The 3D look follows Kyle's drawn-character test on `kyle-branch` (2D drawings standing in 3D scenes), with our lens and light on top (2026-12-10).
 
-- **Characters:** rounded parts with smooth shading. Faces have eye whites, irises, pupils, upper lids, brows, a nose and ears.
-- **Materials:** physical, not toon. Skin gets a soft sheen; eyes get a glossy coat.
-- **Light:** a key light (the sun, a window or the candle), a cool rim light from behind, and a soft fill from three.js's built-in studio room.
+- **Characters:** Kyle's ink-and-airbrush puppets (`anim/src/characters/`), placed with `Cutout` (`anim/src/look/Drawing.tsx`). Each one turns to face the camera, takes the scene's light, and casts a real shadow. Motions come from `anim/src/characters/motions.ts`: walk, talk, write, idle sway, blinks.
+- **Sets:** the Blender props with a dark ink outline (back faces pushed out in screen space, about 2-2.5 px at 1080p). Indoor sets are scaled down to fit the drawn figures' short legs.
+- **Camera:** one slow move over the whole shot, eased in and out (`Easing.inOut(Easing.sin)`).
+- **Light:** a key light (the sun, a window or the candle), a fill, and a soft fill from three.js's built-in studio room.
 - **Shadows:** soft-edged.
-- **Lens:** depth of field focused on the subject, a light bloom on bright highlights, and ACES tone mapping.
+- **Lens:** depth of field focused on the subject (the drawings write depth only where they are drawn), a light bloom on bright highlights, and neutral tone mapping, which keeps the drawings' whites and hues.
 
 ## Rules of use
 
