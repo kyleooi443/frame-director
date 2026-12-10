@@ -594,7 +594,7 @@ export const Ridge: React.FC<{z: number; h: number; color: string; haze: string;
  * Open water: a large plane of small facets that rise and fall with three crossing swells. The facets catch the sun
  * one by one, like the painted sea of the reference video.
  */
-export const Sea: React.FC<{color?: string; y?: number; size?: [number, number]; z?: number; amp?: number; facet?: number}> = ({color = '#3b7c99', y = 0, size = [600, 300], z = -150, amp = 1, facet = 1.6}) => {
+export const Sea: React.FC<{color?: string; shallow?: string; y?: number; size?: [number, number]; z?: number; amp?: number; facet?: number}> = ({color = '#3b7c99', shallow, y = 0, size = [600, 300], z = -150, amp = 1, facet = 1.6}) => {
   const t = useSeconds();
   const {mat, time, height} = useMemo(() => {
     const time = {value: 0};
@@ -603,13 +603,18 @@ export const Sea: React.FC<{color?: string; y?: number; size?: [number, number];
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = time;
       sh.uniforms.uAmp = height;
-      sh.vertexShader = 'uniform float uTime; uniform float uAmp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      sh.uniforms.uShallow = {value: new THREE.Color(shallow ?? color)};
+      sh.uniforms.uHalf = {value: size[1] / 2};
+      // near edge of the plane (local y = -half) is the shore: shallow colour there, deep colour 60 m out
+      sh.fragmentShader = 'uniform vec3 uShallow; uniform float uHalf; varying float vSeaY;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = mix(uShallow, diffuseColor.rgb, smoothstep(-uHalf, -uHalf + 60.0, vSeaY));');
+      sh.vertexShader = 'uniform float uTime; uniform float uAmp; varying float vSeaY;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  vSeaY = position.y;
   vec4 wpos = modelMatrix * vec4(position, 1.0);
   float wx = wpos.x, wz = wpos.z;
   transformed.z += uAmp * (0.12 * sin(wx * 0.45 + uTime * 1.1) + 0.09 * sin(wz * 0.7 - uTime * 1.5 + wx * 0.2) + 0.05 * sin((wx - wz) * 1.6 + uTime * 2.2));`);
     };
     return {mat: m, time, height};
-  }, [color]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [color, shallow, size[1]]); // eslint-disable-line react-hooks/exhaustive-deps
   time.value = t;
   height.value = amp;
   return (
@@ -631,7 +636,7 @@ const frondTex = () => paint('frond', (g, r, w, h) => {
     const len = h * 0.47 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (0.85 + 0.25 * r());
     for (const side of [-1, 1]) {
       const tip = [x + len * 0.55, mid + side * len];
-      g.fillStyle = shade('#3f7a3a', (r() - 0.5) * 0.12 + (side > 0 ? -0.06 : 0.04));
+      g.fillStyle = shade('#3c8c38', (r() - 0.5) * 0.12 + (side > 0 ? -0.06 : 0.04));
       g.strokeStyle = '#1d2b16';
       g.lineWidth = 2;
       g.beginPath();
@@ -747,7 +752,7 @@ const caneTex = () => paint('cane', (g, r, w, h) => {
   for (let i = 0; i < 34; i++) {
     const x0 = w * (0.42 + 0.16 * r()), y0 = h * (0.1 + 0.55 * r());
     const side = i % 2 ? -1 : 1, len = w * (0.24 + 0.16 * r()), droop = h * (0.04 + 0.2 * r());
-    g.fillStyle = shade('#5a943f', (r() - 0.5) * 0.3 + (y0 / h - 0.35) * -0.25);
+    g.fillStyle = shade('#4f9f3a', (r() - 0.5) * 0.3 + (y0 / h - 0.35) * -0.25);
     g.strokeStyle = '#1d2b16';
     g.lineWidth = 2.5;
     g.beginPath();

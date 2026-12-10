@@ -99,10 +99,37 @@ export const Exit: React.FC<{kind: Kind; end: number; id: string; children: Reac
   );
 };
 
-/** The film's grade over every shot: a touch more contrast and colour, and a lens vignette. */
+// The grade follows the story: [saturation, contrast, brightness, tint, tint strength]. Warm and gold for hope and
+// childhood, vivid for Dapitan, cold and drained for the executions, the arrest and the trial, neutral for today.
+type Mood = [number, number, number, string?, number?];
+const WARM = '#ffad5c', GOLD = '#ffc46b', COLD = '#3f6a9e';
+const NEUTRAL: Mood = [1.06, 1.1, 1];
+const MOOD: Record<string, Mood> = {
+  O: [1.12, 1.1, 1.02, WARM, 0.14], O4: [0.8, 1.16, 0.95, COLD, 0.22],
+  A1: [1.12, 1.1, 1.02, GOLD, 0.16], 'A1-4': [0.78, 1.16, 0.94, COLD, 0.22], 'A1-5': [0.92, 1.12, 0.98, COLD, 0.1], 'A1-6': [1.02, 1.1, 1, WARM, 0.1],
+  A2: [1.1, 1.1, 1.02, WARM, 0.12], 'A2-5': [0.9, 1.14, 0.97, COLD, 0.1],
+  A3: [0.98, 1.15, 0.98, COLD, 0.08],
+  A4: [1.0, 1.12, 1], 'A4-3': [1.12, 1.1, 1.03, GOLD, 0.08], 'A4-4': [1.14, 1.1, 1.03, GOLD, 0.08], 'A4-5': [1.12, 1.1, 1.02, GOLD, 0.06],
+  'A4-6': [0.78, 1.18, 0.94, COLD, 0.2], 'A4-8': [0.7, 1.15, 0.95, COLD, 0.15],
+  A5: [1.04, 1.1, 1], 'A5-7': [1.06, 1.1, 1.02, WARM, 0.1], 'A5-8': [1.06, 1.1, 1.02, WARM, 0.1],
+};
+const moodOf = (id: string): Mood => (id === 'O0' || id.endsWith('-0') ? NEUTRAL : MOOD[id] ?? MOOD[id.startsWith('O') ? 'O' : id.split('-')[0]] ?? NEUTRAL);
+
+/** One shot's grade: saturation, contrast and brightness, and a soft-light colour wash for its mood. */
+export const Tone: React.FC<{id: string; children: React.ReactNode}> = ({id, children}) => {
+  const [sat, con, bri, tint, amt = 0] = moodOf(id);
+  return (
+    <AbsoluteFill style={{filter: `saturate(${sat}) contrast(${con}) brightness(${bri})`}}>
+      {children}
+      {tint && <AbsoluteFill style={{backgroundColor: tint, mixBlendMode: 'soft-light', opacity: amt, pointerEvents: 'none'}} />}
+    </AbsoluteFill>
+  );
+};
+
+/** The lens vignette over the whole film; each shot carries its own grade (Tone). */
 export const Look: React.FC<{children: React.ReactNode}> = ({children}) => (
   <AbsoluteFill style={{backgroundColor: '#000'}}>
-    <AbsoluteFill style={{filter: 'contrast(1.12) saturate(1.08)'}}>{children}</AbsoluteFill>
+    <AbsoluteFill>{children}</AbsoluteFill>
     <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 78% 82% at 50% 48%, rgba(0,0,0,0) 52%, rgba(8,5,2,0.28) 78%, rgba(4,2,0,0.62) 100%)'}} />
   </AbsoluteFill>
 );

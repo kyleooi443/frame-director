@@ -87,7 +87,7 @@ export const SteamerScene: React.FC = () => {
         <hemisphereLight args={['#d4e3ee', '#8c7355', 0.9]} />
         <Sun pos={[-6, 9, 11]} color="#ffd6a6" intensity={2.6} size={10} />
         <Set g={A['props/steamer.glb']} ink={2} skin={skin} hide={STEAMER_HIDE} />
-        <Sea y={-0.85} z={-125} size={[520, 250]} color="#3f7c93" amp={0.8} />
+        <Sea y={-0.85} z={-125} size={[520, 250]} color="#2a78b0" shallow="#3a9fb4" amp={0.8} />
         <Smoke at={[-1, 6.5, -2.6]} wind={[0.9, 0, -0.35]} rise={0.8} size={1.5} n={16} life={6} color="#d6d0c6" opacity={0.7} />
         <Birds from={[-26, 12, -30]} vel={[2.4, 0.15, 0.3]} n={6} size={0.7} color="#3a3a42" />
         <Puppet cam={cam} at={at} who={YoungRizal} view={climbing ? 'back' : 'side'} flip={!climbing} pose={pose} turn={turn} />
@@ -230,7 +230,7 @@ export const BerlinScene: React.FC = () => {
 };
 
 const dapitanSkin = (): Skin => [
-  ['ground', matte('#ffffff', ground('#86a057', 500)), 3],
+  ['ground', matte('#ffffff', ground('#6dad45', 500)), 3],
   ['sand', matte('#ffffff', ground('#dcc79c')), 2],
   ['hut_walls', matte('#ffffff', weave('#c2a36c', '#a98b58')), 0.7],
   ['hut_roof', matte('#ffffff', thatch('#8f6d3f')), 1.4],
@@ -270,7 +270,7 @@ export const DapitanScene: React.FC = () => {
         <hemisphereLight args={['#b9dcf3', '#8e7d55', 0.8]} />
         <Sun pos={[5, 9, 7]} color="#fff1d8" intensity={2.6} size={7} />
         <group scale={DAPITAN}><Set g={A['props/dapitan.glb']} ink={2} skin={skin} hide={DAPITAN_HIDE} /></group>
-        <Sea y={0.02} z={-121.3} size={[600, 220]} color="#2f8aa3" amp={0.45} facet={1.2} />
+        <Sea y={0.02} z={-121.3} size={[600, 220]} color="#1d7cc2" shallow="#3fc6c6" amp={0.45} facet={1.2} />
         <Block at={[0, 0.01, -11.4]} size={[600, 0.04, 0.5]} mat={matte('#f4f1e8')} line={0} cast={false} />
         {PALMS.map(([x, z, h, lean, seed]) => <Palm key={seed} at={[x, 0, z]} h={h} lean={lean} seed={seed} dir={seed * 1.3} />)}
         <Birds from={[-30, 9, -40]} vel={[2.0, 0.1, 0.2]} n={5} size={0.6} />

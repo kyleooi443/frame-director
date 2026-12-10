@@ -9,6 +9,7 @@ import {BokehPass} from 'three/examples/jsm/postprocessing/BokehPass.js';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {INK} from '../characters/ink';
@@ -186,6 +187,20 @@ const Post: React.FC<Lens> = ({focus, aperture = 0.0012, maxblur = 0.006, bloom 
     composer.addPass(bokeh);
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.5, threshold));
     composer.addPass(new OutputPass());
+    // Vibrance in display space: saturation grows most where colour is weakest, so grass and sea come alive
+    // while whites, greys and skin-white faces stay put.
+    composer.addPass(new ShaderPass({
+      uniforms: {tDiffuse: {value: null}, amount: {value: 0.35}},
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float amount; varying vec2 vUv;
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+  float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+  c.rgb = mix(vec3(l), c.rgb, 1.0 + amount * (1.0 - sat) * smoothstep(0.02, 0.12, sat));
+  gl_FragColor = c;
+}`,
+    }));
     return {composer, bokeh};
   }, [gl, scene, camera, width, height]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => fx.composer.dispose(), [fx]);

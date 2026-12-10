@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Freeze, Sequence, staticFile} from 'remotion';
 import timing from './data/timing.json';
 import {Missing, SHOTS} from './shots';
-import {Enter, Exit, INTO, LEN, Look} from './transitions';
+import {Enter, Exit, INTO, LEN, Look, Tone} from './transitions';
 import {Grade} from './ui';
 
 export const TOTAL = timing.reduce((n, s) => n + s.frames, 0);
@@ -25,7 +25,7 @@ export const Video: React.FC = () => (
             <Exit kind={out} end={s.frames} id={s.id}>
               <Enter kind={into} id={s.id}>
                 <Freeze frame={s.frames - 1} active={(f) => f >= s.frames}>
-                  <Sequence durationInFrames={s.frames}>{Shot ? <Shot /> : <Missing id={s.id} />}</Sequence>
+                  <Sequence durationInFrames={s.frames}><Tone id={s.id}>{Shot ? <Shot /> : <Missing id={s.id} />}</Tone></Sequence>
                 </Freeze>
               </Enter>
             </Exit>
@@ -43,5 +43,5 @@ export const Video: React.FC = () => (
 /** One shot on its own, for test stills: --props='{"id":"A1-3"}'. */
 export const ShotPreview: React.FC<{id: string}> = ({id}) => {
   const Shot = SHOTS[id];
-  return <Look>{Shot ? <Shot /> : <Missing id={id} />}</Look>;
+  return <Look><Tone id={id}>{Shot ? <Shot /> : <Missing id={id} />}</Tone></Look>;
 };

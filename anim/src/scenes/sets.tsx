@@ -172,7 +172,7 @@ export const CorridorScene: React.FC = () => {
         {Array.from({length: 9}, (_, i) => <Block key={i} at={[-8 + i * 2, 3.1, 1.2]} size={[0.18, 0.22, 6.6]} mat={matte('#4a311e')} line={1.5} />)}
         <Block at={[0, 0.06, -1.6]} size={[16, 0.12, 0.3]} mat={matte('#ffffff', stone('#b7ad98', 2))} tile={1} line={1.5} />
         {/* the courtyard in the sun */}
-        <Block at={[0, -0.06, -11]} size={[40, 0.1, 18]} mat={matte('#ffffff', ground('#7d9a52', 400))} tile={3} line={0} cast={false} />
+        <Block at={[0, -0.06, -11]} size={[40, 0.1, 18]} mat={matte('#ffffff', ground('#6aa847', 400))} tile={3} line={0} cast={false} />
         <Block at={[0, -0.04, -8]} size={[1.6, 0.1, 12]} mat={matte('#ffffff', stone('#c4b8a0', 6))} tile={1.6} line={0} cast={false} />
         <Solid at={[0, 0, -9]} geo={lathe([[1.1, 0], [1.15, 0.35], [1.0, 0.4], [0.18, 0.4], [0.16, 0.9], [0.45, 1.0], [0.4, 1.1], [0.08, 1.1], [0.06, 1.5], [0.12, 1.55], [0, 1.6]], 28)} mat={matte('#ffffff', stone('#cfc4ae', 3))} line={2} />
         <Palm at={[-4.5, 0, -8]} h={6} lean={0.7} seed={61} />
@@ -621,8 +621,8 @@ export const TalisayScene: React.FC = () => {
         <Ridge z={-220} h={18} color="#7f90ae" haze="#e7d6bd" seed={41} peaks={0.7} />
         <hemisphereLight args={['#ffe8c4', '#6a5a3a', 0.75]} />
         <Sun pos={[7, 6, -5]} color="#ffe0b0" intensity={2.6} size={12} />
-        <Sea y={-0.4} z={-120} size={[600, 200]} color="#3f88a0" amp={0.35} facet={1.2} />
-        <Block at={[0, -0.05, -6]} size={[120, 0.1, 30]} mat={matte('#ffffff', ground('#8a9a4e', 400))} tile={3} line={0} cast={false} />
+        <Sea y={-0.4} z={-120} size={[600, 200]} color="#1f82c4" shallow="#44c4c6" amp={0.35} facet={1.2} />
+        <Block at={[0, -0.05, -6]} size={[120, 0.1, 30]} mat={matte('#ffffff', ground('#649f3f', 400))} tile={3} line={0} cast={false} />
         <Block at={[-0.3, -0.03, -2]} size={[1.1, 0.04, 16]} mat={matte('#ffffff', ground('#b59a6c'))} tile={1.5} line={0} cast={false} />
         <Cane x={[0.8, 9]} z={[-9, -1]} h={1.1} gap={0.7} seed={7} />
         <Cane x={[-12, -2.5]} z={[-14, -8]} h={1.0} gap={0.7} seed={8} />
@@ -660,7 +660,7 @@ export const BeachScene: React.FC = () => {
         <Sun pos={[6, 3.5, -12]} color="#ffc98a" intensity={2.6} size={8} />
         <directionalLight position={[-3, 4, 6]} color="#a8b8e0" intensity={0.5} />
         <Block at={[0, -0.05, -2]} size={[200, 0.1, 14]} mat={matte('#ffffff', ground('#dcc597'))} tile={2} line={0} cast={false} />
-        <Sea y={0.0} z={-128} size={[600, 240]} color="#3f88a0" amp={0.4} facet={1.2} />
+        <Sea y={0.0} z={-128} size={[600, 240]} color="#1f80c0" shallow="#46c8c4" amp={0.4} facet={1.2} />
         <Block at={[0, 0.01, -9.05]} size={[200, 0.04, 0.4]} mat={matte('#f6f2e8')} line={0} cast={false} />
         {/* a nipa hut on stilts at the left */}
         <NipaHut at={[-4.2, 0, -2.6]} rot={0.5} />
@@ -809,7 +809,7 @@ export const CalambaScene: React.FC = () => {
   const cam = mix3([0.9, 1.35, 5.6], [-0.3, 3.4, 7.4], k);
   const look = mix3([-1.2, 1.9, -12], [-1.2, 2.4, -14], k);
   const field = useMemo(() => ({
-    soil: matte('#ffffff', ground('#7d7445', 300)),
+    soil: matte('#ffffff', ground('#6f8f3c', 300)),
     road: matte('#ffffff', ground('#b39a6c')),
   }), []);
   return (
