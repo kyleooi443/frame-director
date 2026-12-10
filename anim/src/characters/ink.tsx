@@ -24,8 +24,8 @@ export const wobble = (d: string, phase = 0) => {
     for (let i = 1; i <= n; i++) out.push(`L${bend(x + ((x1 - x) * i) / n, y + ((y1 - y) * i) / n)}`);
     [x, y] = [x1, y1];
   };
-  for (const [, cmd, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
-    const v = (args.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  for (const [, cmd, args] of d.matchAll(/([a-df-zA-DF-Z])([^a-df-zA-DF-Z]*)/g)) {
+    const v = (args.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/g) ?? []).map(Number);
     if (cmd === 'M') {
       [x, y] = [x0, y0] = [v[0], v[1]];
       out.push(`M${bend(x, y)}`);
