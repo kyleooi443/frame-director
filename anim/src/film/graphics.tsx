@@ -3,7 +3,7 @@ import {Figure} from '../characters/Figure';
 import {INK, Line, Part} from '../characters/ink';
 import {blinks, idle} from '../characters/motions';
 import {Rizal} from '../characters/Rizal';
-import {Doc, HAND, Illustration, pick, ramp, RED, Scribble, SHEET, Stage, Stamp, Text, TITLE, TYPED, useShot, Written} from './parts';
+import {Doc, HAND, Illustration, Pic, pick, ramp, RED, Scribble, SHEET, Stage, Stamp, Text, TITLE, TYPED, useShot, Written} from './parts';
 
 // Drawn graphics for the opening and Acts I to IV. The shot ids match docs/pilot/shotlist.md.
 
@@ -182,8 +182,10 @@ export const CafeTable: React.FC = () => {
   return (
     <Stage on="dark" zoom={[1.12, 1]}>
       <ellipse cx={960} cy={560} rx={780} ry={560} fill="#120806" />
-      <ellipse cx={960} cy={540} rx={760} ry={540} fill="#7d4f30" stroke={INK} strokeWidth={14} />
-      <ellipse cx={960} cy={540} rx={700} ry={490} fill="none" stroke="#5b361f" strokeWidth={8} />
+      <ellipse cx={960} cy={560} rx={762} ry={548} fill="#4a2a1a" stroke={INK} strokeWidth={14} />
+      <clipPath id="round"><ellipse cx={960} cy={540} rx={760} ry={540} /></clipPath><g clipPath="url(#round)"><Pic file="wood.jpg" x={-120} y={-70} w={2160} h={1220} aged={false} /><radialGradient id="pool" cx="0.5" cy="0.42" r="0.62"><stop offset="0" stopColor="#ffcf82" stopOpacity="0.5" /><stop offset="0.5" stopColor="#8a4a20" stopOpacity="0.12" /><stop offset="1" stopColor="#12060a" stopOpacity="0.75" /></radialGradient><rect width={1920} height={1080} fill="url(#pool)" /></g>
+      <ellipse cx={960} cy={540} rx={760} ry={540} fill="none" stroke={INK} strokeWidth={14} /><ellipse cx={960} cy={540} rx={716} ry={502} fill="none" stroke="#2e170d" strokeWidth={7} opacity={0.7} /><ellipse cx={960} cy={545} rx={716} ry={502} fill="none" stroke="#d9a066" strokeWidth={4} opacity={0.5} />
+      {[[690, 700, 15], [1270, 250, -22], [1330, 620, 40]].map(([x, y, a]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}><rect x={-46} y={-68} width={100} height={144} rx={10} fill="#12060a" opacity={0.3} /><rect x={-52} y={-76} width={104} height={152} rx={10} fill="#7a2a2e" stroke={INK} strokeWidth={6} /><path d="M-38 -62 H38 V62 H-38 Z M-38 -62 L38 62 M38 -62 L-38 62" fill="none" stroke="#e0b878" strokeWidth={4} /></g>)}
       <Glass x={600} y={330} level={0.9} /><Glass x={1390} y={420} level={0.6} /><Glass x={1130} y={800} level={0.8} />
       {[0, 1, 2, 3].map((i) => <Card key={i} id={`c${i}`} x={830 + i * 58} y={520 + 8 * Math.abs(i - 1.5)} turn={-18 + i * 12} />)}
       {Array.from({length: 14}, (_, i) => (
@@ -229,11 +231,8 @@ export const Petitions: React.FC = () => {
 const NoliCover: React.FC<{id: string; x: number; y: number; scale?: number}> = ({id, x, y, scale = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <Part id={id} d="M-150 -215 H150 V215 H-150 Z" fill="#8b6f47" light="#c9aa74" ink={8}>
-      <Line d="M-126 -190 H126 V190 H-126 Z" w={4} />
+      <Pic file="noli_cover.jpg" x={-150} y={-215} w={300} h={430} />
     </Part>
-    <Text y={-80} size={50} weight={700}>Noli me</Text>
-    <Text y={-24} size={50} weight={700}>tángere</Text>
-    <Text y={120} size={30}>J. Rizal</Text>
   </g>
 );
 
@@ -275,7 +274,8 @@ export const Lamp: React.FC = () => {
   return (
     <Stage on="dark" zoom={[1, 1.16]} focus={[960, 480]}>
       <defs><radialGradient id="glow"><stop offset="0" stopColor="#ffcf73" stopOpacity="0.75" /><stop offset="0.4" stopColor="#e08a35" stopOpacity="0.3" /><stop offset="1" stopColor="#e08a35" stopOpacity="0" /></radialGradient></defs>
-      <rect x={-100} y={850} width={2120} height={400} fill="#3a2216" stroke={INK} strokeWidth={10} />
+      <clipPath id="ledge"><rect x={-100} y={850} width={2120} height={400} /></clipPath><g clipPath="url(#ledge)"><Pic file="wood.jpg" x={-120} y={560} w={2160} h={1220} aged={false} /><rect x={-100} y={850} width={2120} height={400} fill="#12060a" opacity={0.5} /></g><Line d="M-100 850 H2020" w={12} />
+      <ellipse cx={960} cy={876} rx={240} ry={26} fill="#12060a" opacity={0.55} />
       <circle cx={960} cy={420} r={820 * flicker * (0.25 + 0.75 * life)} fill="url(#glow)" opacity={life} />
       <Part id="foot" d="M800 870 C800 820 880 800 900 750 H1020 C1040 800 1120 820 1120 870 Z" fill="#a67c33" light="#e6c06a" />
       <Part id="tank" d="M810 690 C790 600 870 560 960 560 C1050 560 1130 600 1110 690 C1096 746 1030 760 960 760 C890 760 824 746 810 690 Z" fill="#b98d3d" light="#f0cf7d">

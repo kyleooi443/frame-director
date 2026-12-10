@@ -4,6 +4,7 @@ import {DepthTest} from './DepthTest';
 import {DrawnSheet} from './DrawnSheet';
 import {Board, BoardPage, Film, FILM_FRAMES, FilmSheet} from './film/Film';
 import {PoseSheet} from './PoseSheet';
+import {Paper, Wood} from './Textures';
 
 // Every composition is laid out at 1920x1080 and 30 fps. The config renders it at twice that size, 4K.
 // FilmSheet and Board are stills, but they are as long as the film: a shot cannot be longer than its composition.
@@ -16,6 +17,8 @@ export const Root: React.FC = () => (
     <Composition id="DepthTest" component={DepthTest} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="DrawnSheet" component={DrawnSheet} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{name: 'rizal'}} />
     <Composition id="CastSheet" component={CastSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="Wood" component={Wood} durationInFrames={1} fps={30} width={2160} height={1220} />
+    <Composition id="Paper" component={Paper} durationInFrames={1} fps={30} width={2160} height={1220} />
     <Composition id="PoseSheet" component={PoseSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );

@@ -1,5 +1,5 @@
 import {INK, Line, Part} from '../characters/ink';
-import {RED, Text, TYPED} from './parts';
+import {pick, Pic, RED, Text, TYPED} from './parts';
 
 // Hand-drawn maps. The coastlines are simplified from longitude and latitude points, so every map says "Simplified map".
 
@@ -16,12 +16,31 @@ const coast = (pr: Projection, points: P[]) => {
 const SEA = '#a9c0b6';
 const LAND = '#e3d0a0';
 
-const MapSheet: React.FC<{sea: string; children: React.ReactNode}> = ({sea, children}) => (
+/** A compass rose. North is up on every map here. */
+const Compass: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={104} fill="none" stroke={INK} strokeWidth={4} opacity={0.6} /><circle r={92} fill="none" stroke={INK} strokeWidth={2} opacity={0.6} />
+    {[45, 135, 225, 315].map((a) => <path key={a} transform={`rotate(${a})`} d="M0 -84 L14 -16 H-14 Z" fill="#b79a5e" stroke={INK} strokeWidth={4} />)}
+    {[0, 90, 180, 270].map((a) => <g key={a} transform={`rotate(${a})`}><path d="M0 -128 L22 -22 L0 0 Z" fill={a ? '#f5e8c4' : RED} stroke={INK} strokeWidth={5} /><path d="M0 -128 L-22 -22 L0 0 Z" fill={a ? '#5a4632' : '#7a1d18'} stroke={INK} strokeWidth={5} /></g>)}
+    <Text y={-146} size={50} weight={700}>N</Text>
+  </g>
+);
+
+const MapSheet: React.FC<{sea: string; compass?: P; wet?: boolean; children: React.ReactNode}> = ({sea, compass = [-1230, 640], wet = true, children}) => (
   <>
+    {[[40, 52, 0.18], [24, 32, 0.22]].map(([dx, dy, o]) => <rect key={dx} x={-1480 + dx} y={-930 + dy} width={2960} height={1860} rx={20} fill="#12060a" opacity={o} />)}
     <Part id="sheet" d="M-1480 -930 H1480 V930 H-1480 Z" fill="#efe3c4" ink={10} shade={0.1} />
     <rect x={-1420} y={-870} width={2840} height={1740} fill={sea} stroke={INK} strokeWidth={7} />
     <clipPath id="mapframe"><rect x={-1420} y={-870} width={2840} height={1740} /></clipPath>
-    <g clipPath="url(#mapframe)">{children}</g>
+    <g clipPath="url(#mapframe)">
+      {Array.from({length: 9}, (_, i) => <path key={i} d={`M${-1420 + i * 355} -870 V870 M-1420 ${-870 + i * 290} H1420`} stroke={INK} strokeWidth={2.5} opacity={0.16} />)}
+      {wet ? Array.from({length: 60}, (_, i) => <path key={i} d={`M${-1400 + 2800 * pick(i)} ${-850 + 1700 * pick(i + 80)} q14 -16 28 0 t28 0 t28 0`} fill="none" stroke="#4f7672" strokeWidth={5} strokeLinecap="round" opacity={0.5} />) : null}
+      {children}
+    </g>
+    <Compass x={compass[0]} y={compass[1]} />
+    <Pic file="paper.jpg" x={-1480} y={-930} w={2960} h={1860} aged={false} blend="multiply" opacity={0.85} />
+    <path d="M-740 -930 V930 M0 -930 V930 M740 -930 V930 M-1480 0 H1480" stroke="#5a3a1c" strokeWidth={5} opacity={0.14} /><path d="M-734 -930 V930 M6 -930 V930 M746 -930 V930 M-1480 6 H1480" stroke="#fff6dc" strokeWidth={5} opacity={0.22} />
+    <path d={`M-1446 -896 H1446 V896 H-1446 Z`} fill="none" stroke={INK} strokeWidth={22} strokeDasharray="120 120" opacity={0.75} />
     <rect x={-1420} y={-870} width={2840} height={1740} fill="none" stroke={INK} strokeWidth={9} />
     <Text x={1390} y={845} size={44} anchor="end" font={TYPED}>Simplified map</Text>
   </>
@@ -29,7 +48,7 @@ const MapSheet: React.FC<{sea: string; children: React.ReactNode}> = ({sea, chil
 
 const Place: React.FC<{pr: Projection; at: P; name: string; dx?: number; dy?: number; anchor?: 'start' | 'middle' | 'end'; size?: number}> = ({pr, at, name, dx = 28, dy = -18, anchor = 'start', size = 66}) => {
   const [x, y] = project(pr, at);
-  return <><circle cx={x} cy={y} r={15} fill={RED} stroke={INK} strokeWidth={6} /><Text x={x + dx} y={y + dy} size={size} anchor={anchor} weight={700}>{name}</Text></>;
+  return <><circle cx={x} cy={y} r={15} fill={RED} stroke={INK} strokeWidth={6} /><g stroke="#f5e8c4" strokeWidth={15} strokeLinejoin="round" style={{paintOrder: 'stroke'}}><Text x={x + dx} y={y + dy} size={size} anchor={anchor} weight={700}>{name}</Text></g></>;
 };
 
 // Laguna ---------------------------------------------------------------------------------------------------------
@@ -46,7 +65,9 @@ const LAKE: P[] = [
 ];
 
 export const LagunaMap: React.FC<{estate?: boolean}> = ({estate}) => (
-  <MapSheet sea={LAND}>
+  <MapSheet sea={LAND} wet={false}>
+    {Array.from({length: 70}, (_, i) => { const [x, y] = [-1390 + 2780 * pick(i + 5), -840 + 1680 * pick(i + 60)]; return <path key={i} d={`M${x} ${y} l-9 -24 M${x + 6} ${y} l2 -30 M${x + 12} ${y} l10 -22`} stroke="#8a9150" strokeWidth={5} strokeLinecap="round" opacity={0.6} />; })}
+    <path d={coast(LAGUNA, LAKE)} fill="none" stroke="#c9d6b8" strokeWidth={64} strokeLinejoin="round" opacity={0.7} />
     <Part id="lake" d={coast(LAGUNA, LAKE)} fill={SEA} light="#d3e2da" ink={9} shade={0.15} />
     {estate ? <path d={coast(LAGUNA, [[121.1, 14.23], [121.16, 14.235], [121.2, 14.195], [121.19, 14.14], [121.12, 14.13], [121.08, 14.17]])} fill="rgba(161,42,34,0.16)" stroke={RED} strokeWidth={13} strokeDasharray="44 28" strokeLinejoin="round" /> : null}
     <Text x={-110} y={190} size={78} color="#3c5a54" weight={700}>Laguna de Bay</Text>
@@ -88,12 +109,18 @@ const VISAYAS: P[][] = [
 ];
 
 const Lands: React.FC<{pr: Projection; lands: P[][]; ink?: number}> = ({pr, lands, ink = 6}) => (
-  <>{lands.map((l, i) => <Part key={i} id={`land${i}`} d={coast(pr, l)} fill={LAND} light="#f5e8c4" ink={ink} shade={0.12} />)}</>
+  <>
+    {/* Shallow water around the coast. */}
+    {[90, 46].map((w) => lands.map((l, i) => <path key={`${w}${i}`} d={coast(pr, l)} fill="none" stroke="#d5e2cf" strokeWidth={w} strokeLinejoin="round" opacity={0.4} />))}
+    {lands.map((l, i) => <Part key={i} id={`land${i}`} d={coast(pr, l)} fill={LAND} light="#f5e8c4" ink={ink} shade={0.12} />)}
+  </>
 );
 
 export const WorldMap: React.FC<{places: {at: P; name: string; dx?: number; dy?: number; anchor?: 'start' | 'middle' | 'end'}[]}> = ({places}) => (
   <MapSheet sea={SEA}>
     <Lands pr={WORLD} lands={[...LANDS, LUZON, MINDANAO, ...VISAYAS]} />
+    {/* Small hills and dunes, only to show land. They are not real peaks. */}
+    {([[10, 22], [16, 17], [24, 22], [2, 24], [22, 12], [31, 8], [44, 24], [47, 20], [60, 33], [66, 38], [75, 38], [84, 34], [92, 33], [100, 36], [82, 47], [70, 50], [96, 50], [108, 44], [78, 22], [40, 48], [50, 55], [30, 56], [108, 28], [101, 26]] as P[]).map((q, i) => { const [x, y] = project(WORLD, q); return <path key={i} d={`M${x - 42} ${y} Q${x - 4} ${y - 62} ${x + 34} ${y} M${x + 10} ${y - 26} Q${x + 34} ${y - 48} ${x + 62} ${y}`} fill="none" stroke="#8d7444" strokeWidth={6} strokeLinecap="round" opacity={0.65} />; })}
     {places.map((p) => <Place key={p.name} pr={WORLD} {...p} />)}
   </MapSheet>
 );
@@ -107,7 +134,7 @@ export const ISLANDS: Projection = {lon: 122.6, lat: 12.1, k: 122};
 export const DAPITAN: P = [123.42, 8.68];
 export const TO_DAPITAN: P[] = [MANILA, [120.45, 14.3], [120.2, 13.5], [121.4, 12.1], [121.7, 10.3], [122.2, 9.1], [123, 8.9], DAPITAN];
 export const IslandsMap: React.FC = () => (
-  <MapSheet sea={SEA}>
+  <MapSheet sea={SEA} compass={[1180, -560]}>
     <Lands pr={ISLANDS} lands={[LUZON, MINDANAO, ...VISAYAS]} ink={8} />
     <Place pr={ISLANDS} at={MANILA} name="Manila" dx={34} dy={16} />
     <Place pr={ISLANDS} at={DAPITAN} name="Dapitan, Zamboanga del Norte" dx={36} dy={-24} />

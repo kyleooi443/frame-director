@@ -1,7 +1,12 @@
 import {AbsoluteFill, interpolate} from 'remotion';
+import {Figure} from '../characters/Figure';
+import {Book} from '../characters/held';
 import {INK, Line, Part} from '../characters/ink';
-import {BLUE, Doc, Illustration, pick, ramp, RED, Scribble, SHEET, Stage, Text, TITLE, TYPED, useShot} from './parts';
-import {Classroom} from './scenes2';
+import {blinks, idle} from '../characters/motions';
+import {Pupil, PupilGirl} from '../characters/People';
+import {Palm} from '../look/Scene';
+import {BLUE, Doc, Illustration, Pic, pick, ramp, RED, Scribble, SHEET, Stage, Text, TITLE, TYPED, useShot} from './parts';
+import {Classroom, SchoolIcon, ShopIcon} from './scenes2';
 
 // Act V: our own graphics. The phone feed shows no real app, account or post.
 
@@ -21,8 +26,9 @@ export const OldPapers: React.FC = () => {
                   <Doc id={`o${i}`} x={400 + i * 560} y={400} w={480} h={620} turn={-4 + i * 4}>
                     <Line d="M-200 -260 H200" w={6} />
                     <Scribble x={-200} y={-210} w={400} rows={i === 0 ? 12 : 6} gap={38} seed={i * 30} />
-                    {i === 1 ? <path d="M-170 150 C-100 60 -60 190 20 110 C70 70 120 130 170 60 L170 220 H-170 Z" fill="#9db7b0" stroke={INK} strokeWidth={5} /> : null}
-                    {i === 2 ? [0, 1, 2, 3].map((k) => <g key={k}><Line d={`M-200 ${50 + k * 58} H200`} w={3} /><Text x={170} y={40 + k * 58} size={36} font={TYPED} anchor="end">{120 + Math.floor(700 * pick(k + 5))}</Text></g>) : null}
+                    {i === 0 ? <g transform="translate(120 225)"><circle r={54} fill={RED} stroke={INK} strokeWidth={6} /><circle r={38} fill="none" stroke="#5e1512" strokeWidth={6} /><path d="M0 -24 V24 M-18 -8 H18" stroke="#5e1512" strokeWidth={9} /></g> : null}
+                    {i === 1 ? <g transform="translate(0 130)"><ShopIcon /><path d="M-150 -70 L150 110 M150 -70 L-150 110" stroke={INK} strokeWidth={24} /><path d="M-150 -70 L150 110 M150 -70 L-150 110" stroke="#8d8577" strokeWidth={11} strokeDasharray="18 8" /></g> : null}
+                    {i === 2 ? <g transform="translate(0 130)"><SchoolIcon /><path d="M-100 -10 l34 30 l-14 26 l30 34 M70 -16 l-20 40 l22 22" fill="none" stroke={INK} strokeWidth={6} /><path d="M-92 10 l54 34 M-92 44 l54 -34 M40 12 l52 34" stroke="#8a5d38" strokeWidth={11} /></g> : null}
                   </Doc>
                 </g>
               ) : null}
@@ -120,9 +126,9 @@ const Post: React.FC<{i: number; y: number; tag: number}> = ({i, y, tag}) => {
 
 const Phone: React.FC<{id: string; children?: React.ReactNode}> = ({id, children}) => (
   <>
-    <Part id={id} d="M-270 -470 C-300 -470 -310 -456 -310 -430 V430 C-310 456 -300 470 -270 470 H270 C300 470 310 456 310 430 V-430 C310 -456 300 -470 270 -470 Z" fill="#1d1613" light="#5c4a40" ink={10} />
+    <Part id={id} d="M-270 -470 C-300 -470 -310 -456 -310 -430 V430 C-310 456 -300 470 -270 470 H270 C300 470 310 456 310 430 V-430 C310 -456 300 -470 270 -470 Z" fill="#1d1613" light="#8a7767" ink={10} /><rect x={-314} y={-250} width={9} height={90} rx={4} fill="#5c4a40" /><rect x={-314} y={-140} width={9} height={90} rx={4} fill="#5c4a40" />
     <clipPath id={`${id}screen`}><rect x={-284} y={-440} width={568} height={880} rx={16} /></clipPath>
-    <g clipPath={`url(#${id}screen)`}><rect x={-284} y={-440} width={568} height={880} fill="#e9dfcd" />{children}</g>
+    <g clipPath={`url(#${id}screen)`}><rect x={-284} y={-440} width={568} height={880} fill="#e9dfcd" />{children}<path d="M-284 440 L120 -440 H230 L-174 440 Z" fill="#ffffff" opacity={0.09} /></g>
   </>
 );
 
@@ -134,6 +140,8 @@ export const HoaxFeed: React.FC = () => {
   return (
     <>
       <Stage on="dark" zoom={[1, 1.05]}>
+        <radialGradient id="screenlight"><stop offset="0" stopColor="#cfe3ff" stopOpacity="0.5" /><stop offset="0.5" stopColor="#8fb0e0" stopOpacity="0.16" /><stop offset="1" stopColor="#8fb0e0" stopOpacity="0" /></radialGradient><ellipse cx={960} cy={500} rx={900} ry={780} fill="url(#screenlight)" />
+        <rect x={670} y={40} width={630} height={940} rx={46} fill="#000" opacity={0.45} />
         <g transform="translate(960 480)">
           <Phone id="phone">
             {[-1, 0, 1, 2, 3].map((i) => <Post key={i} i={i + 3} y={-165 + (i - scroll) * 370} tag={i >= 0 && i < 3 ? ramp(t, i * step + 0.7, i * step + 0.9) : 0} />)}
@@ -181,21 +189,25 @@ const Split: React.FC<{left: number; right: number}> = ({left, right}) => {
     <Stage zoom={[1, 1.02]}>
       <g opacity={left}>
         <Text x={490} y={130} size={56} weight={700}>Then: schooling kept limited</Text>
+        <ellipse cx={490} cy={858} rx={450} ry={72} fill="#8d8a4a" opacity={0.55} />
+        <g transform="translate(120 810) scale(0.78)"><Palm x={0} h={560} /></g><g transform="translate(700 800) scale(0.5)"><Palm x={0} h={830} /></g>
         <Part id="school" d="M190 430 H790 V800 H190 Z" fill="#c9b183" light="#ead9b4" />
-        <Part id="roof" d="M140 440 L490 220 L840 440 Z" fill="#8c4a38" light="#c07a62" />
+        {Array.from({length: 24}, (_, i) => <path key={i} d={`M${204 + (i % 6) * 100 + (Math.floor(i / 6) % 2) * 44} ${470 + Math.floor(i / 6) * 84} h44`} stroke="#8d7444" strokeWidth={6} opacity={0.6} />)}
+        <Part id="roof" d="M140 440 L490 220 L840 440 Z" fill="#8c4a38" light="#c07a62">{Array.from({length: 5}, (_, i) => <path key={i} d={`M120 ${270 + i * 40} H860`} stroke="#5c2a20" strokeWidth={6} opacity={0.6} />)}</Part><Part id="bell" d="M454 226 V150 H526 V226 Z" fill="#c9b183" light="#ead9b4" ink={8} /><path d="M472 206 C472 170 508 170 508 206 Z" fill="#d9b457" stroke={INK} strokeWidth={6} />
         <Part id="door" d="M410 800 V600 C410 540 570 540 570 600 V800 Z" fill="#5b3a24" light="#8f6440" />
         {[250, 640].map((x) => <Part key={x} id={`win${x}`} d={`M${x} 520 h90 v130 h-90 Z`} fill="#38302c" ink={8}><Line d={`M${x + 45} 520 v130`} w={6} /></Part>)}
         <path d="M400 640 L580 730 M580 640 L400 730" stroke={INK} strokeWidth={30} /><path d="M400 640 L580 730 M580 640 L400 730" stroke="#8d8577" strokeWidth={14} strokeDasharray="20 9" />
         <Part id="lock" d="M450 670 H530 V746 H450 Z" fill="#c9a653" light="#f0d891" ink={8} />
-        {[130, 220, 760, 850].map((x, i) => <g key={x} transform={`translate(${x} ${850 + 8 * (i % 2)})`}><circle cy={-74} r={34} fill="#33251f" /><path d="M-40 40 C-40 -30 40 -30 40 40 Z" fill="#33251f" /></g>)}
+        {[190, 330, 660, 800].map((x, i) => <g key={x} transform={`translate(${x} ${640 + 10 * (i % 2)}) scale(0.31)`}><Figure who={i % 2 ? PupilGirl : Pupil} view="back" pose={idle(t, i / 4)} /></g>)}
       </g>
       <Line d="M960 60 V900" w={10} />
       {right ? (
         <g opacity={ramp(t, 0.2, 0.9)}>
           <Text x={1440} y={130} size={56} weight={700}>Now: outrage ranked first</Text>
+          <path d="M1100 180 H1800 C1830 180 1840 196 1840 220 V870 C1840 896 1830 910 1800 910 H1100 C1070 910 1060 896 1060 870 V220 C1060 196 1070 180 1100 180 Z" transform="translate(16 20)" fill="#12060a" opacity={0.3} /><path d="M1100 180 H1800 C1830 180 1840 196 1840 220 V870 C1840 896 1830 910 1800 910 H1100 C1070 910 1060 896 1060 870 V220 C1060 196 1070 180 1100 180 Z" fill="#1d1613" stroke={INK} strokeWidth={9} /><rect x={1082} y={202} width={716} height={686} rx={14} fill="#d9cfbd" />
           {/* The sourced post starts on top and sinks to the bottom. */}
           {[['Sourced report', BLUE, swap * 2], ['OUTRAGE!', RED, swap * -1], ['SHOCKING “truth”!', RED, swap * -1]].map(([label, color, shift], i) => (
-            <g key={label as string} transform={`translate(1440 ${290 + (i + (shift as number)) * 200})`}>
+            <g key={label as string} transform={`translate(1440 ${330 + (i + (shift as number)) * 215})`}>
               <Part id={`r${i}`} d="M-340 -78 H340 V78 H-340 Z" fill="#fffaf0" ink={7} shade={0.1} />
               <Part id={`rc${i}`} d="M-340 -78 H-290 V78 H-340 Z" fill={color as string} ink={7} shade={0.2} />
               <Text x={-250} y={18} size={52} anchor="start" weight={700}>{label}</Text>
@@ -219,7 +231,9 @@ export const RankingSystem: React.FC = () => {
   const checks = ['Bias?', 'Accuracy?', 'Manipulation?'];
   return (
     <Stage on="dark" zoom={[1, 1.05]}>
-      <Line d="M60 500 H1860" w={26} color="#4a3a32" />
+      <radialGradient id="work"><stop offset="0" stopColor="#ffce86" stopOpacity="0.34" /><stop offset="1" stopColor="#ffce86" stopOpacity="0" /></radialGradient><ellipse cx={960} cy={440} rx={900} ry={620} fill="url(#work)" />
+      <path d="M840 300 V-40 M1080 300 V-40" stroke={INK} strokeWidth={74} /><path d="M840 300 V-40 M1080 300 V-40" stroke="#6b5a50" strokeWidth={54} /><path d="M826 300 V-40 M1066 300 V-40" stroke="#b59c86" strokeWidth={9} />{[840, 1080].map((x) => <rect key={x} x={x - 48} y={170} width={96} height={34} rx={6} fill="#8a7464" stroke={INK} strokeWidth={8} />)}
+      <Part id="belt" d="M-40 536 H1960 V600 H-40 Z" fill="#33272a" light="#6b5a5e" ink={9} />{Array.from({length: 17}, (_, i) => <g key={i} transform={`translate(${20 + i * 120} 568) rotate(${t * 120})`}><circle r={24} fill="#8a7464" stroke={INK} strokeWidth={7} /><path d="M-18 0 H18 M0 -18 V18" stroke={INK} strokeWidth={5} /></g>)}
       {[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const x = ((t * 190 + i * 290) % 2030) - 80;
         const out = x > 960;
@@ -231,6 +245,8 @@ export const RankingSystem: React.FC = () => {
         );
       })}
       <Part id="box" d="M710 290 H1210 V650 H710 Z" fill="#5c4a40" light="#9a8069" ink={12} />
+      {[[736, 316], [1184, 316], [736, 624], [1184, 624]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={10} fill="#c9a653" stroke={INK} strokeWidth={4} />)}
+      {[0, 1, 2].map((i) => <circle key={i} cx={900 + i * 60} cy={268} r={16} fill={Math.sin(t * 7 + i * 2) > 0 ? '#ff7a4a' : '#5e1512'} stroke={INK} strokeWidth={6} />)}
       <Part id="screen" d="M760 340 H1160 V520 H760 Z" fill="#17100e" ink={8} />
       <Text x={960} y={452} size={60} font={TYPED} color="#e8c877" weight={700}>RANKING</Text>
       {[830, 960, 1090].map((x, i) => (
@@ -256,8 +272,9 @@ export const GlassCase: React.FC = () => {
   return (
     <>
       <Stage on="dark" zoom={[1, 1.12]} focus={[960, 470]}>
-        <path d="M960 -60 L460 780 H1460 Z" fill="#ffe2a0" opacity={0.12 + 0.08 * open} />
-        <Part id="stand" d="M540 780 H1380 V1100 H540 Z" fill="#5b3a27" light="#9a6b48" ink={12} />
+        <linearGradient id="spot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe2a0" stopOpacity="0.6" /><stop offset="1" stopColor="#ffe2a0" stopOpacity="0.08" /></linearGradient><path d="M900 -60 L440 790 H1480 L1020 -60 Z" fill="url(#spot)" opacity={0.6 + 0.4 * open} />
+        <Part id="stand" d="M540 780 H1380 V1100 H540 Z" fill="#6e452d" light="#b07c50" ink={12}><path d="M580 850 H1340 V1100 H580 Z" fill="none" stroke="#3a2015" strokeWidth={10} /></Part><Part id="lip" d="M510 766 H1410 V812 H510 Z" fill="#8a5a38" light="#d09a68" ink={10} />
+        <ellipse cx={960} cy={770} rx={330} ry={16} fill="#12060a" opacity={0.4} />
         <Part id="cushion" d="M640 780 C640 730 700 716 760 716 H1160 C1220 716 1280 730 1280 780 Z" fill="#7c2f28" light="#b65a4e" />
         <g transform={`translate(${820 + 140 * open} 500)`}>
           {open > 0 ? (
@@ -268,8 +285,7 @@ export const GlassCase: React.FC = () => {
           ) : null}
           {open < 0.5 ? (
             <g transform={`scale(${1 - 2 * open} 1)`}>
-              <Part id="cover" d="M0 -196 H280 V200 H0 Z" fill="#8b6f47" light="#c9aa74" ink={9}><Line d="M22 -172 H258 V176 H22 Z" w={4} /></Part>
-              <Text x={140} y={-50} size={50} weight={700}>Noli me</Text><Text x={140} y={6} size={50} weight={700}>tángere</Text><Text x={140} y={120} size={30}>J. Rizal</Text>
+              <Part id="block" d="M8 -190 H294 V208 H8 Z" fill="#efe2c2" ink={7} /><Part id="cover" d="M0 -198 H280 V202 H0 Z" fill="#8b6f47" light="#c9aa74" ink={9}><Pic file="noli_cover.jpg" x={0} y={-198} w={280} h={400} /></Part>
             </g>
           ) : null}
         </g>
@@ -296,13 +312,14 @@ export const Closing: React.FC = () => {
           {words.map((w, i) => {
             const s = ramp(t, end * 0.5 + i * 0.9, end * 0.5 + i * 0.9 + 0.4);
             return (
-              <g key={w} transform={`translate(560 ${330 + i * 190})`}>
+              <g key={w} transform={`translate(220 ${330 + i * 190})`}>
                 <Part id={`box${i}`} d="M0 -80 H100 V20 H0 Z" fill={SHEET} ink={9} shade={0.1} />
                 <g strokeDasharray={200} strokeDashoffset={200 * (1 - s)}><Line d="M18 -36 L44 -4 L112 -104" w={18} color={RED} /></g>
                 <Text x={170} y={4} size={88} anchor="start">{w}</Text>
               </g>
             );
           })}
+          {([[Pupil, 1500, 340], [PupilGirl, 1240, 370]] as const).map(([who, x, y], i) => <g key={who.name} transform={`translate(${x} ${y}) scale(0.86)`}><Figure who={who} view="front" pose={{...idle(t, i / 2), armR: [-12, -78], holdR: {item: <Book />, hangs: true}, blink: blinks(t, 1.5 + i, 5 + i)}} /></g>)}
         </g>
       </Stage>
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', font: `700 104px ${TITLE}`, color: INK, opacity: ramp(t, end + 0.2, end + 1.2)}}>Verification is civic work.</AbsoluteFill>

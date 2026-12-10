@@ -1,5 +1,5 @@
-import {useId} from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useId, useState} from 'react';
+import {AbsoluteFill, cancelRender, continueRender, delayRender, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {IdPrefix, INK, InkDefs, Line, Part} from '../characters/ink';
 
 // Building blocks for the archival and graphic shots. Everything is laid out at 1920x1080.
@@ -35,6 +35,18 @@ const SURFACE = {
   dark: 'radial-gradient(ellipse at 50% 45%, #33221a, #120b09 75%)',
 };
 
+/** A picture file from media/props/ inside a drawing. The render waits until it is loaded. `aged` lays it on like old print. */
+export const Pic: React.FC<{file: string; x: number; y: number; w: number; h: number; aged?: boolean; opacity?: number; blend?: 'multiply' | 'normal'}> = ({file, x, y, w, h, aged = true, opacity = 1, blend = 'normal'}) => {
+  const [handle] = useState(() => delayRender(`Loading ${file}`));
+  return (
+    <image
+      href={staticFile(`props/${file}`)} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" opacity={opacity}
+      style={{filter: aged ? 'sepia(0.45) saturate(0.8) brightness(0.97)' : undefined, mixBlendMode: blend}}
+      onLoad={() => continueRender(handle)} onError={() => cancelRender(new Error(`Missing media/props/${file}. Run scripts/textures.sh for wood.jpg and paper.jpg.`))}
+    />
+  );
+};
+
 /** Full-frame drawing surface with a slow push toward `focus`. */
 export const Stage: React.FC<{on?: keyof typeof SURFACE; zoom?: [number, number]; focus?: [number, number]; children: React.ReactNode}> = ({
   on = 'paper', zoom = [1, 1.05], focus = [960, 540], children,
@@ -46,7 +58,11 @@ export const Stage: React.FC<{on?: keyof typeof SURFACE; zoom?: [number, number]
       <svg viewBox="0 0 1920 1080" width="100%" height="100%">
         <InkDefs />
         <IdPrefix.Provider value={useId()}>
-          <g transform={`translate(${focus[0]} ${focus[1]}) scale(${s}) translate(${-focus[0]} ${-focus[1]})`}>{children}</g>
+          <g transform={`translate(${focus[0]} ${focus[1]}) scale(${s}) translate(${-focus[0]} ${-focus[1]})`}>
+            <Pic file={on === 'paper' ? 'paper.jpg' : 'wood.jpg'} x={-120} y={-70} w={2160} h={1220} aged={false} blend={on === 'paper' ? 'multiply' : 'normal'} opacity={on === 'dark' ? 0.26 : 1} />
+            {on === 'desk' ? <><radialGradient id="lamplight" cx="0.42" cy="0.36" r="0.75"><stop offset="0" stopColor="#ffce86" stopOpacity="0.34" /><stop offset="0.5" stopColor="#3a1c10" stopOpacity="0.08" /><stop offset="1" stopColor="#12060a" stopOpacity="0.6" /></radialGradient><rect x={-120} y={-70} width={2160} height={1220} fill="url(#lamplight)" /></> : null}
+            {children}
+          </g>
         </IdPrefix.Provider>
       </svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(25,10,4,0.5) 100%)'}} />
@@ -59,8 +75,8 @@ export const Doc: React.FC<{id: string; x: number; y: number; w: number; h: numb
   id, x, y, w, h, turn = 0, fill = SHEET, children,
 }) => (
   <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-    <rect x={-w / 2 + 14} y={-h / 2 + 20} width={w} height={h} fill="#1a0c06" opacity={0.35} />
-    <Part id={id} d={`M${-w / 2} ${-h / 2} H${w / 2} V${h / 2} H${-w / 2} Z`} fill={fill} ink={6} shade={0.14} />
+    {[[26, 34, 0.14], [18, 24, 0.16], [10, 13, 0.22]].map(([dx, dy, o]) => <rect key={dx} x={-w / 2 + dx} y={-h / 2 + dy} width={w} height={h} rx={dx / 2} fill="#12060a" opacity={o} />)}
+    <Part id={id} d={`M${-w / 2} ${-h / 2} H${w / 2} V${h / 2} H${-w / 2} Z`} fill={fill} ink={6} shade={0.14}><Pic file="paper.jpg" x={-w / 2} y={-h / 2} w={w} h={h} aged={false} opacity={0.8} blend="multiply" /></Part>
     {children}
   </g>
 );
