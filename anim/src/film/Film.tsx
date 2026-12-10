@@ -142,21 +142,21 @@ const Melt: React.FC<{shot: Timed; children: React.ReactNode}> = ({shot: {id, fr
 };
 
 /**
- * One sound effect from sound.json. It starts at the share `at` of its shot, moved by `plus` seconds. It lasts `long` seconds.
+ * One sound effect or piece of music from sound.json. It starts at the share `at` of its shot, moved by `plus` seconds. It lasts `long` seconds.
  * Without `long`, a steady background sound (a bed) lasts until the end of the shot, or of the shot `until`, and a single sound plays once.
  */
 type Cue = {shot: string; clip: string; at?: number; plus?: number; long?: number; until?: string; db: number};
-type Clip = {from: number; to: number; bed?: boolean};
+type Clip = {from: number; to: number; bed?: boolean; fade?: number};
 const CLIPS: Record<string, Clip> = sound.clips;
 const CUES: Cue[] = sound.cues;
 
 const Effect: React.FC<{cue: Cue}> = ({cue: {shot, clip, at = 0, plus = 0, long, until = shot, db}}) => {
   const [first, last] = [shot, until].map((id) => SHOTS.find((s) => s.id === id)!);
-  const {bed, from: a, to: b} = CLIPS[clip];
+  const {bed, from: a, to: b, fade: soft = MELT} = CLIPS[clip];
   const start = first.from + Math.round((first.frames + first.tail) * at + FPS * plus);
   const frames = long || !bed ? Math.round(FPS * (long ?? b - a)) : last.from + last.frames + last.tail - start;
   if (frames > Math.ceil(FPS * (b - a))) throw new Error(`Sound "${clip}" in shot ${shot} is too short: ${frames / FPS} s needed.`);
-  const fade = FPS * (bed ? Math.min(MELT, frames / FPS / 4) : 0.1);
+  const fade = FPS * (bed ? Math.min(soft, frames / FPS / 4) : 0.1);
   return (
     <Sequence name={`sound ${clip}`} from={start} durationInFrames={frames} layout="none">
       <Audio src={staticFile(`sfx/clips/${clip}.wav`)} volume={(f) => 10 ** (db / 20) * Math.min(1, bed ? f / fade : 1, (frames - f) / fade)} />

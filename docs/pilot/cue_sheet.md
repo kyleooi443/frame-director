@@ -1,8 +1,8 @@
-# Cue sheet: sound effects
+# Cue sheet: sound effects and music
 
 Made by `scripts/cue_sheet.py` from `anim/src/film/sound.json` and `licenses.csv`. Do not edit by hand.
 
-All sounds are real recordings from Wikimedia Commons.
+All sounds are real recordings from Wikimedia Commons, and all music is played by people.
 
 ## Credits needed in the end card
 
@@ -14,6 +14,10 @@ All sounds are real recordings from Wikimedia Commons.
 
 | Clips | File | Author | License | Source |
 |---|---|---|---|---|
+| cello | `media/music/cello.ogg` | Fopseh (performer), J. S. Bach | CC0 | https://commons.wikimedia.org/wiki/File:Bach_Cello_Suite_1_Prelude_(BWV_1007)_Played_by_Chris.ogg |
+| drone | `media/music/drone.ogg` | John Bartmann | CC0 | https://commons.wikimedia.org/wiki/File:John_Bartmann_-_dark-basement-master.ogg |
+| guitar, guitar2 | `media/music/guitar.ogg` | Jim Greeninger (performer), composer unknown | CC0 | https://commons.wikimedia.org/wiki/File:Romance_An%C3%B3nimo_(Jeux_interdits).ogg |
+| piano | `media/music/piano.ogg` | Robin Alciatore (performer), Erik Satie | Public domain | https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg |
 | press, press2, belt | `media/sfx/belt.ogg` | Work With Sounds / Konrad Gutkowski | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:WWS_Conveyorbelt.ogg |
 | drop | `media/sfx/book.ogg` | stilgar | Public domain | https://commons.wikimedia.org/wiki/File:Hardcover_books_dropped.ogg |
 | breeze | `media/sfx/breeze.ogg` | ezwa | Public domain | https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg |
@@ -76,6 +80,7 @@ A start such as 62% is a share of the shot's length. "To the end" means the end 
 | O5 | rustle2 | 0 s | 1.0 s | -9 dB |
 | O5 | clock | 0.5 s | 3 s | -8 dB |
 | O5 | thud | 50% | 0.4 s | -2 dB |
+| 1.1 | guitar | 0 s | 41 s | -15 dB |
 | 1.1 | breeze | 0 s | to the end | -11 dB |
 | 1.1 | rooster | 20% | 2.6 s | -13 dB |
 | 1.2 | page | 8% | 1.2 s | -8 dB |
@@ -90,6 +95,7 @@ A start such as 62% is a share of the shot's length. "To the end" means the end 
 | 1.5 | rustle | 0 s | 1.0 s | -10 dB |
 | 1.6 | murmur | 0 s | 8 s | -13 dB |
 | 1.6 | storm | 0 s | 11 s | -15 dB |
+| 1.7 | guitar2 | 0 s | to the end of 1.9 | -15 dB |
 | 1.7 | steps | 0 s | to the end | -13 dB |
 | 1.7 | page | 35% | 1.2 s | -9 dB |
 | 1.8 | night | 0 s | to the end | -12 dB |
@@ -98,6 +104,7 @@ A start such as 62% is a share of the shot's length. "To the end" means the end 
 | 1.9 | class | 0 s | to the end | -18 dB |
 | 1.9 | pen | 42% | 0.8 s | -6 dB |
 | 1.9 | pen | 55% | 1.4 s | -6 dB |
+| 2.1 | cello | 0 s | to the end of 2.7 | -15 dB |
 | 2.1 | waves | 0 s | to the end | -12 dB |
 | 2.1 | gull | 10% | 5.9 s | -13 dB |
 | 2.2 | cafe | 0 s | to the end of 2.3 | -10 dB |
@@ -155,6 +162,7 @@ A start such as 62% is a share of the shot's length. "To the end" means the end 
 | 3.8 | pen | 60% + 0.42 s | 0.36 s | -6 dB |
 | 3.8 | pen | 60% + 0.84 s | 0.36 s | -6 dB |
 | 3.9 | fire | 0 s | 7 s | -8 dB |
+| 4.1 | drone | 0 s | to the end of 4.8 | -14 dB |
 | 4.1 | murmur | 0 s | to the end | -11 dB |
 | 4.1 | rustle | 28% | 1.0 s | -8 dB |
 | 4.1 | slap3 | 68% + 0.2 s | 0.3 s | -8 dB |
@@ -185,6 +193,7 @@ A start such as 62% is a share of the shot's length. "To the end" means the end 
 | 4.8 | knock | 5% | 1.1 s | -8 dB |
 | 4.8 | pen | 45% | 0.7 s | -7 dB |
 | 4.9 | gunshot | 0 s | 2.9 s | 0 dB |
+| 5.1 | piano | 0 s | to the end of 5.12 | -14 dB |
 | 5.1 | breeze | 0 s | to the end | -11 dB |
 | 5.1 | gravel | 0.4 s | 2.4 s | -14 dB |
 | 5.1 | murmur | 0 s | to the end | -17 dB |

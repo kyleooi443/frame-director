@@ -1,8 +1,8 @@
-"""Cuts the clips named in anim/src/film/sound.json out of the recordings in media/sfx/ and makes them equally loud.
+"""Cuts the clips named in anim/src/film/sound.json out of the recordings in media/sfx/ and media/music/ and makes them equally loud.
 Writes media/sfx/clips/<name>.wav. The film then sets how loud each cue is, with `db` in sound.json.
 
 Usage: python3 scripts/cut_sounds.py [clip name ...]     Without names it cuts every clip.
-A bed (`"bed": true`) is a steady background sound: it gets the same average loudness as every other bed.
+A bed (`"bed": true`) is a steady background sound or music: it gets the same average loudness as every other bed.
 Any other clip is a single sound: it gets the same loudest moment as every other single sound, unless `loud` (in LUFS) says otherwise.
 """
 import json
@@ -27,7 +27,7 @@ def main():
     (SFX / "clips").mkdir(exist_ok=True)
     for name in sys.argv[1:] or clips:
         c = clips[name]
-        source, length, bed = SFX / c["file"], c["to"] - c["from"], c.get("bed", False)
+        source, length, bed = ROOT / "media" / c["file"], c["to"] - c["from"], c.get("bed", False)
         chain = f"atrim={c['from']}:{c['to']},asetpts=PTS-STARTPTS,{c['filter'] + ',' if 'filter' in c else ''}highpass=f=50"
         gain = c.get("loud", LOUD) - loudness(source, chain, bed)
         out = SFX / f"clips/{name}.wav"

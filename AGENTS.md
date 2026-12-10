@@ -24,7 +24,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
 | Narration | One AI voice, Manny (ElevenLabs), reads every line. The human director decided this on 2026-12-10, because the two voices did not go well together. The script names two narrators, so the team must accept this change. `shots.json` still says which narrator the script gives each line to. |
-| Music | One human-made CC0 or CC-BY track per script music cue. No AI music. |
+| Music | One human-made CC0, CC-BY or public-domain track per script music cue, from Wikimedia Commons, placed in `sound.json` like the effects. No AI music. |
 | Sound effects | Real recordings only, from Wikimedia Commons (changed 2026-12-10; Freesound by hand is still allowed). `anim/src/film/sound.json` lists the clips and where they play. `scripts/cut_sounds.py` cuts them, and `scripts/cue_sheet.py` lists their licenses. |
 | Captions | Narration text burned into the video, made in Remotion. |
 | Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; a drawn classroom (footage only if the team records some). |

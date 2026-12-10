@@ -24,6 +24,7 @@
 - 2026-12-10: Rebuilt the picture as solid 3D sets: rooms, harbor, print shop, arcade, city wall, country, shore, plaza and classroom, with real shadows, sunbeams, bright windows, blurred distance and dust. The camera travels through every shot. Papers and maps lie on a 3D desk, and name labels follow the people. The storyboard text (`board.json`) is updated.
 - 2026-12-10: Manny recorded the second half of the narration again, so one voice reads the whole film. Nene's recording is kept as `media/voice/elevenlabs/N2_nene.mp3`.
 - 2026-12-10: Shots melt into each other, acts are separated by a moment of black, and the camera is calmer. Added sound effects to every shot, all real recordings, with one gunshot volley when the screen goes black after "sentenced to death".
+- 2026-12-10: Added music with the human director's permission: guitar in Act I (it stops for the three priests), cello in Act II, a low drone in Act IV that ends before the volley, and piano in Act V. All four recordings are CC0 or public domain. Waiting for the stage 6 gate.
 
 ## Schedule (deadline 2026-12-11, hard)
 

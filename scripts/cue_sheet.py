@@ -1,4 +1,4 @@
-"""Cue sheet: the list of every sound effect in the film, with its source and license.
+"""Cue sheet: the list of every sound effect and piece of music in the film, with its source and license.
 
 Why: we use real recordings only, and every file needs its source and license logged.
 
@@ -18,13 +18,13 @@ sound = json.loads((ROOT / "anim/src/film/sound.json").read_text())
 with open(ROOT / "licenses.csv", newline="") as f:
     rows = {r["file"]: r for r in csv.DictReader(f)}
 
-used = {name: f"media/sfx/{sound['clips'][name]['file']}" for name in dict.fromkeys(c["clip"] for c in sound["cues"])}
+used = {name: f"media/{sound['clips'][name]['file']}" for name in dict.fromkeys(c["clip"] for c in sound["cues"])}
 bad = [f for f in sorted(set(used.values())) if f not in rows or not all(rows[f][k] for k in ("source_url", "author")) or not rows[f]["license"].startswith(ALLOWED)]
 if bad:
     sys.exit("No usable license row for: " + ", ".join(bad))
 
-out = ["# Cue sheet: sound effects", "", "Made by `scripts/cue_sheet.py` from `anim/src/film/sound.json` and `licenses.csv`. Do not edit by hand.", "",
-       "All sounds are real recordings from Wikimedia Commons.", "", "## Credits needed in the end card", ""]
+out = ["# Cue sheet: sound effects and music", "", "Made by `scripts/cue_sheet.py` from `anim/src/film/sound.json` and `licenses.csv`. Do not edit by hand.", "",
+       "All sounds are real recordings from Wikimedia Commons, and all music is played by people.", "", "## Credits needed in the end card", ""]
 credit = sorted({f for f in used.values() if rows[f]["license"].startswith("CC BY ")})
 out += [f"- {rows[f]['notes'].split('Commons title: ')[-1]}, by {rows[f]['author']}, {rows[f]['license']}, {rows[f]['source_url']}" for f in credit] or ["None."]
 out += ["", "## Recordings", "", "| Clips | File | Author | License | Source |", "|---|---|---|---|---|"]
