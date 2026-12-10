@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F} from '../style';
-import {Credit, Label, Paper, Print, Recreation, Rise, Vignette, ease, pop, tween, useLinear} from '../ui';
+import {Credit, Label, Paper, Print, Rise, Vignette, ease, pop, tween, useLinear} from '../ui';
 
 const clampT = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -118,139 +118,171 @@ export const PisaChart: React.FC = () => {
   );
 };
 
-// ---- Present day: the glass look of the team's own apps (pjx, LYRA): frosted panels over a moving colour field ----
+// ---- Present day: a phone's lock screen on plain black, drawn after the real interface, minimal and monochrome.
+// Colour appears only inside the phone (app icons). Apps, accounts and claims are fictional; claims are paraphrased.
 
-const GLASS: React.CSSProperties = {
-  background: 'rgba(25,29,36,0.42)', border: '1px solid rgba(255,255,255,0.16)', borderRadius: 28,
-  backdropFilter: 'blur(24px) saturate(1.6)', WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
-  boxShadow: '0 14px 44px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14)', color: '#f5f7fa', fontFamily: F.ui,
-};
-const COBALT = '#2865dc';
+const IOS = {card: 'rgba(44,44,46,0.86)', text: '#ffffff', dim: 'rgba(235,235,245,0.6)', red: '#ff453a', orange: '#ff9f0a', blue: '#0a84ff', green: '#30d158'};
 
-/** Slowly moving colour field: the light the glass picks up. */
-const Aurora: React.FC<{dim?: number}> = ({dim = 0}) => {
-  const t = useCurrentFrame() / 30;
-  const blob = (x: number, y: number, r: number, c: string) => `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c}, rgba(0,0,0,0) 70%)`;
-  return (
-    <AbsoluteFill style={{backgroundColor: '#0c0e14'}}>
-      <AbsoluteFill style={{filter: 'blur(40px)', opacity: 1 - dim, background: [
-        blob(25 + 8 * Math.sin(t * 0.4), 30 + 6 * Math.cos(t * 0.3), 620, 'rgba(40,101,220,0.75)'),
-        blob(75 + 6 * Math.cos(t * 0.35), 25 + 8 * Math.sin(t * 0.45), 520, 'rgba(179,53,43,0.6)'),
-        blob(60 + 10 * Math.sin(t * 0.25), 80 + 5 * Math.cos(t * 0.4), 640, 'rgba(242,194,48,0.32)'),
-        blob(15 + 6 * Math.cos(t * 0.3), 85, 480, 'rgba(122,162,247,0.4)'),
-      ].join(',')}} />
-    </AbsoluteFill>
-  );
-};
+type App = 'feed' | 'video' | 'chat' | 'news';
+const APPS: Record<App, string> = {feed: IOS.blue, video: IOS.red, chat: IOS.green, news: '#8e8e93'};
+/** App icon: a white glyph on a coloured rounded square. */
+const Icon: React.FC<{app: App; size: number}> = ({app, size}) => (
+  <div style={{width: size, height: size, borderRadius: size * 0.24, backgroundColor: APPS[app], flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="#fff">
+      {app === 'feed' && <><rect x="3" y="4" width="18" height="4" rx="2" /><rect x="3" y="10" width="18" height="4" rx="2" /><rect x="3" y="16" width="11" height="4" rx="2" /></>}
+      {app === 'video' && <path d="M8 5.5v13l10.5-6.5z" />}
+      {app === 'chat' && <path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.3 1.3 4.4 3.3 5.8L5.6 20.5l4.2-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.3 9-7.5S17 3.5 12 3.5z" />}
+      {app === 'news' && <><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#fff" strokeWidth="2.2" /><rect x="7" y="8" width="10" height="2.2" rx="1" /><rect x="7" y="12" width="10" height="2.2" rx="1" /><rect x="7" y="16" width="6" height="2.2" rx="1" /></>}
+    </svg>
+  </div>
+);
 
-type Note = {app: string; icon: string; color: string; title: string; body: string; tag?: string; at: number};
-// Fictional apps and accounts; every claim is a paraphrase of a common hoax, flagged as such.
+type Note = {app: App; title: string; body: string; at: number; claim?: string};
 const NOTES: Note[] = [
-  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account A', body: 'The royal gold was hidden for centuries — share before they delete this!', tag: 'Debunked myth', at: 18},
-  {app: 'Trending', icon: 'T', color: '#f2a530', title: '12K people are sharing this', body: 'Those were the golden years. Nobody suffered back then.', tag: 'Denies recorded abuses', at: 50},
-  {app: 'Group chat', icon: 'G', color: '#33b36b', title: 'Tita Account', body: '“…”  — a quote credited to a hero, with no source', tag: 'Unsourced quote', at: 82},
-  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account D', body: 'What they never taught you in school (part 7)', at: 108},
-  {app: 'Trending', icon: 'T', color: '#f2a530', title: 'Breaking', body: 'The REAL history they tried to hide', at: 128},
-  {app: 'Video', icon: 'V', color: '#7aa2f7', title: 'Account E', body: 'Rare footage that “proves” it — 2.1M views', at: 146},
-  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account F', body: 'Share if you agree. Ignore the haters.', at: 162},
+  {app: 'feed', title: 'Trending near you', body: '12 new posts about history', at: 14},
+  {app: 'chat', title: 'Family group', body: 'Forwarded many times', at: 46},
+  {app: 'video', title: 'Suggested for you', body: 'What school never taught you (part 7)', at: 78},
+  // the three claims land as the narrator names them: denialism, myths, distortion
+  {app: 'feed', title: 'Account A', body: 'Those were the golden years. Nobody suffered back then.', at: 112, claim: 'Historical denialism'},
+  {app: 'video', title: 'Account B', body: 'The royal gold was hidden for centuries. Share before they delete this!', at: 154, claim: 'Recycled myth'},
+  {app: 'chat', title: 'Account C', body: 'A hero’s “lost quote” backs our candidate. No source given.', at: 190, claim: 'Political distortion'},
+  {app: 'feed', title: 'Breaking', body: 'The REAL history they tried to hide', at: 218},
+  {app: 'video', title: 'Account D', body: 'Rare footage that “proves” it', at: 230},
+  {app: 'feed', title: 'Account E', body: 'Share if you agree. Ignore the haters.', at: 240},
+  {app: 'chat', title: 'Family group', body: '48 new messages', at: 248},
+  {app: 'feed', title: 'Trending near you', body: 'People like you are angry about this', at: 255},
 ];
 
-const Notification: React.FC<{n: Note; frame: number; scale?: number}> = ({n, frame, scale = 1}) => (
-  <div style={{...GLASS, borderRadius: 26 * scale, padding: `${16 * scale}px ${18 * scale}px`, display: 'flex', gap: 14 * scale, alignItems: 'flex-start', width: '100%', boxSizing: 'border-box'}}>
-    <div style={{width: 46 * scale, height: 46 * scale, borderRadius: 13 * scale, flexShrink: 0, background: `linear-gradient(145deg, ${n.color}, ${n.color}aa)`,
-      display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 24 * scale, color: '#fff', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)'}}>{n.icon}</div>
+const CARD = 96;
+const GAP = 8;
+/** One notification as the lock screen draws it: icon, title, time, two lines of text. */
+const Card: React.FC<{n: Note; w: number}> = ({n, w}) => (
+  <div style={{width: w, height: CARD, boxSizing: 'border-box', borderRadius: 24, backgroundColor: IOS.card, padding: '13px 15px', display: 'flex', gap: 12, fontFamily: F.ui, color: IOS.text}}>
+    <Icon app={n.app} size={40} />
     <div style={{flex: 1, minWidth: 0}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 15 * scale, color: 'rgba(245,247,250,0.62)', fontWeight: 600, letterSpacing: 0.3}}>
-        <span>{n.app.toUpperCase()}</span><span>now</span>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+        <span style={{fontWeight: 700, fontSize: 17}}>{n.title}</span>
+        <span style={{fontSize: 14, color: IOS.dim}}>now</span>
       </div>
-      <div style={{fontWeight: 700, fontSize: 20 * scale, marginTop: 3 * scale}}>{n.title}</div>
-      <div style={{fontWeight: 500, fontSize: 19 * scale, lineHeight: 1.28, color: 'rgba(245,247,250,0.88)', marginTop: 2 * scale}}>{n.body}</div>
-      {n.tag && (
-        <div style={{display: 'inline-block', marginTop: 10 * scale, padding: `${4 * scale}px ${12 * scale}px`, borderRadius: 999, fontWeight: 700, fontSize: 15 * scale, letterSpacing: 0.4,
-          background: 'rgba(226,74,58,0.22)', border: '1px solid rgba(255,140,120,0.55)', color: '#ffd2c8',
-          transform: `scale(${tween(frame - n.at, 26, 38, 0, 1, pop)})`, transformOrigin: 'left center'}}>⚠ {n.tag}</div>
-      )}
+      <div style={{fontSize: 16.5, lineHeight: 1.24, marginTop: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>{n.body}</div>
     </div>
   </div>
 );
 
-/** A phone drawn in CSS: dark frame, the island, a lock screen over the colour field. */
-const Handset: React.FC<{children: React.ReactNode; w: number; h: number}> = ({children, w, h}) => (
-  <div style={{width: w, height: h, borderRadius: 72, padding: 14, boxSizing: 'border-box', background: 'linear-gradient(145deg, #3a3d45, #121317 40%, #26282e)',
-    boxShadow: '0 50px 120px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.08)'}}>
-    <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 58, overflow: 'hidden', background: '#0c0e14'}}>
-      <Aurora />
+const W = 470;
+const H = 962;
+const SCREEN = {x: 13, y: 13, w: W - 26, h: H - 26};
+const LIST_TOP = 268;
+const LIST_BOTTOM = 820;
+
+/** A phone in plain black glass with a thin metal edge, the island, and the lock screen's fixed parts. */
+const Handset: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <div style={{position: 'relative', width: W, height: H, borderRadius: 76, background: 'linear-gradient(140deg, #6b6e74, #2c2d30 22%, #1b1c1e 60%, #55585d)', boxShadow: '0 40px 120px rgba(0,0,0,0.9)'}}>
+    {[[-3, 170, 34], [-3, 230, 60], [-3, 304, 60], [W - 1, 260, 92]].map(([x, y, h], i) => (
+      <div key={i} style={{position: 'absolute', left: x, top: y, width: 4, height: h, borderRadius: 2, backgroundColor: '#3d3f43'}} />
+    ))}
+    <div style={{position: 'absolute', inset: 4, borderRadius: 72, backgroundColor: '#000'}} />
+    <div style={{position: 'absolute', left: SCREEN.x, top: SCREEN.y, width: SCREEN.w, height: SCREEN.h, borderRadius: 63, overflow: 'hidden', backgroundColor: '#000', fontFamily: F.ui, color: IOS.text}}>
+      {/* status bar: signal, wi-fi, battery */}
+      <svg style={{position: 'absolute', right: 30, top: 22}} width="84" height="14" viewBox="0 0 84 14" fill="#fff">
+        {[0, 1, 2, 3].map((k) => <rect key={k} x={k * 5.5} y={10 - k * 3} width="3.6" height={4 + k * 3} rx="1" />)}
+        <path d="M37 4.2a10 10 0 0 1 14 0l-1.6 1.6a7.7 7.7 0 0 0-10.8 0zM40.2 7.4a5.5 5.5 0 0 1 7.6 0L44 11.2z" />
+        <rect x="58.5" y="1.5" width="22" height="11" rx="3.2" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
+        <rect x="60.5" y="3.5" width="15" height="7" rx="1.6" />
+        <rect x="81.5" y="5" width="1.6" height="4" rx="0.8" fillOpacity="0.45" />
+      </svg>
+      <div style={{position: 'absolute', left: '50%', top: 11, width: 124, height: 36, marginLeft: -62, borderRadius: 18, backgroundColor: '#000', boxShadow: '0 0 0 1px #111'}} />
+      <svg style={{position: 'absolute', left: '50%', top: 62, marginLeft: -7}} width="14" height="18" viewBox="0 0 14 18" fill="#fff">
+        <path d="M3 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#fff" strokeWidth="2" /><rect x="0.5" y="8" width="13" height="9.5" rx="2.5" />
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 92, textAlign: 'center', fontWeight: 600, fontSize: 21, color: 'rgba(255,255,255,0.88)'}}>Wednesday, December 30</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 114, textAlign: 'center', fontWeight: 700, fontSize: 108, lineHeight: 1, letterSpacing: -2}}>9:41</div>
       {children}
-      <div style={{position: 'absolute', left: '50%', top: 16, width: 128, height: 36, marginLeft: -64, borderRadius: 20, backgroundColor: '#000'}} />
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0.14), rgba(255,255,255,0) 30%)', pointerEvents: 'none'}} />
+      {[[34, 'torch'], [SCREEN.w - 34 - 52, 'camera']].map(([x, kind]) => (
+        <div key={kind} style={{position: 'absolute', left: x as number, top: SCREEN.h - 104, width: 52, height: 52, borderRadius: 26, backgroundColor: IOS.card, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff">
+            {kind === 'torch' ? <path d="M7 2h10v4l-3 4v11a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L7 6z" /> : <path d="M4 7h3.5l1.8-2.5h5.4L16.5 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z" />}
+          </svg>
+        </div>
+      ))}
+      <div style={{position: 'absolute', left: '50%', bottom: 9, width: 136, height: 5, marginLeft: -68, borderRadius: 3, backgroundColor: '#fff'}} />
     </div>
   </div>
 );
 
-/** Act V: notifications pile up on a lock screen faster than anyone could check them, and spill out around the phone. */
+/** Where each arrived notification sits at this frame: newest on top, the rest pushed down with a spring. */
+const layout = (frame: number) => {
+  const arrived = NOTES.filter((n) => frame >= n.at);
+  return arrived.map((n, k) => {
+    const above = arrived.slice(k + 1).reduce((y, m) => y + (CARD + GAP) * tween(frame, m.at, m.at + 14, 0, 1, Easing.out(Easing.back(1.1))), 0);
+    const y = LIST_TOP + above;
+    const k0 = tween(frame, n.at, n.at + 14, 0, 1, Easing.out(Easing.back(1.4)));
+    const out = interpolate(y, [LIST_BOTTOM - CARD - 40, LIST_BOTTOM - CARD + 30], [1, 0], clampT);
+    return {n, y, k: k0, opacity: Math.min(1, k0 * 1.6) * out};
+  });
+};
+
+/** Act V: the lock screen fills with notifications; the three kinds of claim the narrator names are marked. */
 export const Feed: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const rise = tween(frame, 0, 34, 0, 1);
-  const turn = interpolate(frame, [0, d], [-16, -6]);
-  const push = interpolate(frame, [0, d], [1, 1.08]);
-  const arrived = NOTES.filter((n) => frame >= n.at);
+  const enter = tween(frame, 0, 30, 0, 1, ease);
+  const push = interpolate(frame, [0, d], [1, 1.08], {...clampT, easing: Easing.inOut(Easing.sin)});
+  const cards = layout(frame);
+  const left = 960 - W / 2;
+  const top = 59;
   return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Aurora />
-      <AbsoluteFill style={{transform: `scale(${push})`}}>
-        {/* glass cards spilling out around the phone, at several depths */}
-        {NOTES.slice(2).map((n, i) => {
-          const k = tween(frame, n.at + 8, n.at + 30, 0, 1);
-          const depth = [0.62, 0.8, 0.55, 0.72, 0.9][i];
-          const x = [1180, 1320, 220, 1240, 160][i];
-          const y = [180, 600, 260, 860, 700][i] - frame * (1.2 - depth) * 0.9;
-          return (
-            <div key={i} style={{position: 'absolute', left: x, top: y + (1 - k) * 80, width: 560, opacity: k * (0.4 + 0.6 * depth), transform: `scale(${depth})`, transformOrigin: 'left top',
-              filter: `blur(${(1 - depth) * 7}px)`}}>
-              <Notification n={n} frame={frame} />
-            </div>
-          );
-        })}
-        <div style={{position: 'absolute', left: 960 - 230, top: 90 + (1 - rise) * 300, opacity: Math.min(1, rise * 1.6),
-          transform: `perspective(1800px) rotateY(${turn}deg) rotateX(4deg)`}}>
-          <Handset w={460} h={940}>
-            <div style={{position: 'absolute', left: 0, right: 0, top: 86, textAlign: 'center', color: '#f5f7fa', fontFamily: F.ui}}>
-              <div style={{fontWeight: 600, fontSize: 20, opacity: 0.8}}>Wednesday, December 30</div>
-              <div style={{fontWeight: 300, fontSize: 112, lineHeight: 1}}>9:41</div>
-            </div>
-            <div style={{position: 'absolute', left: 16, right: 16, top: 260}}>
-              {arrived.slice(-4).reverse().map((n, i) => {
-                const k = tween(frame, n.at, n.at + 16, 0, 1, Easing.out(Easing.back(1.4)));
-                const sc = 1 - i * 0.035;
-                return (
-                  <div key={n.at} style={{marginBottom: 10, transform: `translateY(${(1 - k) * -60}px) scale(${sc * (0.9 + 0.1 * k)})`, opacity: Math.min(1, k * 1.4) * (1 - i * 0.12)}}>
-                    <Notification n={n} frame={frame} scale={0.84} />
-                  </div>
-                );
-              })}
-            </div>
+    <AbsoluteFill style={{backgroundColor: '#000'}}>
+      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '50% 42%'}}>
+        <div style={{position: 'absolute', left, top: top + (1 - enter) * 60, opacity: enter}}>
+          <Handset>
+            {cards.map(({n, y, k, opacity}) => (
+              <div key={n.at} style={{position: 'absolute', left: 11, top: y - SCREEN.y, opacity, transform: `translateY(${(1 - k) * -26}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 0%'}}>
+                <Card n={n} w={SCREEN.w - 22} />
+              </div>
+            ))}
           </Handset>
         </div>
+        {/* hairline annotations from each marked claim to its name */}
+        <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+          {cards.filter((c) => c.n.claim).map(({n, y, opacity}) => {
+            const cy = top + y + CARD / 2;
+            const show = tween(frame, n.at + 8, n.at + 22, 0, 1, ease) * opacity;
+            const x0 = left + SCREEN.w + 4, x1 = left + W + 70;
+            return (
+              <g key={n.at} opacity={show}>
+                <circle cx={x0} cy={cy} r={4} fill="#fff" />
+                <line x1={x0} y1={cy} x2={x0 + (x1 - x0) * show} y2={cy} stroke="#fff" strokeWidth={1.5} />
+                <text x={x1 + 16} y={cy + 4} style={{fontFamily: F.ui, fontWeight: 600, fontSize: 30, fill: '#fff'}}>{n.claim}</text>
+                <text x={x1 + 16} y={cy + 34} style={{fontFamily: F.ui, fontWeight: 400, fontSize: 19, fill: 'rgba(235,235,245,0.55)'}}>Paraphrased claim · fictional account</text>
+              </g>
+            );
+          })}
+        </svg>
       </AbsoluteFill>
-      <Recreation text="Illustration — fictional accounts, paraphrased claims" />
+      <div style={{position: 'absolute', left: 48, bottom: 40, fontFamily: F.ui, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration · fictional apps and accounts</div>
     </AbsoluteFill>
   );
 };
 
-const PANEL = [
-  {app: 'Trending', title: 'Outrage, in your area', hot: true}, {app: 'For You', title: 'You missed 48 posts'}, {app: 'Video', title: 'Rare footage that “proves” it', hot: true},
-  {app: 'Group chat', title: 'Forwarded many times'}, {app: 'For You', title: 'The REAL history they hid', hot: true}, {app: 'News', title: 'Fact check: claim is false'},
-  {app: 'Trending', title: 'Share if you agree', hot: true}, {app: 'For You', title: 'People like you are angry'},
+const PANEL: (Note & {hot?: boolean})[] = [
+  {app: 'feed', title: 'Outrage in your area', body: 'See why everyone is furious', at: 0, hot: true},
+  {app: 'video', title: 'Rare footage that “proves” it', body: '2.1M views', at: 0, hot: true},
+  {app: 'feed', title: 'The REAL history they hid', body: 'Share before it’s deleted', at: 0, hot: true},
+  {app: 'chat', title: 'Family group', body: 'Forwarded many times', at: 0},
+  {app: 'feed', title: 'Share if you agree', body: 'Ignore the haters', at: 0, hot: true},
+  {app: 'feed', title: 'You missed 48 posts', body: 'Catch up on today', at: 0},
+  {app: 'news', title: 'Fact check', body: 'The viral claim is false', at: 0},
 ];
 
-/** Split screen: restricted schooling then; now a notification panel where the angriest posts float to the top. */
+/** Split screen: restricted schooling then; now a list of notifications where the angriest come first. */
 export const Split: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
   const w = interpolate(frame, [0, 18], [0, 1], {...clampT, easing: ease});
+  const rows = PANEL.concat(PANEL);
   return (
-    <AbsoluteFill style={{backgroundColor: C.night}}>
+    <AbsoluteFill style={{backgroundColor: '#000'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 960 * w, height: 1080, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, width: 960}}>
           <Paper>
@@ -259,75 +291,65 @@ export const Split: React.FC = () => {
           </Paper>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 960 + 960 * (1 - w), top: 0, width: 960, height: 1080, overflow: 'hidden'}}>
-        <Aurora />
-        <div style={{position: 'absolute', left: 150, top: 0, width: 660}}>
-          {PANEL.concat(PANEL).map((n, i) => {
-            const y = 70 + i * 128 - frame * 2.2;
-            if (y < -140 || y > 1100) return null;
+      <div style={{position: 'absolute', left: 960 + 960 * (1 - w), top: 0, width: 960, height: 1080, overflow: 'hidden', fontFamily: F.ui, color: IOS.text}}>
+        <div style={{position: 'absolute', left: 150, top: 96, fontWeight: 700, fontSize: 46, letterSpacing: -0.5}}>Notifications</div>
+        <div style={{position: 'absolute', left: 150, top: 160, width: 660, height: 720, overflow: 'hidden', maskImage: 'linear-gradient(180deg, black 85%, transparent)', WebkitMaskImage: 'linear-gradient(180deg, black 85%, transparent)'}}>
+          {rows.map((n, i) => {
+            const y = i * (CARD + 12) * 1.42 - frame * 1.6;
+            if (y < -CARD || y > 740) return null;
             return (
-              <div key={i} style={{position: 'absolute', top: y, left: 0, right: 0, ...GLASS, borderRadius: 24, padding: '18px 22px', display: 'flex', gap: 16, alignItems: 'center',
-                border: n.hot ? '1px solid rgba(255,140,120,0.5)' : GLASS.border}}>
-                <div style={{width: 48, height: 48, borderRadius: 14, background: n.hot ? 'linear-gradient(145deg,#e24a3a,#f2a530)' : `linear-gradient(145deg, ${COBALT}, #7aa2f7)`, flexShrink: 0}} />
-                <div style={{flex: 1}}>
-                  <div style={{fontSize: 15, fontWeight: 600, color: 'rgba(245,247,250,0.6)', letterSpacing: 0.4}}>{n.app.toUpperCase()} · now</div>
-                  <div style={{fontSize: 24, fontWeight: 600, marginTop: 2}}>{n.title}</div>
+              <div key={i} style={{position: 'absolute', top: y, left: 0, transform: 'scale(1.42)', transformOrigin: '0 0'}}>
+                <div style={{position: 'relative'}}>
+                  <Card n={n} w={465} />
+                  {n.hot && <div style={{position: 'absolute', right: 15, bottom: 13, fontSize: 13, fontWeight: 700, color: IOS.orange}}>▲ Trending</div>}
                 </div>
-                {n.hot && <div style={{padding: '5px 12px', borderRadius: 999, background: 'rgba(226,74,58,0.25)', color: '#ffd2c8', fontSize: 15, fontWeight: 700}}>▲ Trending</div>}
               </div>
             );
           })}
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 820, height: 260, background: 'linear-gradient(180deg, rgba(12,14,20,0), rgba(12,14,20,0.85) 45%)'}} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 940, display: 'flex', justifyContent: 'center', opacity: interpolate(frame, [0.1 * d, 0.1 * d + 10], [0, 1], clampT)}}>
-          <div style={{...GLASS, borderRadius: 999, padding: '14px 34px', fontSize: 32, fontWeight: 700, letterSpacing: 1}}>Now: feeds ranked by outrage</div>
-        </div>
+        <div style={{position: 'absolute', left: 150, top: 930, fontWeight: 600, fontSize: 34, opacity: interpolate(frame, [0.1 * d, 0.1 * d + 12], [0, 1], clampT)}}>Now: feeds ranked by outrage</div>
       </div>
-      <div style={{position: 'absolute', left: 958, top: 0, width: 4, height: 1080, background: 'linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.7), rgba(255,255,255,0))', opacity: w}} />
+      <div style={{position: 'absolute', left: 959, top: 0, width: 2, height: 1080, backgroundColor: '#fff', opacity: 0.85 * w}} />
     </AbsoluteFill>
   );
 };
 
 /**
  * The idea in one simple chart: what a ranking rewards. Three bars, no numbers, because this is our own
- * illustration, not measured data. Outrage and sharing win; accuracy is left behind and buried.
+ * illustration, not measured data. One accent for the winner; the rest stay grey.
  */
 const BARS = [
-  {label: 'Outrage', len: 0.92, color: '#e24a3a', note: 'Shown first'},
-  {label: 'Shares', len: 0.8, color: '#f2a530'},
-  {label: 'Accuracy', len: 0.24, color: '#7aa2f7', note: 'Buried'},
+  {label: 'Outrage', len: 0.92, color: IOS.red, note: 'Shown first'},
+  {label: 'Shares', len: 0.8, color: '#8e8e93'},
+  {label: 'Accuracy', len: 0.24, color: '#48484a', note: 'Buried'},
 ];
 export const Network: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const card = tween(frame, 0, 30, 0, 1);
+  const enter = tween(frame, 0, 26, 0, 1, ease);
   return (
-    <AbsoluteFill>
-      <Aurora dim={0.25} />
-      <div style={{position: 'absolute', left: 260, top: 200 + (1 - card) * 60, width: 1400, opacity: card, ...GLASS, borderRadius: 40, padding: '56px 70px 60px', boxSizing: 'border-box'}}>
-        <div style={{fontSize: 26, fontWeight: 600, letterSpacing: 3, color: 'rgba(245,247,250,0.6)'}}>WHAT A FEED RANKS FIRST</div>
-        <div style={{height: 1, background: 'rgba(255,255,255,0.14)', margin: '26px 0 40px'}} />
+    <AbsoluteFill style={{backgroundColor: '#000', fontFamily: F.ui, color: IOS.text}}>
+      <div style={{position: 'absolute', left: 300, top: 250 + (1 - enter) * 40, width: 1320, opacity: enter}}>
+        <div style={{fontSize: 24, fontWeight: 600, letterSpacing: 3, color: IOS.dim}}>WHAT A FEED RANKS FIRST</div>
+        <div style={{height: 1, backgroundColor: 'rgba(255,255,255,0.18)', margin: '26px 0 46px'}} />
         {BARS.map((b, i) => {
           const g = tween(frame, 24 + i * 16, 24 + i * 16 + 46, 0, 1, ease);
-          const dimmed = i === 2 ? interpolate(frame, [0.45 * d, 0.55 * d], [1, 0.55], clampT) : 1;
           return (
-            <div key={b.label} style={{display: 'flex', alignItems: 'center', marginBottom: 44, opacity: dimmed}}>
-              <div style={{width: 230, fontSize: 40, fontWeight: 700}}>{b.label}</div>
-              <div style={{flex: 1, height: 34, position: 'relative'}}>
-                <div style={{position: 'absolute', inset: 0, borderRadius: 999, background: 'rgba(255,255,255,0.06)'}} />
-                <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${b.len * g * 100}%`, borderRadius: 999,
-                  background: `linear-gradient(90deg, ${b.color}cc, ${b.color})`, boxShadow: `0 0 30px ${b.color}55`}} />
+            <div key={b.label} style={{display: 'flex', alignItems: 'center', marginBottom: 46}}>
+              <div style={{width: 230, fontSize: 40, fontWeight: 600}}>{b.label}</div>
+              <div style={{flex: 1, height: 30, position: 'relative'}}>
+                <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${b.len * g * 100}%`, borderRadius: 4, backgroundColor: b.color}} />
               </div>
-              <div style={{width: 210, paddingLeft: 26, fontSize: 28, fontWeight: 700, color: i === 0 ? '#ffd2c8' : 'rgba(245,247,250,0.7)',
+              <div style={{width: 220, paddingLeft: 26, fontSize: 28, fontWeight: 600, color: i === 0 ? '#fff' : IOS.dim,
                 opacity: tween(frame, 0.32 * d + i * 10, 0.32 * d + i * 10 + 14, 0, 1)}}>{b.note ?? ''}</div>
             </div>
           );
         })}
-        <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 54, marginTop: 10, color: '#fff'}}>
+        <div style={{fontFamily: F.title, fontWeight: 500, fontSize: 58, marginTop: 30}}>
           <Rise text="What gets amplified is a design choice." delay={Math.round(0.4 * d)} stagger={3} />
         </div>
       </div>
-      <div style={{position: 'absolute', right: 40, bottom: 36, fontFamily: F.ui, fontWeight: 600, fontSize: 20, color: 'rgba(240,230,210,0.6)'}}>Illustration: our own diagram, not measured data</div>
+      <div style={{position: 'absolute', left: 48, bottom: 40, fontSize: 19, color: 'rgba(235,235,245,0.5)'}}>Illustration: our own diagram, not measured data</div>
     </AbsoluteFill>
   );
 };
