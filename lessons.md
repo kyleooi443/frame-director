@@ -6,6 +6,7 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [render] On the Linux edit machine, render the full film with `--concurrency=2` and nothing else running. (At the default concurrency the heavier three.js sets lost the WebGL context after 2.4 minutes; a render beside still renders was killed for memory, exit 137.)
 - 2026-12-10 [remotion] Give every `<Sequence>` that holds a scene an explicit `durationInFrames`. (Without one, `useVideoConfig().durationInFrames` inside it is the whole shot's length, so the `useDolly` cameras in the second half of split shots stopped halfway and the library shot never reached Pepe.)
 - 2026-12-10 [puppet] In front view, `talk()` lifts the arm out sideways into whoever stands beside the figure: in front view use a head motion, not `talk()`. (Rizal at the head of the Liga table seemed to pat a member's head.)
 - 2026-12-10 [puppet] A front-view arm raised overhead ends behind the big head and reads as a hand on the head: avoid overhead gestures on the drawn puppet, or check a still first. (Bonifacio's raised arm in A4-5 looked like he was scratching his head.)
