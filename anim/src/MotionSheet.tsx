@@ -3,6 +3,7 @@ import {Figure, type Character, type Pose} from './characters/Figure';
 import {Pen, Pointer, Suitcase} from './characters/held';
 import {INK, InkDefs, type View} from './characters/ink';
 import {SIT, blinks, breathe, idle, layer, point, pop, smooth, talk, walk, write} from './characters/motions';
+import {CAST} from './characters/cast';
 import {Paciano} from './characters/Paciano';
 import {Pepe} from './characters/Pepe';
 import {Rizal, YoungRizal} from './characters/Rizal';
@@ -78,3 +79,20 @@ export const MotionSheet: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** The supporting cast, front and side, laid out like the human director's cast sheet (2026-12-10). */
+export const CastSheet: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: '#dcdad6'}}>
+    <svg viewBox="0 0 1920 1080" width="100%" height="100%">
+      <InkDefs />
+      {CAST.map(([label, who], i) => (
+        <g key={who.name} transform={`translate(${125 + (i % 8) * 238} ${36 + Math.floor(i / 8) * 355}) scale(0.3)`}>
+          <g transform="translate(-120 0)"><Figure who={who} view="front" pose={{}} /></g>
+          <g transform="translate(140 0)"><Figure who={who} view="side" pose={{}} /></g>
+          <text y={1012} textAnchor="middle" fontFamily="Georgia, serif" fontSize={54} fill={INK}>{label}</text>
+        </g>
+      ))}
+    </svg>
+    <PaperGrain />
+  </AbsoluteFill>
+);
