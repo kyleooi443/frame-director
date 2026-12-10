@@ -27,3 +27,12 @@
 {"stage": "1b-narration-voices", "artifact": "media/voice/elevenlabs/N2.mp3", "sha256": "7e6f3cc61eee340edad2b82854acbb1aaa52568f45a99d5a2e3d677d5718f530", "date": "2026-12-10"}
 {"stage": "A-3d-look", "artifact": "anim/src/film/board.json", "sha256": "d4a874b33429df0ca4b682c271aa4a82539a42968f5484eeed4c22eee2b63363", "date": "2026-12-10"}
 {"stage": "A-3d-look", "artifact": "renders/tests/film_preview_3d.mp4", "sha256": "ce20279be17729fc1dadd954a96c55737e84dcfcba3cc0ce0ec86e29aaefdb10", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "anim/src/film/sound.json", "sha256": "4f482f1d466b603d00767660a210f8253336d23341694e4dbcbb4b986b9f7fcf", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "docs/pilot/cue_sheet.md", "sha256": "24270f32853eb363fd329e85bffb0431dae8b84a619f03409e91241fe20551f8", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "anim/src/film/Film.tsx", "sha256": "1671bc0e89c7f2e10415468f46dc3a04101d8943edfb303098c703670198f137", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "media/voice/elevenlabs/N2.mp3", "sha256": "f8eabb5d5e15e09690a7532d23c5a8fffce83780852f60d41c28db235b5243d2", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "media/music/guitar.ogg", "sha256": "d85885d97a04f6b85eae032b93f20b941470d7356ee869c7a90175b5ea43f3b8", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "media/music/cello.ogg", "sha256": "1e50d9e513c37725e8d8f378787a87330b040505ec679f9e919b01f2f4eae25f", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "media/music/drone.ogg", "sha256": "7c7cb6b339318b5e9a7ff25b3380f4f3a55986626a286f4a056fa12d7607c86a", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "media/music/piano.ogg", "sha256": "419e37656856224227086df32d6d481a00a738961e08fca9f6147e472beea53e", "date": "2026-12-10"}
+{"stage": "6-sound", "artifact": "renders/tests/film_preview_music.mp4", "sha256": "8db84d1ac6748d6d3d0f624ba0261ef2a9f3178075efd7d511cecce1f866baad", "date": "2026-12-10"}

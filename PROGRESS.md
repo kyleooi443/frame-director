@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 6 (sound). The human director approved the 3D look on 2026-12-10, with changes: no year or place name in the corners, two shots fixed (2.5 and 5.10), sound effects that match the picture, and perhaps another voice for Narrator 2. Next: sounds, voice, music, then the 4K render.
+**Current stage:** stage 7 (final render). The human director approved stage 6 on 2026-12-10: the voice, the sound effects, the music and the transitions. The 4K render is running. Open before the film is final: the section name on the title card, and the AI disclosure.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -24,7 +24,8 @@
 - 2026-12-10: Rebuilt the picture as solid 3D sets: rooms, harbor, print shop, arcade, city wall, country, shore, plaza and classroom, with real shadows, sunbeams, bright windows, blurred distance and dust. The camera travels through every shot. Papers and maps lie on a 3D desk, and name labels follow the people. The storyboard text (`board.json`) is updated.
 - 2026-12-10: Manny recorded the second half of the narration again, so one voice reads the whole film. Nene's recording is kept as `media/voice/elevenlabs/N2_nene.mp3`.
 - 2026-12-10: Shots melt into each other, acts are separated by a moment of black, and the camera is calmer. Added sound effects to every shot, all real recordings, with one gunshot volley when the screen goes black after "sentenced to death".
-- 2026-12-10: Added music with the human director's permission: guitar in Act I (it stops for the three priests), cello in Act II, a low drone in Act IV that ends before the volley, and piano in Act V. All four recordings are CC0 or public domain. Waiting for the stage 6 gate.
+- 2026-12-10: Added music with the human director's permission: guitar in Act I (it stops for the three priests), cello in Act II, a low drone in Act IV that ends before the volley, and piano in Act V. All four recordings are CC0 or public domain. The stage 6 gate was approved the same day.
+- 2026-12-10: Started the final render with `scripts/render_final.py`. It draws every shot once in 4K. From that it makes the film with sound, a 1080p copy, and one silent file per shot (asked for by the human director). The title card still says "[Section]": when the name is known, only that shot is drawn again.
 
 ## Schedule (deadline 2026-12-11, hard)
 
