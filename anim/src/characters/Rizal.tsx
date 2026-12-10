@@ -154,11 +154,11 @@ const BackHair: React.FC = () => (
   </Part>
 );
 
-const Head: Character['Head'] = ({view, blink}) => (
+const head = (mustache: boolean): Character['Head'] => ({view, blink}) => (
   <>
     <Skull view={view} />
     <Eyes view={view} closed={blink} brow={9} />
-    {view === 'front' ? (
+    {mustache && view === 'front' ? (
       <g transform="translate(2 2)">
         <path
           d="M0 264 C10 255 28 256 40 263 C52 269 63 277 62 283 C59 289 47 286 39 283 C25 278 12 277 0 281 C-12 277 -25 278 -39 283 C-47 286 -59 289 -62 283 C-63 277 -52 269 -40 263 C-28 256 -10 255 0 264 Z"
@@ -168,7 +168,7 @@ const Head: Character['Head'] = ({view, blink}) => (
         <Line d="M36 270 C26 265 18 265 9 269" w={3} color="#75604f" />
       </g>
     ) : null}
-    {view === 'side' ? (
+    {mustache && view === 'side' ? (
       <path
         d="M-166 266 C-150 254 -130 257 -118 265 C-106 272 -98 279 -100 285 C-104 290 -114 287 -122 284 C-136 279 -150 279 -164 283 C-174 282 -174 272 -166 266 Z"
         fill="#3d2f27" stroke={INK} strokeWidth={5} strokeLinejoin="round"
@@ -185,5 +185,8 @@ export const Rizal: Character = {
   trousers: {color: '#39302c', light: '#5c4e46'},
   shoe: {color: '#241d1b', light: '#5a4c46'},
   Body: ({view}: {view: View}) => (view === 'front' ? <FrontBody /> : view === 'side' ? <SideBody /> : <BackBody />),
-  Head,
+  Head: head(true),
 };
+
+/** At twenty, in 1882, for the steamer scene. Leaving out the mustache is our choice, to show his age. */
+export const YoungRizal: Character = {...Rizal, name: 'rizal20', Head: head(false)};

@@ -1,3 +1,4 @@
+import {useId} from 'react';
 import {IdPrefix, Line, limb, Mirror, Part, SKIN, type View} from './ink';
 
 // The shared paper puppet. Every character has the same joints, so one motion works for all of them.
@@ -6,7 +7,17 @@ import {IdPrefix, Line, limb, Mirror, Part, SKIN, type View} from './ink';
 type Turn = [number, number]; // degrees at the shoulder or hip, then at the elbow or knee
 
 /** Positive angles swing a limb outward in the front and back views, and forward in the side view. `_L` is the character's own left. */
-export type Pose = {head?: number; armL?: Turn; armR?: Turn; legL?: Turn; legR?: Turn; blink?: boolean};
+export type Pose = {
+  head?: number; armL?: Turn; armR?: Turn; legL?: Turn; legR?: Turn; blink?: boolean;
+  /** Moves the whole body down, in units. Sitting needs about 100. */
+  y?: number;
+  /** Turns only the head to another view, such as looking at the viewer while walking sideways. */
+  look?: View;
+  /** A drawing in the hand. (0, 40) is the palm. One that `hangs` stays upright while the arm swings. */
+  holdL?: Held; holdR?: Held;
+};
+
+type Held = {item: React.ReactNode; hangs?: boolean};
 
 export type Character = {
   name: string;
@@ -23,12 +34,13 @@ export type Character = {
   Head: React.FC<{view: View; blink?: boolean}>;
 };
 
-const Arm: React.FC<{id: string; who: Character; view: View; turn: Turn}> = ({id, who, view, turn: [shoulder, elbow]}) => {
+const Arm: React.FC<{id: string; who: Character; view: View; turn: Turn; held?: Held}> = ({id, who, view, turn: [shoulder, elbow], held}) => {
   const {color, light, w, length, cuff} = who.sleeve;
   const {d, end} = limb(116, length - 116, elbow, w);
   return (
     <g transform={`rotate(${shoulder})`}>
       <g transform={`translate(${end[0]} ${end[1]}) rotate(${elbow})`}>
+        {held ? <g transform={held.hangs ? `rotate(${-shoulder - elbow} 0 40)` : undefined}>{held.item}</g> : null}
         {/* The thumb points at the body from the front, and forward from the side. */}
         <Mirror on={view === 'side'}>
           <Part
@@ -67,7 +79,8 @@ const Leg: React.FC<{id: string; who: Character; view: View; turn: Turn}> = ({id
     : 'M-57 16 C-62 32 -56 40 -41 40 L39 40 C54 40 58 32 53 16 C22 2 -26 2 -57 16 Z';
   return (
     <g transform={`rotate(${hip})`}>
-      <g transform={`translate(${end[0]} ${end[1]}) rotate(${-knee})`}>
+      {/* From the side, the ankle keeps the sole almost level. */}
+      <g transform={`translate(${end[0]} ${end[1]}) rotate(${side ? -knee + 0.8 * (knee - hip) : -knee})`}>
         <Part id={`foot_${id}`} d={foot} fill={who.shoe.bareFoot ? SKIN : who.shoe.color} light={who.shoe.bareFoot ? undefined : who.shoe.light} />
         {who.shoe.bareFoot ? <Part id={`slipper_${id}`} d={slipper} fill={who.shoe.color} light={who.shoe.light} ink={8} /> : null}
       </g>
@@ -90,11 +103,11 @@ export const Figure: React.FC<{who: Character; view: View; pose?: Pose}> = ({who
   // From the front, the character's own right is on the viewer's left. From behind it is the other way round.
   const [near, far] = view === 'front' ? (['R', 'L'] as const) : (['L', 'R'] as const);
   const turns = {armL, armR, legL, legR};
-  const arm = (s: 'L' | 'R') => <Arm id={s} who={who} view={view} turn={[turns[`arm${s}`][0] + (side ? 2 : 11), turns[`arm${s}`][1]]} />;
+  const arm = (s: 'L' | 'R') => <Arm id={s} who={who} view={view} turn={[turns[`arm${s}`][0] + (side ? 2 : 11), turns[`arm${s}`][1]]} held={pose[`hold${s}`]} />;
   const leg = (s: 'L' | 'R') => <Leg id={s} who={who} view={view} turn={turns[`leg${s}`]} />;
   return (
-    <IdPrefix.Provider value={`${who.name}-${view}`}>
-      <g transform={`translate(0 960) scale(${who.scale}) translate(0 -960)`}>
+    <IdPrefix.Provider value={useId()}>
+      <g transform={`translate(0 960) scale(${who.scale}) translate(0 ${(pose.y ?? 0) - 960})`}>
         {side ? (
           <>
             <g transform="translate(-6 404)">{arm(far)}</g>
@@ -114,7 +127,7 @@ export const Figure: React.FC<{who: Character; view: View; pose?: Pose}> = ({who
         )}
         {Over ? <Over view={view} /> : null}
         <g transform={`translate(0 356) rotate(${pose.head ?? 0}) scale(${who.headScale ?? 1}) translate(0 -356)`}>
-          <Head view={view} blink={pose.blink} />
+          <Head view={pose.look ?? view} blink={pose.blink} />
         </g>
       </g>
     </IdPrefix.Provider>
