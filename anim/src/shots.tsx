@@ -4,6 +4,12 @@ import {Closing, Feed, GlassCase, Indolence, Network, PisaChart, Split} from './
 import {Bagumbayan, Censor, CourtMartial, Demands, Ledger, Passport, Registry, Surveillance, ThirtyFive} from './docs/Docs';
 import {DapitanMap, LagunaMap, VoyageMap} from './maps/Maps';
 import {BerlinScene, BrothersScene, DapitanScene, SteamerScene} from './scenes/scenes';
+import {Group} from './characters/Group';
+import {Bonifacio, Burgos, CivilGuard, DelPilar, Despujol, Friar, Gomez, Judge, Katipunero, KatipuneroHat, LopezJaena, PupilBoy, PupilGirl, StudentBowler, StudentMustache, Teacher, Valenzuela, Ventura, Zamora} from './characters/cast';
+import type {Pose} from './characters/Figure';
+import {point, pop, talk, walk} from './characters/motions';
+import {Paciano} from './characters/Paciano';
+import {Rizal} from './characters/Rizal';
 import {C} from './style';
 import {ActCard, Credit, Label, Pan, Paper, Print, TitleCard, Vignette, YearTag} from './ui';
 
@@ -21,12 +27,50 @@ const Two: React.FC<{split: number; a: React.ReactNode; b: React.ReactNode}> = (
   );
 };
 
-const Portrait: React.FC<{src: string; w: number; h: number; name?: string; credit: string; year?: string; filter?: string}> = ({src, w, h, name, credit, year, filter}) => (
+const Portrait: React.FC<{src: string; w: number; h: number; name?: string; credit: string; year?: string; filter?: string; x?: number; children?: React.ReactNode}> = ({src, w, h, name, credit, year, filter, x = 960, children}) => (
   <Paper>
-    <Print src={src} w={w} h={h} x={960} y={500} rot={-1.5} zoom={[1, 1.1]} filter={filter} />
-    {name && <Label x={960} y={500 + h / 2 + 70} text={name} size={44} delay={8} />}
+    <Print src={src} w={w} h={h} x={x} y={500} rot={-1.5} zoom={[1, 1.1]} filter={filter} />
+    {name && <Label x={x} y={500 + h / 2 + 70} text={name} size={44} delay={8} />}
+    {children}
     {year && <YearTag text={year} />}
     <Credit text={credit} />
+  </Paper>
+);
+
+// Drawn cast beats beside the archival prints. Times in pose and move are seconds into the shot.
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** Two people taking turns to speak, `period` seconds each. */
+const turns = (t: number, period: number, first: boolean) => clamp01(0.5 + (first ? 1.6 : -1.6) * Math.sin((Math.PI * t) / period));
+const nod = (t: number): Pose => ({head: -3 + 2.5 * Math.sin(t * 2.4)});
+const STRIDE_PX = 152; // one stride (0.61 m) at s = 0.42
+
+/** "Andres Bonifacio had sent Pio Valenzuela...": the two portraits. */
+const A45Portraits: React.FC = () => (
+  <Paper>
+    <Print src="archival/act4/bonifacio.jpg" w={500} h={631} x={600} y={480} rot={-2} />
+    <Print src="archival/act4/valenzuela.jpg" w={460} h={634} x={1320} y={480} rot={2} delay={90} />
+    <Label x={600} y={850} text="Andrés Bonifacio" size={40} />
+    <Label x={1320} y={850} text="Pío Valenzuela" size={40} delay={90} />
+    <YearTag text="1896" />
+    <Credit text={`Portraits · ${PD}`} />
+  </Paper>
+);
+
+/** "When educational institutions fail to teach rigorous reading...": a classroom today, drawn. */
+const Classroom: React.FC = () => (
+  <Paper>
+    <div style={{position: 'absolute', left: 690, top: 200, width: 620, height: 400, backgroundColor: '#2f4a3c', border: `10px solid ${C.ink}`, borderRadius: 6, boxShadow: 'inset 0 0 60px rgba(0,0,0,0.35)'}} />
+    <Group members={[
+      {who: Teacher, x: 540, y: 900, s: 0.44, pose: (t) => point(t, pop((t - 0.8) / 0.5))},
+      ...[PupilBoy, PupilGirl, PupilBoy, PupilGirl].map((who, i) => ({
+        who, x: 800 + i * 220, y: 1050, s: 0.46, view: 'back' as const, at: 6 + i * 5,
+        pose: (t: number) => {
+          const h = i === 2 ? pop((t - 4.4) / 0.5) * (1 - clamp01((t - 6.6) / 0.6)) : 0;
+          return {armR: [100 * h, 62 * h] as [number, number]};
+        },
+      })),
+    ]} />
+    <Credit text="Illustration: our own drawing" />
   </Paper>
 );
 
@@ -48,14 +92,41 @@ export const SHOTS: Record<string, React.FC> = {
   ),
   'A1-2': () => <Portrait src="archival/act1/teodora.jpg" w={480} h={646} name="Doña Teodora Alonso" credit={`Teodora Alonso · ${PD}`} year="1871" />,
   'A1-3': LagunaMap,
-  'A1-4': () => <Portrait src="archival/act1/gomburza.jpg" w={520} h={780} name="Gómez · Burgos · Zamora" credit={`The three priests (Gomburza) · ${PD}`} year="1872" />,
-  'A1-5': () => <Portrait src="archival/act1/burgos.jpg" w={340} h={795} name="Fr. José Burgos" credit={`José Burgos, published 1913 · ${PD}`} />,
+  'A1-4': () => (
+    <Portrait src="archival/act1/gomburza.jpg" w={520} h={780} x={620} name="Gómez · Burgos · Zamora" credit={`The three priests (Gomburza) · ${PD}`} year="1872">
+      {/* At the garrote line the three close their eyes: a moment of silence, nothing shown. */}
+      <Group members={[Gomez, Burgos, Zamora].map((who, i) => ({who, x: 1210 + i * 210, y: 910, s: 0.42, at: 106 + i * 12, pose: (t: number) => (t > 8.7 ? {blink: true, y: 6} : {})}))} />
+    </Portrait>
+  ),
+  'A1-5': () => (
+    <Portrait src="archival/act1/burgos.jpg" w={340} h={795} x={520} name="Fr. José Burgos" credit={`José Burgos, published 1913 · ${PD}`}>
+      {/* Burgos teaches Paciano; at "Paciano quit" Burgos is gone and Paciano turns and walks home. */}
+      <Group members={[
+        {who: Burgos, x: 1010, y: 920, s: 0.42, view: 'side', flip: true, at: 14, pose: (t) => (t < 4.5 ? talk(t, 0.8) : {}), move: (t) => ({fade: 1 - clamp01((t - 4.5) / 0.6)})},
+        {
+          who: Paciano, x: 1340, y: 920, s: 0.42, view: 'side', at: 26,
+          pose: (t) => (t < 5.2 ? nod(t) : walk(1.5 * (t - 5.2))),
+          move: (t) => {
+            const spin = clamp01((t - 4.8) / 0.3);
+            return {sx: Math.max(0.12, Math.abs(Math.cos(Math.PI * spin))) * (spin < 0.5 ? 1 : -1), dx: Math.max(0, t - 5.2) * 1.5 * STRIDE_PX};
+          },
+        },
+      ]} />
+    </Portrait>
+  ),
   'A1-6': BrothersScene,
   'A1-7': Registry,
 
   'A2-0': () => <ActCard num="ACT II" title="The Madrid Reality" />,
   'A2-1': VoyageMap,
-  'A2-2': () => <Portrait src="archival/open/rizal_1883.jpg" w={560} h={786} name="José Rizal, 1883" credit={`Portrait of José Rizal, 1883 · ${PD}`} />,
+  'A2-2': () => (
+    <Portrait src="archival/open/rizal_1883.jpg" w={560} h={786} x={600} name="José Rizal, 1883" credit={`Portrait of José Rizal, 1883 · ${PD}`}>
+      <Group members={[
+        {who: StudentBowler, x: 1230, y: 910, s: 0.42, view: 'side', flip: true, at: 138, pose: (t) => talk(t, turns(t, 1.7, true))},
+        {who: StudentMustache, x: 1560, y: 910, s: 0.42, view: 'side', at: 150, pose: (t) => talk(t, turns(t, 1.7, false))},
+      ]} />
+    </Portrait>
+  ),
   'A2-3': () => (
     <Two split={0.35}
       a={<AbsoluteFill><Pan src="archival/act2/ilustrados_1890.jpg" iw={2000} ih={1029} from={{x: 1000, y: 520, w: 1900}} to={{x: 980, y: 470, w: 1300}} filter="sepia(0.3)" /><Vignette /><Credit text={`Filipino expatriates in Spain, c. 1890 · ${PD}`} /></AbsoluteFill>}
@@ -64,6 +135,10 @@ export const SHOTS: Record<string, React.FC> = {
         <Print src="archival/act2/lopez_jaena.jpg" w={420} h={520} x={1360} y={470} rot={2} delay={6} />
         <Label x={560} y={880} text="Marcelo H. del Pilar" size={38} />
         <Label x={1360} y={820} text="Graciano López Jaena" size={38} delay={6} />
+        <Group members={[
+          {who: DelPilar, x: 880, y: 930, s: 0.34, view: 'side', flip: true, at: 14, pose: (t) => talk(t, 0.6 * turns(t, 2.2, true))},
+          {who: LopezJaena, x: 1045, y: 930, s: 0.34, view: 'side', at: 22, pose: (t) => talk(t, 0.6 * turns(t, 2.2, false))},
+        ]} />
         <YearTag text="1889" />
         <Credit text={`Portraits · ${PD}`} />
       </Paper>}
@@ -84,6 +159,7 @@ export const SHOTS: Record<string, React.FC> = {
           <Label key={t} x={0} y={i * 130} text={t} size={64} align="left" delay={Math.round(60 + i * 30)} />
         ))}
       </div>
+      <Group members={[CivilGuard, Judge, Friar].map((who, i) => ({who, x: 1130 + i * 230, y: 1015, s: 0.32, at: 60 + i * 30}))} />
       <YearTag text="1887" />
       <Credit text={`Noli Me Tángere, first edition, Berlin 1887 · ${PD}`} />
     </Paper>
@@ -93,6 +169,8 @@ export const SHOTS: Record<string, React.FC> = {
     <Paper>
       <Print src="archival/act3/fili_1891.jpg" w={600} h={893} x={960} y={520} rot={-1} zoom={[1, 1.08]} />
       <Label x={1520} y={400} text="Ghent" size={60} delay={10} />
+      <Group members={[{who: Ventura, x: 400, y: 900, s: 0.42, at: 150}]} />
+      <Label x={400} y={960} text="Valentin Ventura" size={34} delay={160} />
       <YearTag text="1891" />
       <Credit text={`El Filibusterismo cover, dedicated to Gómez, Burgos and Zamora · ${PD}`} />
     </Paper>
@@ -120,6 +198,7 @@ export const SHOTS: Record<string, React.FC> = {
       <DapitanMap />
       <Print src="archival/act4/despujol.jpg" w={240} h={380} x={250} y={560} rot={-2} border={10} delay={10} />
       <Label x={250} y={785} text="Gov.-Gen. Despujol" size={30} delay={28} />
+      <Group members={[{who: Despujol, x: 480, y: 800, s: 0.3, at: 24, pose: (t) => point(t, pop((t - 1.6) / 0.4))}]} />
     </AbsoluteFill>
   ),
   'A4-3': () => (
@@ -132,14 +211,35 @@ export const SHOTS: Record<string, React.FC> = {
   ),
   'A4-4': DapitanScene,
   'A4-5': () => (
-    <Paper>
-      <Print src="archival/act4/bonifacio.jpg" w={500} h={631} x={600} y={480} rot={-2} />
-      <Print src="archival/act4/valenzuela.jpg" w={460} h={634} x={1320} y={480} rot={2} delay={90} />
-      <Label x={600} y={850} text="Andrés Bonifacio" size={40} />
-      <Label x={1320} y={850} text="Pío Valenzuela" size={40} delay={90} />
-      <YearTag text="1896" />
-      <Credit text={`Portraits · ${PD}`} />
-    </Paper>
+    <>
+      {/* "In August 1896, the Katipunan started the revolution." */}
+      <Sequence durationInFrames={146}>
+        <Paper>
+          <Label x={960} y={150} text="The Katipunan" size={58} delay={6} />
+          <Group members={[
+            {who: KatipuneroHat, x: 700, y: 940, s: 0.46, at: 8},
+            {who: Bonifacio, x: 960, y: 940, s: 0.46},
+            {who: Katipunero, x: 1220, y: 940, s: 0.46, at: 16},
+          ]} />
+          <YearTag text="1896" />
+          <Credit text="Illustration: our own drawing" />
+        </Paper>
+      </Sequence>
+      <Sequence from={146} durationInFrames={184}><A45Portraits /></Sequence>
+      {/* "...Rizal argued against an armed uprising..." */}
+      <Sequence from={330}>
+        <Paper>
+          <Label x={960} y={150} text="Dapitan, 1896" size={54} delay={6} />
+          <Group members={[
+            {who: Valenzuela, x: 800, y: 940, s: 0.46, view: 'side', flip: true, at: 0, pose: nod},
+            {who: Rizal, x: 1110, y: 940, s: 0.46, view: 'side', at: 6, pose: (t) => talk(t, 0.9)},
+          ]} />
+          <Label x={800} y={1000} text="Pío Valenzuela" size={32} delay={14} />
+          <Label x={1110} y={1000} text="José Rizal" size={32} delay={20} />
+          <Credit text="Illustration: our own drawing" />
+        </Paper>
+      </Sequence>
+    </>
   ),
   'A4-6': () => (
     <Two split={0.4}
@@ -167,7 +267,7 @@ export const SHOTS: Record<string, React.FC> = {
     />
   ),
   'A5-4': Feed,
-  'A5-5': Split,
+  'A5-5': () => <Two split={0.584} a={<Split />} b={<Classroom />} />,
   'A5-6': Network,
   'A5-7': GlassCase,
   'A5-8': Closing,

@@ -1,4 +1,7 @@
 import React from 'react';
+import {Group} from '../characters/Group';
+import {Payo} from '../characters/cast';
+import {point, pop} from '../characters/motions';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F} from '../style';
 import {Credit, Label, Paper, Print, Recreation, Rise, YearTag, ease, tween, useFade, useLinear, useProgress} from '../ui';
@@ -142,14 +145,17 @@ export const Censor: React.FC = () => (
   <Paper>
     <Print src="archival/act3/terrero.jpg" w={430} h={615} x={420} y={500} rot={-2.5} />
     <Label x={420} y={870} text="Gov.-Gen. Emilio Terrero" size={36} />
-    <Sheet w={880} h={640} x={1270} y={520} rot={1.5}>
+    <Sheet w={820} h={640} x={1200} y={520} rot={1.5}>
       <div style={{fontSize: 30, letterSpacing: 3}}>COMISIÓN PERMANENTE DE CENSURA</div>
       <div style={{fontStyle: 'italic', fontSize: 26, marginBottom: 30}}>Manila · 1887</div>
       <div style={{fontSize: 34}}>Obra examinada:</div>
       <div style={{fontFamily: F.title, fontStyle: 'italic', fontSize: 70, marginBottom: 20}}>Noli Me Tángere</div>
       <Line w="90%" /><Line w="75%" /><Line w="85%" />
     </Sheet>
-    <Stamp text="SUBVERSIVA" x={1330} y={700} at={0.45} size={80} />
+    <Stamp text="SUBVERSIVA" x={1260} y={700} at={0.45} size={80} />
+    {/* "...while the Archbishop of Manila formally banned the book": he points at the report as the stamp lands. */}
+    <Group members={[{who: Payo, x: 1765, y: 980, s: 0.38, flip: true, at: 96, pose: (t) => point(t, pop((t - 3.9) / 0.4))}]} />
+    <Label x={1690} y={1030} text="Archbishop of Manila" size={26} delay={104} />
     <Credit text="Emilio Terrero, engraving · Wikimedia Commons (PD)" />
     <Recreation text="Report: recreation" />
   </Paper>
