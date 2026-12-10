@@ -16,22 +16,28 @@ export const C = {
   night: '#14151b',
 };
 
+// Type (2026-12-10, after a search for faces that fit the Rizal era; all SIL OFL from Google Fonts, see licenses.csv):
+// Bodoni Moda for titles: the Didone style that 19th-century Spanish printing took from Bodoni.
+// Old Standard TT for text and labels: drawn after late-19th-century "Modern" book type, the type of Rizal's own books.
+// Pinyon Script for handwriting: a copperplate hand, as in the period's letters and registers.
+// Funnel Sans for the present-day screens of Act V (the team's own sites use it).
 export const F = {
-  title: 'NotoSerifDisplay',
-  label: 'NotoSansXCond',
-  body: 'NotoSans',
-  serif: 'NotoSerif',
+  title: 'BodoniModa',
+  label: 'OldStandard',
+  body: 'OldStandard',
+  serif: 'OldStandard',
+  script: 'PinyonScript',
+  ui: 'FunnelSans',
 };
 
 const FONTS: [string, string, string, string][] = [
-  [F.title, 'fonts/NotoSerifDisplay-Black.ttf', '900', 'normal'],
-  [F.title, 'fonts/NotoSerifDisplay-Regular.ttf', '400', 'normal'],
-  [F.title, 'fonts/NotoSerifDisplay-Italic.ttf', '400', 'italic'],
-  [F.label, 'fonts/NotoSans-ExtraCondensedBlack.ttf', '900', 'normal'],
-  [F.body, 'fonts/NotoSans-SemiBold.ttf', '600', 'normal'],
-  [F.body, 'fonts/NotoSans-Bold.ttf', '700', 'normal'],
-  [F.serif, 'fonts/NotoSerif-Regular.ttf', '400', 'normal'],
-  [F.serif, 'fonts/NotoSerif-Italic.ttf', '400', 'italic'],
+  [F.title, 'fonts/BodoniModa.ttf', '400 900', 'normal'],
+  [F.title, 'fonts/BodoniModa-Italic.ttf', '400 900', 'italic'],
+  [F.body, 'fonts/OldStandard-Regular.ttf', '400', 'normal'],
+  [F.body, 'fonts/OldStandard-Italic.ttf', '400', 'italic'],
+  [F.body, 'fonts/OldStandard-Bold.ttf', '700', 'normal'],
+  [F.script, 'fonts/PinyonScript-Regular.ttf', '400', 'normal'],
+  [F.ui, 'fonts/FunnelSans.ttf', '300 800', 'normal'],
 ];
 
 // Load fonts once, before the first frame is captured, so no frame renders with a fallback font.
