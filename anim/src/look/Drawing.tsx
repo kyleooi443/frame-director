@@ -22,6 +22,9 @@ type DrawingProps = {
   children: React.ReactNode;
 };
 
+/** Share of a lit drawing's own color that no light can take away, so a character looks the same in every scene. */
+const OWN_COLOR = 0.35;
+
 /**
  * A 2D vector drawing on a flat plane in a three.js scene. The drawing's point (0, 0) lands on `position`.
  * It is redrawn whenever its content changes, and the render waits until the new drawing is on screen.
@@ -75,7 +78,7 @@ export const Drawing: React.FC<DrawingProps> = ({box, unit, sharpness = 2, posit
       <mesh position={[(x + w / 2) * unit, -(y + h / 2) * unit, 0]} renderOrder={order} castShadow={lit} userData={{depth}}>
         <planeGeometry args={[w * unit, h * unit]} />
         {lit
-          ? <meshStandardMaterial map={texture} transparent alphaTest={0.02} roughness={1} />
+          ? <meshStandardMaterial map={texture} emissiveMap={texture} emissive="#ffffff" emissiveIntensity={OWN_COLOR} transparent alphaTest={0.02} roughness={1} />
           : <meshBasicMaterial map={texture} transparent alphaTest={0.02} toneMapped={false} />}
       </mesh>
     </group>

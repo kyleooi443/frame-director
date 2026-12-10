@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import './style';
 import timing from './data/timing.json';
+import {MotionSheet} from './MotionSheet';
 import {Smoke} from './Smoke';
 import {ShotPreview, TOTAL, Video} from './Video';
 
@@ -11,6 +12,7 @@ export const Root: React.FC = () => (
     <Composition id="Video" component={Video} durationInFrames={TOTAL} {...base} />
     <Composition id="Shot" component={ShotPreview} durationInFrames={600} {...base} defaultProps={{id: 'O0'}}
       calculateMetadata={({props}) => ({durationInFrames: timing.find((t) => t.id === props.id)?.frames ?? 60})} />
+    <Composition id="MotionSheet" component={MotionSheet} durationInFrames={240} {...base} />
     <Composition id="Smoke" component={Smoke} durationInFrames={60} {...base} />
   </>
 );
