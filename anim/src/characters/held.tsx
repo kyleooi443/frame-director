@@ -41,3 +41,15 @@ export const Sheet: React.FC = () => (
     </Part>
   </g>
 );
+
+/** An open book held up to read, for a hand reaching forward in the side view. */
+export const Book: React.FC = () => (
+  <g transform="rotate(-24)">
+    <Part id="book" d="M-10 26 L66 6 L142 26 L142 150 L66 130 L-10 150 Z" fill="#7a2e26" light="#a3483c" ink={6} />
+    <Part id="pages" d="M-2 30 L66 14 L134 30 L134 142 L66 126 L-2 142 Z" fill="#f2e8d2" light="#fffaf0" ink={4}>
+      <Line d="M66 14 V126" w={4} color="#8a8070" />
+      {[44, 62, 80, 98].map((y) => <Line key={y} d={`M8 ${y + 4} L58 ${y - 8}`} w={3} color="#9a9080" />)}
+      {[44, 62, 80, 98].map((y) => <Line key={-y} d={`M74 ${y - 8} L124 ${y + 4}`} w={3} color="#9a9080" />)}
+    </Part>
+  </g>
+);

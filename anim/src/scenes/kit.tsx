@@ -10,7 +10,7 @@ import React, {use, useMemo} from 'react';
 import {continueRender, delayRender, cancelRender, staticFile} from 'remotion';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {mergeGeometries, mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {inkLine, useSeconds} from './Stage3D';
 
 export type V3 = THREE.Vector3Tuple;
@@ -324,7 +324,7 @@ export const capiz = () => paint('capiz', (g, r, w, h) => {
 
 // ---------- images from media/ for set dressing (book covers, printed sheets) ----------
 
-const IMAGES = ['archival/act2/la_solidaridad_1.jpg', 'archival/act3/noli_1887.jpg', 'archival/act3/fili_1891.jpg'];
+const IMAGES = ['archival/act2/la_solidaridad_1.jpg', 'archival/act3/noli_1887.jpg', 'archival/act3/fili_1891.jpg', 'archival/act4/liga_estatuto_1892.jpg'];
 const images: Record<string, THREE.Texture> = {};
 const holdImages = delayRender('preload set images');
 const imagesReady: Promise<void> = Promise.all(IMAGES.map((f) => new THREE.TextureLoader().loadAsync(staticFile(f)).then((t) => {
@@ -561,7 +561,7 @@ export const Clouds: React.FC<{n?: number; seed?: number; y?: [number, number]; 
  * A mountain range as a flat backdrop at depth `z`: a ridge line from layered sine waves, the colour fading to `haze`
  * at its foot (air between us and it). `trees` adds a bumpy canopy edge for near hills.
  */
-export const Ridge: React.FC<{z: number; h: number; color: string; haze: string; w?: number; seed?: number; x?: number; base?: number; trees?: number; peaks?: number}> = ({z, h, color, haze, w = 700, seed = 1, x = 0, base = -4, trees = 0, peaks = 1}) => {
+export const Ridge: React.FC<{z: number; h: number; color: string; haze: string; w?: number; seed?: number; x?: number; base?: number; trees?: number; peaks?: number; taper?: boolean}> = ({z, h, color, haze, w = 700, seed = 1, x = 0, base = -4, trees = 0, peaks = 1, taper = false}) => {
   const geo = useMemo(() => {
     const r = rng(seed);
     const N = 420;
@@ -572,6 +572,8 @@ export const Ridge: React.FC<{z: number; h: number; color: string; haze: string;
       const u = i / N, X = (u - 0.5) * w;
       let y = h * (0.5 + 0.28 * Math.sin(u * 5.1 * peaks + ph[0]) + 0.14 * Math.sin(u * 13 * peaks + ph[1]) + 0.07 * Math.sin(u * 37 + ph[2]) + 0.03 * Math.sin(u * 90 + ph[3]));
       if (trees) y += trees * Math.pow(Math.abs(Math.sin(u * w * 0.9 + ph[1])), 0.5);
+      // a lone massif: slopes down to the plain at both ends
+      if (taper) y = base + (y - base) * Math.pow(Math.sin(Math.PI * u), 0.8);
       pos.push(X, base, 0, X, y, 0);
       col.push(foot.r, foot.g, foot.b, top.r, top.g, top.b);
       if (i < N) {
@@ -722,6 +724,108 @@ export const Palm: React.FC<{at: V3; h?: number; lean?: number; dir?: number; se
       </group>
     </group>
   );
+};
+
+const caneTex = () => paint('cane', (g, r, w, h) => {
+  // a clump of sugar cane: jointed stalks, and long leaves arching out to both sides
+  g.clearRect(0, 0, w, h);
+  for (let i = 0; i < 5; i++) {
+    const x = w * (0.36 + 0.28 * r()), lean = (r() - 0.5) * w * 0.12, top = h * (0.24 + 0.12 * r());
+    const stalk = () => {
+      g.beginPath();
+      g.moveTo(x, h);
+      g.quadraticCurveTo(x + lean * 0.3, (h + top) / 2, x + lean, top);
+      g.stroke();
+    };
+    g.strokeStyle = '#26301a';
+    g.lineWidth = 11;
+    stalk();
+    g.strokeStyle = shade('#a3a957', (r() - 0.5) * 0.16);
+    g.lineWidth = 6;
+    stalk();
+  }
+  for (let i = 0; i < 34; i++) {
+    const x0 = w * (0.42 + 0.16 * r()), y0 = h * (0.1 + 0.55 * r());
+    const side = i % 2 ? -1 : 1, len = w * (0.24 + 0.16 * r()), droop = h * (0.04 + 0.2 * r());
+    g.fillStyle = shade('#5a943f', (r() - 0.5) * 0.3 + (y0 / h - 0.35) * -0.25);
+    g.strokeStyle = '#1d2b16';
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.moveTo(x0, y0);
+    g.quadraticCurveTo(x0 + side * len * 0.55, y0 - h * 0.1, x0 + side * len, y0 + droop);
+    g.quadraticCurveTo(x0 + side * len * 0.5, y0 - h * 0.06 + 12, x0, y0 + 12);
+    g.closePath();
+    g.fill();
+    g.stroke();
+  }
+}, 256, 512);
+
+/** A field of sugar cane: thousands of crossed, alpha-cut cards in one instanced mesh, swaying a little. */
+export const Cane: React.FC<{x: [number, number]; z: [number, number]; gap?: number; h?: number; seed?: number}> = ({x: [x0, x1], z: [z0, z1], gap = 0.8, h = 2.6, seed = 5}) => {
+  const t = useSeconds();
+  const field = useMemo(() => {
+    const card = new THREE.PlaneGeometry(0.55, 1);
+    card.translate(0, 0.5, 0);
+    const map = caneTex();
+    const depth = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.5});
+    const r = rng(seed);
+    const spots: {x: number; z: number; s: number; yaw: number; ph: number}[] = [];
+    for (let z = z0; z <= z1; z += gap) for (let x = x0; x <= x1; x += gap * 0.7) spots.push({x: x + (r() - 0.5) * 0.3, z: z + (r() - 0.5) * 0.2, s: h * (0.8 + 0.35 * r()), yaw: r() * Math.PI, ph: r() * 6});
+    const inst = new THREE.InstancedMesh(mergeGeometries([card, card.clone().rotateY(Math.PI / 2)]), new THREE.MeshStandardMaterial({map, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8}), spots.length);
+    Object.assign(inst, {castShadow: true, receiveShadow: true, customDepthMaterial: depth, frustumCulled: false});
+    inst.userData.depth = depth;
+    return {inst, spots};
+  }, [x0, x1, z0, z1, gap, h, seed]);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  field.spots.forEach((s, i) => {
+    e.set(0.05 * Math.sin(t * 1.3 + s.ph + s.x * 0.2), s.yaw, 0.05 * Math.sin(t * 1.1 + s.ph));
+    field.inst.setMatrixAt(i, m.compose(v.set(s.x, 0, s.z), q.setFromEuler(e), sc.set(s.s, s.s, s.s)));
+  });
+  field.inst.instanceMatrix.needsUpdate = true;
+  return <primitive object={field.inst} />;
+};
+
+const spineTex = () => paint('spine', (g, r, w, h) => {
+  // white, so each book's cloth colour tints it: two dark bands and a pale title label
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(0,0,0,0.4)';
+  g.fillRect(0, h * 0.08, w, h * 0.03);
+  g.fillRect(0, h * 0.88, w, h * 0.03);
+  g.fillStyle = '#ffeec0';
+  g.fillRect(w * 0.18, h * 0.2, w * 0.64, h * 0.12);
+}, 64, 256);
+
+/** A shelf run of books: one instanced mesh, each book its own thickness, height and cloth colour, with gaps. */
+export const Books: React.FC<{at: V3; shelves: number[]; width: number; depth?: number; seed?: number}> = ({at, shelves, width, depth = 0.22, seed = 3}) => {
+  const key = shelves.join();
+  const mesh = useMemo(() => {
+    const r = rng(seed);
+    const cloth = ['#6e2a24', '#2f4a3a', '#2b3550', '#8a6a3c', '#1f1c1a', '#5a3a26', '#7a5a2a', '#3c2a3e', '#a08a64'];
+    const books: [number, number, number, number, string][] = [];
+    for (const y of key.split(',').map(Number)) {
+      for (let x = -width / 2 + 0.02; x < width / 2 - 0.06;) {
+        if (r() < 0.03) {
+          x += 0.05;
+          continue;
+        }
+        const w = 0.022 + 0.034 * r();
+        books.push([x + w / 2, y, w, 0.17 + 0.09 * r(), cloth[Math.floor(r() * cloth.length)]]);
+        x += w + 0.002;
+      }
+    }
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    geo.translate(0, 0.5, 0);
+    const inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({map: spineTex(), roughness: 0.75}), books.length);
+    const M = new THREE.Matrix4(), col = new THREE.Color();
+    books.forEach(([x, y, w, h, c], i) => {
+      inst.setMatrixAt(i, M.makeScale(w, h, depth * (0.85 + 0.15 * r())).setPosition(x, y, 0));
+      inst.setColorAt(i, col.set(c));
+    });
+    Object.assign(inst, {castShadow: true, receiveShadow: true, frustumCulled: false});
+    return inst;
+  }, [key, width, depth, seed]);
+  return <primitive object={mesh} position={at} />;
 };
 
 /** A loose flock crossing the sky, wings beating. */
