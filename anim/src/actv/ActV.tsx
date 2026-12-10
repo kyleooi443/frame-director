@@ -16,7 +16,7 @@ export const Indolence: React.FC = () => {
       <Print src="archival/act2/la_solidaridad_2.jpg" w={440} h={660} x={360} y={520} rot={-2} />
       <div style={{position: 'absolute', left: 700, top: 150, width: 1120}}>
         <div style={{fontFamily: F.title, fontStyle: 'italic', fontSize: 70, color: C.ink, lineHeight: 1.05}}>Sobre la indolencia de los filipinos</div>
-        <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 32, color: '#5b4a3a', marginTop: 10}}>“On the Indolence of the Filipinos” · La Solidaridad, 1890</div>
+        <div style={{fontFamily: F.ui, fontWeight: 600, fontSize: 32, color: '#5b4a3a', marginTop: 10}}>“On the Indolence of the Filipinos” · La Solidaridad, 1890</div>
         <div style={{display: 'flex', gap: 18, marginTop: 60, flexWrap: 'wrap'}}>
           {chips.map((c, i) => {
             const o = interpolate(frame, [(0.42 + i * 0.06) * d, (0.42 + i * 0.06) * d + 10], [0, 1], clampT);
@@ -74,12 +74,12 @@ export const PisaChart: React.FC = () => {
   const grid = [300, 350, 400, 450];
   return (
     <Paper>
-      <div style={{position: 'absolute', left: 150, top: 190, fontFamily: F.body, fontWeight: 600, fontSize: 34, color: '#5b4a3a'}}>
+      <div style={{position: 'absolute', left: 150, top: 190, fontFamily: F.ui, fontWeight: 600, fontSize: 34, color: '#5b4a3a'}}>
         <Rise text="Philippines · PISA reading" delay={4} />
       </div>
       <div style={{position: 'absolute', left: 140, top: 236, fontFamily: F.label, fontWeight: 900, fontSize: 230, lineHeight: 1, color: C.ink, fontVariantNumeric: 'tabular-nums',
         opacity: interpolate(frame, [T0 - 6, T0 + 4], [0, 1], clampT)}}>{Math.round(Math.min(367, Math.max(340, value)))}</div>
-      <div style={{position: 'absolute', left: 150, top: 490, width: 520, fontFamily: F.body, fontWeight: 600, fontSize: 28, lineHeight: 1.35, color: '#5b4a3a',
+      <div style={{position: 'absolute', left: 150, top: 490, width: 520, fontFamily: F.ui, fontWeight: 600, fontSize: 28, lineHeight: 1.35, color: '#5b4a3a',
         opacity: interpolate(frame, [T0, T0 + 14], [0, 1], clampT)}}>
         mean reading score of 15-year-olds. The scale was set so that the OECD average was 500 in 2000.
       </div>
@@ -87,13 +87,13 @@ export const PisaChart: React.FC = () => {
         {grid.map((v, i) => (
           <g key={v}>
             <line x1={X0} x2={X0 + (X1 - X0 + 60) * tween(frame, i * 2, i * 2 + 14, 0, 1)} y1={y(v)} y2={y(v)} stroke="rgba(43,34,28,0.16)" strokeWidth={2} />
-            <text x={X0 - 22} y={y(v) + 9} textAnchor="end" style={{fontFamily: F.body, fontWeight: 600, fontSize: 26, fill: 'rgba(43,34,28,0.55)'}}
+            <text x={X0 - 22} y={y(v) + 9} textAnchor="end" style={{fontFamily: F.ui, fontWeight: 600, fontSize: 26, fill: 'rgba(43,34,28,0.55)'}}
               opacity={tween(frame, 3 + i * 2, 15 + i * 2, 0, 1)}>{v}</text>
           </g>
         ))}
         <line x1={X0} x2={X0 + (X1 - X0 + 60) * tween(frame, 8, 26, 0, 1)} y1={y(500)} y2={y(500)} stroke={C.ink} strokeWidth={3} strokeDasharray="12 10" />
-        <text x={X0 - 22} y={y(500) + 9} textAnchor="end" style={{fontFamily: F.body, fontWeight: 700, fontSize: 26, fill: C.ink}} opacity={tween(frame, 10, 24, 0, 1)}>500</text>
-        <text x={X0 + 10} y={y(500) - 18} style={{fontFamily: F.body, fontWeight: 600, fontSize: 26, fill: C.ink}} opacity={tween(frame, 14, 30, 0, 1)}>OECD average when the scale was set (2000)</text>
+        <text x={X0 - 22} y={y(500) + 9} textAnchor="end" style={{fontFamily: F.ui, fontWeight: 700, fontSize: 26, fill: C.ink}} opacity={tween(frame, 10, 24, 0, 1)}>500</text>
+        <text x={X0 + 10} y={y(500) - 18} style={{fontFamily: F.ui, fontWeight: 600, fontSize: 26, fill: C.ink}} opacity={tween(frame, 14, 30, 0, 1)}>OECD average when the scale was set (2000)</text>
         {pr > 0 && <path d={area} fill={C.red} opacity={0.1} />}
         {pr > 0 && <path d={line} fill="none" stroke={C.red} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
         {PISA.map((p, i) => {
@@ -105,7 +105,7 @@ export const PisaChart: React.FC = () => {
               {reached >= 0 && <>
                 <circle cx={pts[i][0]} cy={pts[i][1]} r={11 * k} fill={C.red} stroke={C.paper} strokeWidth={4} />
                 <text x={pts[i][0]} y={pts[i][1] - 30} textAnchor="middle" style={{fontFamily: F.label, fontWeight: 900, fontSize: 38, fill: C.ink}} opacity={k}>{p.score}</text>
-                <text x={x(p.year)} y={Y0 + 88} textAnchor="middle" style={{fontFamily: F.body, fontWeight: 700, fontSize: 26, fill: '#5b4a3a'}} opacity={k}>{p.rank}</text>
+                <text x={x(p.year)} y={Y0 + 88} textAnchor="middle" style={{fontFamily: F.ui, fontWeight: 700, fontSize: 26, fill: '#5b4a3a'}} opacity={k}>{p.rank}</text>
               </>}
             </g>
           );
@@ -118,86 +118,133 @@ export const PisaChart: React.FC = () => {
   );
 };
 
-const posts = [
-  {who: 'Account A', text: 'The royal gold was hidden for centuries — share before they delete this!', tag: 'Debunked myth'},
-  {who: 'Account B', text: 'Those were the golden years. Nobody suffered back then.', tag: 'Denies recorded abuses'},
-  {who: 'Account C', text: '“…”  — a quote credited to a hero, with no source', tag: 'Unsourced quote'},
+// ---- Present day: the glass look of the team's own apps (pjx, LYRA): frosted panels over a moving colour field ----
+
+const GLASS: React.CSSProperties = {
+  background: 'rgba(25,29,36,0.42)', border: '1px solid rgba(255,255,255,0.16)', borderRadius: 28,
+  backdropFilter: 'blur(24px) saturate(1.6)', WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
+  boxShadow: '0 14px 44px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.14)', color: '#f5f7fa', fontFamily: F.ui,
+};
+const COBALT = '#2865dc';
+
+/** Slowly moving colour field: the light the glass picks up. */
+const Aurora: React.FC<{dim?: number}> = ({dim = 0}) => {
+  const t = useCurrentFrame() / 30;
+  const blob = (x: number, y: number, r: number, c: string) => `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c}, rgba(0,0,0,0) 70%)`;
+  return (
+    <AbsoluteFill style={{backgroundColor: '#0c0e14'}}>
+      <AbsoluteFill style={{filter: 'blur(40px)', opacity: 1 - dim, background: [
+        blob(25 + 8 * Math.sin(t * 0.4), 30 + 6 * Math.cos(t * 0.3), 620, 'rgba(40,101,220,0.75)'),
+        blob(75 + 6 * Math.cos(t * 0.35), 25 + 8 * Math.sin(t * 0.45), 520, 'rgba(179,53,43,0.6)'),
+        blob(60 + 10 * Math.sin(t * 0.25), 80 + 5 * Math.cos(t * 0.4), 640, 'rgba(242,194,48,0.32)'),
+        blob(15 + 6 * Math.cos(t * 0.3), 85, 480, 'rgba(122,162,247,0.4)'),
+      ].join(',')}} />
+    </AbsoluteFill>
+  );
+};
+
+type Note = {app: string; icon: string; color: string; title: string; body: string; tag?: string; at: number};
+// Fictional apps and accounts; every claim is a paraphrase of a common hoax, flagged as such.
+const NOTES: Note[] = [
+  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account A', body: 'The royal gold was hidden for centuries — share before they delete this!', tag: 'Debunked myth', at: 18},
+  {app: 'Trending', icon: 'T', color: '#f2a530', title: '12K people are sharing this', body: 'Those were the golden years. Nobody suffered back then.', tag: 'Denies recorded abuses', at: 50},
+  {app: 'Group chat', icon: 'G', color: '#33b36b', title: 'Tita Account', body: '“…”  — a quote credited to a hero, with no source', tag: 'Unsourced quote', at: 82},
+  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account D', body: 'What they never taught you in school (part 7)', at: 108},
+  {app: 'Trending', icon: 'T', color: '#f2a530', title: 'Breaking', body: 'The REAL history they tried to hide', at: 128},
+  {app: 'Video', icon: 'V', color: '#7aa2f7', title: 'Account E', body: 'Rare footage that “proves” it — 2.1M views', at: 146},
+  {app: 'For You', icon: 'F', color: '#e24a3a', title: 'Account F', body: 'Share if you agree. Ignore the haters.', at: 162},
 ];
 
-// iPhone frame: the team's Canva mockup (media/act5/iphone_frame.png, 843x1740, screen cut out by hand-run script).
-const FRAME_W = 843, FRAME_H = 1740, SCREEN = {x: 33, y: 27, w: 776, h: 1686, r: 112};
-
-/** A phone in the team's iPhone frame, showing a feed with one paraphrased hoax. Accounts are fictional. */
-const Phone: React.FC<{x: number; rot: number; post: (typeof posts)[number]; delay: number; scroll: number; w?: number}> = ({x, rot, post, delay, scroll, w = 400}) => {
-  const frame = useCurrentFrame() - delay;
-  const k = w / FRAME_W;
-  const h = FRAME_H * k;
-  const a = tween(frame, 0, 34, 0, 1);
-  const tilt = tween(frame, 0, 40, 24, 0);
-  const filler = [0, 1, 2, 3, 4];
-  if (frame < 0) return null;
-  return (
-    <div style={{position: 'absolute', left: x, top: 150 + (1 - a) * 260, width: w, height: h, opacity: Math.min(1, a * 2),
-      transform: `perspective(1600px) rotateX(${tilt * 0.5}deg) rotateY(${-tilt * Math.sign(rot || 1)}deg) rotate(${rot}deg)`}}>
-      <div style={{position: 'absolute', left: '6%', right: '6%', bottom: -30, height: 60, borderRadius: '50%', background: 'rgba(20,12,4,0.35)', filter: 'blur(22px)'}} />
-      <div style={{position: 'absolute', left: SCREEN.x * k, top: SCREEN.y * k, width: SCREEN.w * k, height: SCREEN.h * k, borderRadius: SCREEN.r * k,
-        backgroundColor: '#f6f4ef', overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 92, display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: '18px 34px 0', boxSizing: 'border-box', fontFamily: F.body, fontWeight: 700, fontSize: 20, color: '#111', zIndex: 2, backgroundColor: '#f6f4ef'}}>
-          <span>9:41</span><span style={{letterSpacing: 2}}>▮▮▮</span>
-        </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 92 - scroll}}>
-          {filler.map((n) => (
-            <div key={n} style={{padding: '20px 22px', borderBottom: '1px solid #e2ded6'}}>
-              {n === 1 ? (
-                <>
-                  <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-                    <div style={{width: 44, height: 44, borderRadius: 22, background: 'linear-gradient(135deg,#b7b2a8,#8d877c)'}} />
-                    <div>
-                      <div style={{fontFamily: F.body, fontWeight: 700, fontSize: 21, color: '#222'}}>{post.who}</div>
-                      <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 16, color: '#888'}}>2h · Public</div>
-                    </div>
-                  </div>
-                  <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 24, color: '#1b1b1b', marginTop: 12, lineHeight: 1.28}}>{post.text}</div>
-                  <div style={{height: 150, marginTop: 12, borderRadius: 14, background: 'linear-gradient(135deg,#d9b25a,#8b5a2b)'}} />
-                  <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 18, color: '#777', marginTop: 10}}>♥ 48K   ↻ 12K   ✉ 3K</div>
-                  <div style={{marginTop: 12, display: 'inline-block', backgroundColor: C.red, color: '#fff', fontFamily: F.label, fontWeight: 900, fontSize: 22,
-                    padding: '4px 12px', textTransform: 'uppercase', transform: `scale(${tween(frame, 46, 58, 0, 1, pop)})`, transformOrigin: 'left center'}}>{post.tag}</div>
-                </>
-              ) : (
-                <>
-                  <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-                    <div style={{width: 44, height: 44, borderRadius: 22, backgroundColor: '#d6d2ca'}} />
-                    <div style={{height: 16, width: '42%', backgroundColor: '#d6d2ca', borderRadius: 4}} />
-                  </div>
-                  <div style={{height: 14, width: '90%', backgroundColor: '#e2ded6', borderRadius: 4, marginTop: 14}} />
-                  <div style={{height: 120, marginTop: 12, backgroundColor: '#e8e4dc', borderRadius: 14}} />
-                </>
-              )}
-            </div>
-          ))}
-        </div>
+const Notification: React.FC<{n: Note; frame: number; scale?: number}> = ({n, frame, scale = 1}) => (
+  <div style={{...GLASS, borderRadius: 26 * scale, padding: `${16 * scale}px ${18 * scale}px`, display: 'flex', gap: 14 * scale, alignItems: 'flex-start', width: '100%', boxSizing: 'border-box'}}>
+    <div style={{width: 46 * scale, height: 46 * scale, borderRadius: 13 * scale, flexShrink: 0, background: `linear-gradient(145deg, ${n.color}, ${n.color}aa)`,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 24 * scale, color: '#fff', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)'}}>{n.icon}</div>
+    <div style={{flex: 1, minWidth: 0}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 15 * scale, color: 'rgba(245,247,250,0.62)', fontWeight: 600, letterSpacing: 0.3}}>
+        <span>{n.app.toUpperCase()}</span><span>now</span>
       </div>
-      <Img src={staticFile('act5/iphone_frame.png')} style={{position: 'absolute', inset: 0, width: w, height: h}} />
-      <div style={{position: 'absolute', left: SCREEN.x * k, top: SCREEN.y * k, width: SCREEN.w * k, height: SCREEN.h * k, borderRadius: SCREEN.r * k,
-        background: 'linear-gradient(115deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.08))', pointerEvents: 'none'}} />
+      <div style={{fontWeight: 700, fontSize: 20 * scale, marginTop: 3 * scale}}>{n.title}</div>
+      <div style={{fontWeight: 500, fontSize: 19 * scale, lineHeight: 1.28, color: 'rgba(245,247,250,0.88)', marginTop: 2 * scale}}>{n.body}</div>
+      {n.tag && (
+        <div style={{display: 'inline-block', marginTop: 10 * scale, padding: `${4 * scale}px ${12 * scale}px`, borderRadius: 999, fontWeight: 700, fontSize: 15 * scale, letterSpacing: 0.4,
+          background: 'rgba(226,74,58,0.22)', border: '1px solid rgba(255,140,120,0.55)', color: '#ffd2c8',
+          transform: `scale(${tween(frame - n.at, 26, 38, 0, 1, pop)})`, transformOrigin: 'left center'}}>⚠ {n.tag}</div>
+      )}
     </div>
-  );
-};
+  </div>
+);
 
+/** A phone drawn in CSS: dark frame, the island, a lock screen over the colour field. */
+const Handset: React.FC<{children: React.ReactNode; w: number; h: number}> = ({children, w, h}) => (
+  <div style={{width: w, height: h, borderRadius: 72, padding: 14, boxSizing: 'border-box', background: 'linear-gradient(145deg, #3a3d45, #121317 40%, #26282e)',
+    boxShadow: '0 50px 120px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.08)'}}>
+    <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 58, overflow: 'hidden', background: '#0c0e14'}}>
+      <Aurora />
+      {children}
+      <div style={{position: 'absolute', left: '50%', top: 16, width: 128, height: 36, marginLeft: -64, borderRadius: 20, backgroundColor: '#000'}} />
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0.14), rgba(255,255,255,0) 30%)', pointerEvents: 'none'}} />
+    </div>
+  </div>
+);
+
+/** Act V: notifications pile up on a lock screen faster than anyone could check them, and spill out around the phone. */
 export const Feed: React.FC = () => {
-  const p = useLinear();
+  const frame = useCurrentFrame();
+  const {durationInFrames: d} = useVideoConfig();
+  const rise = tween(frame, 0, 34, 0, 1);
+  const turn = interpolate(frame, [0, d], [-16, -6]);
+  const push = interpolate(frame, [0, d], [1, 1.08]);
+  const arrived = NOTES.filter((n) => frame >= n.at);
   return (
-    <Paper color="#d9d2c4">
-      <Phone x={230} rot={-4} post={posts[0]} delay={0} scroll={40 + 150 * p} />
-      <Phone x={760} rot={0} post={posts[1]} delay={10} scroll={20 + 120 * p} />
-      <Phone x={1290} rot={4} post={posts[2]} delay={20} scroll={60 + 140 * p} />
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Aurora />
+      <AbsoluteFill style={{transform: `scale(${push})`}}>
+        {/* glass cards spilling out around the phone, at several depths */}
+        {NOTES.slice(2).map((n, i) => {
+          const k = tween(frame, n.at + 8, n.at + 30, 0, 1);
+          const depth = [0.62, 0.8, 0.55, 0.72, 0.9][i];
+          const x = [1180, 1320, 220, 1240, 160][i];
+          const y = [180, 600, 260, 860, 700][i] - frame * (1.2 - depth) * 0.9;
+          return (
+            <div key={i} style={{position: 'absolute', left: x, top: y + (1 - k) * 80, width: 560, opacity: k * (0.4 + 0.6 * depth), transform: `scale(${depth})`, transformOrigin: 'left top',
+              filter: `blur(${(1 - depth) * 7}px)`}}>
+              <Notification n={n} frame={frame} />
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', left: 960 - 230, top: 90 + (1 - rise) * 300, opacity: Math.min(1, rise * 1.6),
+          transform: `perspective(1800px) rotateY(${turn}deg) rotateX(4deg)`}}>
+          <Handset w={460} h={940}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 86, textAlign: 'center', color: '#f5f7fa', fontFamily: F.ui}}>
+              <div style={{fontWeight: 600, fontSize: 20, opacity: 0.8}}>Wednesday, December 30</div>
+              <div style={{fontWeight: 300, fontSize: 112, lineHeight: 1}}>9:41</div>
+            </div>
+            <div style={{position: 'absolute', left: 16, right: 16, top: 260}}>
+              {arrived.slice(-4).reverse().map((n, i) => {
+                const k = tween(frame, n.at, n.at + 16, 0, 1, Easing.out(Easing.back(1.4)));
+                const sc = 1 - i * 0.035;
+                return (
+                  <div key={n.at} style={{marginBottom: 10, transform: `translateY(${(1 - k) * -60}px) scale(${sc * (0.9 + 0.1 * k)})`, opacity: Math.min(1, k * 1.4) * (1 - i * 0.12)}}>
+                    <Notification n={n} frame={frame} scale={0.84} />
+                  </div>
+                );
+              })}
+            </div>
+          </Handset>
+        </div>
+      </AbsoluteFill>
       <Recreation text="Illustration — fictional accounts, paraphrased claims" />
-    </Paper>
+    </AbsoluteFill>
   );
 };
 
-/** Split screen: restricted schooling then; feeds ranked by outrage now. */
+const PANEL = [
+  {app: 'Trending', title: 'Outrage, in your area', hot: true}, {app: 'For You', title: 'You missed 48 posts'}, {app: 'Video', title: 'Rare footage that “proves” it', hot: true},
+  {app: 'Group chat', title: 'Forwarded many times'}, {app: 'For You', title: 'The REAL history they hid', hot: true}, {app: 'News', title: 'Fact check: claim is false'},
+  {app: 'Trending', title: 'Share if you agree', hot: true}, {app: 'For You', title: 'People like you are angry'},
+];
+
+/** Split screen: restricted schooling then; now a notification panel where the angriest posts float to the top. */
 export const Split: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
@@ -212,97 +259,75 @@ export const Split: React.FC = () => {
           </Paper>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 960 + 960 * (1 - w), top: 0, width: 960, height: 1080, overflow: 'hidden', backgroundColor: '#1c1d24'}}>
-        {Array.from({length: 7}, (_, i) => {
-          const y = ((i * 170 - frame * 3) % 1190 + 1190) % 1190 - 110;
-          const hot = i % 3 === 0;
-          return (
-            <div key={i} style={{position: 'absolute', left: 200, top: y, width: 560, height: 140, borderRadius: 14, backgroundColor: hot ? '#3a2226' : '#2b2c34',
-              border: hot ? `3px solid ${C.red}` : '3px solid #3a3b45', padding: 18, boxSizing: 'border-box'}}>
-              <div style={{height: 16, width: '40%', backgroundColor: '#55565f', borderRadius: 4}} />
-              <div style={{height: 14, width: '85%', backgroundColor: '#44454e', borderRadius: 4, marginTop: 14}} />
-              {hot && <div style={{position: 'absolute', right: 16, top: 14, fontFamily: F.label, fontWeight: 900, fontSize: 26, color: C.red}}>▲ TRENDING</div>}
-            </div>
-          );
-        })}
-        <div style={{position: 'absolute', left: 0, right: 0, top: 790, textAlign: 'center', fontFamily: F.label, fontWeight: 900, fontSize: 40, color: '#f0e6d2', textTransform: 'uppercase',
-          opacity: interpolate(frame, [0.1 * d, 0.1 * d + 10], [0, 1], clampT)}}>Now: feeds ranked by outrage</div>
+      <div style={{position: 'absolute', left: 960 + 960 * (1 - w), top: 0, width: 960, height: 1080, overflow: 'hidden'}}>
+        <Aurora />
+        <div style={{position: 'absolute', left: 150, top: 0, width: 660}}>
+          {PANEL.concat(PANEL).map((n, i) => {
+            const y = 70 + i * 128 - frame * 2.2;
+            if (y < -140 || y > 1100) return null;
+            return (
+              <div key={i} style={{position: 'absolute', top: y, left: 0, right: 0, ...GLASS, borderRadius: 24, padding: '18px 22px', display: 'flex', gap: 16, alignItems: 'center',
+                border: n.hot ? '1px solid rgba(255,140,120,0.5)' : GLASS.border}}>
+                <div style={{width: 48, height: 48, borderRadius: 14, background: n.hot ? 'linear-gradient(145deg,#e24a3a,#f2a530)' : `linear-gradient(145deg, ${COBALT}, #7aa2f7)`, flexShrink: 0}} />
+                <div style={{flex: 1}}>
+                  <div style={{fontSize: 15, fontWeight: 600, color: 'rgba(245,247,250,0.6)', letterSpacing: 0.4}}>{n.app.toUpperCase()} · now</div>
+                  <div style={{fontSize: 24, fontWeight: 600, marginTop: 2}}>{n.title}</div>
+                </div>
+                {n.hot && <div style={{padding: '5px 12px', borderRadius: 999, background: 'rgba(226,74,58,0.25)', color: '#ffd2c8', fontSize: 15, fontWeight: 700}}>▲ Trending</div>}
+              </div>
+            );
+          })}
+        </div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 820, height: 260, background: 'linear-gradient(180deg, rgba(12,14,20,0), rgba(12,14,20,0.85) 45%)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 940, display: 'flex', justifyContent: 'center', opacity: interpolate(frame, [0.1 * d, 0.1 * d + 10], [0, 1], clampT)}}>
+          <div style={{...GLASS, borderRadius: 999, padding: '14px 34px', fontSize: 32, fontWeight: 700, letterSpacing: 1}}>Now: feeds ranked by outrage</div>
+        </div>
       </div>
-      <div style={{position: 'absolute', left: 957, top: 0, width: 6, height: 1080, backgroundColor: C.yellow, opacity: w}} />
+      <div style={{position: 'absolute', left: 958, top: 0, width: 4, height: 1080, background: 'linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.7), rgba(255,255,255,0))', opacity: w}} />
     </AbsoluteFill>
   );
 };
 
-// Three signals, one ranking layer, two places in the feed: the simple input-hidden-output diagram.
-const INS = ['Outrage', 'Shares', 'Accurate'];
-const OUTS = ['Shown first', 'Buried'];
-const COL = [560, 960, 1360];
-const col = (n: number, gap: number) => Array.from({length: n}, (_, i) => 590 + (i - (n - 1) / 2) * gap);
-const YS = [col(3, 190), col(4, 150), col(2, 240)];
-/** Hot edges: outrage and shares feed the top two ranking nodes, and those push a post to "Shown first". */
-const hotEdge = (layer: number, i: number, j: number) => (layer === 0 ? i < 2 && j < 2 : i < 2 && j === 0);
-
 /**
- * Our own illustration of a ranking model, drawn as a small feed-forward network: signals on the left,
- * a ranking layer, the feed on the right. The red path carries outrage and shares to the top of the feed.
+ * The idea in one simple chart: what a ranking rewards. Three bars, no numbers, because this is our own
+ * illustration, not measured data. Outrage and sharing win; accuracy is left behind and buried.
  */
+const BARS = [
+  {label: 'Outrage', len: 0.92, color: '#e24a3a', note: 'Shown first'},
+  {label: 'Shares', len: 0.8, color: '#f2a530'},
+  {label: 'Accuracy', len: 0.24, color: '#7aa2f7', note: 'Buried'},
+];
 export const Network: React.FC = () => {
   const frame = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
-  const layerIn = (li: number) => 10 + li * 24;
-  const hotOn = tween(frame, 0.32 * d, 0.5 * d, 0, 1, ease);
-  const R = 34;
+  const card = tween(frame, 0, 30, 0, 1);
   return (
-    <AbsoluteFill style={{backgroundColor: '#14151a'}}>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 55% at 50% 52%, rgba(90,96,120,0.28), rgba(0,0,0,0) 70%)'}} />
-      <svg width="1920" height="1080" style={{position: 'absolute'}}>
-        <defs>
-          <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9aa0b4" /></marker>
-          <marker id="tipHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill={C.red} /></marker>
-        </defs>
-        {[0, 1].map((layer) => YS[layer].map((ya, i) => YS[layer + 1].map((yb, j) => {
-          // each edge grows from its node to just short of the next one, where the arrowhead sits
-          const k = tween(frame, layerIn(layer + 1) - 10 + i * 2, layerIn(layer + 1) + 8 + i * 2, 0, 1, ease);
-          const [x1, x2] = [COL[layer], COL[layer + 1]];
-          const len = Math.hypot(x2 - x1, yb - ya);
-          const ux = (x2 - x1) / len, uy = (yb - ya) / len;
-          const hot = hotEdge(layer, i, j) && hotOn > 0;
-          const end = R + 6 + (len - 2 * R - 6) * k;
+    <AbsoluteFill>
+      <Aurora dim={0.25} />
+      <div style={{position: 'absolute', left: 260, top: 200 + (1 - card) * 60, width: 1400, opacity: card, ...GLASS, borderRadius: 40, padding: '56px 70px 60px', boxSizing: 'border-box'}}>
+        <div style={{fontSize: 26, fontWeight: 600, letterSpacing: 3, color: 'rgba(245,247,250,0.6)'}}>WHAT A FEED RANKS FIRST</div>
+        <div style={{height: 1, background: 'rgba(255,255,255,0.14)', margin: '26px 0 40px'}} />
+        {BARS.map((b, i) => {
+          const g = tween(frame, 24 + i * 16, 24 + i * 16 + 46, 0, 1, ease);
+          const dimmed = i === 2 ? interpolate(frame, [0.45 * d, 0.55 * d], [1, 0.55], clampT) : 1;
           return (
-            <line key={`${layer}-${i}-${j}`} x1={x1 + ux * R} y1={ya + uy * R} x2={x1 + ux * end} y2={ya + uy * end}
-              stroke={hot ? C.red : 'rgba(154,160,180,0.45)'} strokeOpacity={hot ? 0.4 + 0.6 * hotOn : 1} strokeWidth={hot ? 2 + 2.5 * hotOn : 1.6}
-              markerEnd={k > 0.95 ? `url(#${hot ? 'tipHot' : 'tip'})` : undefined} />
+            <div key={b.label} style={{display: 'flex', alignItems: 'center', marginBottom: 44, opacity: dimmed}}>
+              <div style={{width: 230, fontSize: 40, fontWeight: 700}}>{b.label}</div>
+              <div style={{flex: 1, height: 34, position: 'relative'}}>
+                <div style={{position: 'absolute', inset: 0, borderRadius: 999, background: 'rgba(255,255,255,0.06)'}} />
+                <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${b.len * g * 100}%`, borderRadius: 999,
+                  background: `linear-gradient(90deg, ${b.color}cc, ${b.color})`, boxShadow: `0 0 30px ${b.color}55`}} />
+              </div>
+              <div style={{width: 210, paddingLeft: 26, fontSize: 28, fontWeight: 700, color: i === 0 ? '#ffd2c8' : 'rgba(245,247,250,0.7)',
+                opacity: tween(frame, 0.32 * d + i * 10, 0.32 * d + i * 10 + 14, 0, 1)}}>{b.note ?? ''}</div>
+            </div>
           );
-        })))}
-        {/* one pulse travelling along each hot edge */}
-        {hotOn > 0 && [0, 1].map((layer) => YS[layer].map((ya, i) => YS[layer + 1].map((yb, j) => {
-          if (!hotEdge(layer, i, j)) return null;
-          const ph = ((frame + layer * 20 + i * 7) % 40) / 40;
-          return <circle key={`p${layer}-${i}-${j}`} cx={COL[layer] + (COL[layer + 1] - COL[layer]) * ph} cy={ya + (yb - ya) * ph} r={5} fill="#ffb3a6" opacity={hotOn * Math.sin(Math.PI * ph)} />;
-        })))}
-        {YS.map((ys, li) => ys.map((y, i) => {
-          const k = tween(frame, layerIn(li) + i * 3, layerIn(li) + i * 3 + 14, 0, 1, pop);
-          const hot = hotOn > 0 && (li === 2 ? i === 0 : i < 2);
-          return <circle key={`n${li}-${i}`} cx={COL[li]} cy={y} r={R * k} fill={hot ? `rgba(226,74,58,${0.85 * hotOn})` : '#1c1e25'} stroke={hot ? '#ffd2c8' : '#9aa0b4'} strokeWidth={3} />;
-        }))}
-        {INS.map((t, i) => (
-          <text key={t} x={COL[0] - R - 24} y={YS[0][i] + 11} textAnchor="end" style={{fontFamily: F.label, fontWeight: 900, fontSize: 34, fill: i < 2 ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
-            opacity={tween(frame, layerIn(0) + i * 3, layerIn(0) + i * 3 + 14, 0, 1)}>{t.toUpperCase()}</text>
-        ))}
-        {OUTS.map((t, i) => (
-          <text key={t} x={COL[2] + R + 24} y={YS[2][i] + 11} style={{fontFamily: F.label, fontWeight: 900, fontSize: 34, fill: i === 0 ? '#f0d6cf' : '#9aa0b4', letterSpacing: 1}}
-            opacity={tween(frame, layerIn(2) + 10, layerIn(2) + 24, 0, 1)}>{t.toUpperCase()}</text>
-        ))}
-        {['Signals in', 'Ranking model', 'Your feed'].map((t, li) => (
-          <text key={t} x={COL[li]} y={250} textAnchor="middle" style={{fontFamily: F.body, fontWeight: 700, fontSize: 26, fill: '#8d93a8', letterSpacing: 4}}
-            opacity={tween(frame, layerIn(li), layerIn(li) + 16, 0, 1)}>{t.toUpperCase()}</text>
-        ))}
-      </svg>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 88, textAlign: 'center', fontFamily: F.label, fontWeight: 900, fontSize: 54, color: '#f0e6d2', letterSpacing: 2}}>
-        <Rise text="WHAT GETS AMPLIFIED IS A DESIGN CHOICE" delay={Math.round(0.36 * d)} stagger={3} />
+        })}
+        <div style={{fontFamily: F.title, fontWeight: 600, fontSize: 54, marginTop: 10, color: '#fff'}}>
+          <Rise text="What gets amplified is a design choice." delay={Math.round(0.4 * d)} stagger={3} />
+        </div>
       </div>
-      <Vignette strength={0.55} />
-      <div style={{position: 'absolute', right: 40, bottom: 36, fontFamily: F.body, fontWeight: 600, fontSize: 20, color: 'rgba(240,230,210,0.55)'}}>Illustration: our own diagram</div>
+      <div style={{position: 'absolute', right: 40, bottom: 36, fontFamily: F.ui, fontWeight: 600, fontSize: 20, color: 'rgba(240,230,210,0.6)'}}>Illustration: our own diagram, not measured data</div>
     </AbsoluteFill>
   );
 };
