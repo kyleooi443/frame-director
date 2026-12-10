@@ -20,7 +20,7 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 | `.claude/skills/frame-director/stages/` | One runbook per stage. |
 | `scripts/` | Helper scripts (stubs for now). |
 | `anim/` | The Remotion and three.js project. |
-| `media/`, `renders/` | Large files. Kept out of git, shared through Google Drive. |
+| `media/`, `renders/` | Large files. Kept out of git, shared through Google Drive. The film needs the images in `media/props/` (`licenses.csv`). On a new machine, make the wood and paper surfaces with `sh scripts/textures.sh`. |
 
 ## Stages
 

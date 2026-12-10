@@ -17,6 +17,7 @@
 - 2026-12-10: Stage 3 poses drawn (`renders/characters/poses.png`). Waiting for the gate.
 - 2026-12-10: Track A started: the whole film runs as a timeline with captions (`Film`), and the drawn graphics of all acts are in. Photos, maps and the four character scenes still show a placeholder card.
 - 2026-12-10: The human director asked to replace the blank photo shots with drawn characters and animations, storyboard first. Drew a supporting cast of 26 (`renders/characters/cast.png`), drawn sets, hand-drawn maps and a scene for every shot. The storyboard of all 52 shots is in `renders/storyboard/`. Waiting for the gate. The ★ scenes are still pictures until the poses are approved.
+- 2026-12-10: The human director asked for richer elements, backgrounds and lighting, with real images only on props. Added a lighting system (lamps, rim light, shadows, sunbeams, candle glow, dust), redrew every set with more detail, textured the desks, papers and maps, and put real scans on the Noli cover, the La Solidaridad front page, the Liga booklet and a wall map. Fixed the bug that stopped the first full render. The *El filibusterismo* cover stays drawn: the free scan is a modern facsimile design, not the 1891 cover.
 
 ## Schedule (deadline 2026-12-11, hard)
 

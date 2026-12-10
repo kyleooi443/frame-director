@@ -17,7 +17,7 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 |------|----------|
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
 | Format | 4K master: 3840x2160, 30 fps, MP4 (decided 2026-12-10). Plus a 1920x1080 copy made from it, because the script asks for 1080p or 720p. Scenes are laid out at 1920x1080; `anim/remotion.config.ts` doubles it. |
-| Main visuals | Drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. |
+| Main visuals | Drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. Real images appear only on props, such as a book cover, a newspaper front page or a framed map: never as a full-frame photo or a portrait card (decided 2026-12-10). |
 | Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). ★ = the four scenes with the closest acting, 5-10 seconds each. See the scene table below. |
 | Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). The supporting cast (Gomez, Burgos, Zamora, del Pilar, López Jaena, Ventura, Terrero, Payo, Despujol, Bonifacio, Valenzuela, guards, students and others) is in `People.tsx`, on the same puppet (added 2026-12-10). People with no usable portrait are drawn as types, not as real persons. Do not show two real people meeting unless a source says they met: put one of them on a card. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
@@ -88,6 +88,8 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 
 - Each character is a file in `anim/src/characters/`. `Figure.tsx` holds the shared joints: head, shoulders, elbows, hips, knees. `ink.tsx` holds the shared lines, shading, face and filters.
 - `Cutout` in `anim/src/look/Drawing.tsx` places a character in a three.js scene. It takes a view (`front`, `side`, `back`) and a `pose`: angles in degrees, computed from the frame number.
+- Light comes from `anim/src/look/light.tsx`: give a `Scene` its own `lamps`, placed where the window, candle or sun is. The first lamp throws the shadows. Do not paint light into a wall drawing.
+- Sets, furniture and landscapes are in `anim/src/look/Scene.tsx`. Reuse them before drawing a new one. `Photo` (3D) and `Pic` (flat) put a real image on a prop.
 - Keep the camera within about 20 degrees of straight on. The drawings are flat and look thin from the side.
 - Never change an approved character file without a new approval.
 
