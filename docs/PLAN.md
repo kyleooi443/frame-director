@@ -4,7 +4,7 @@ A 7:30 narrative history video about José Rizal for GEd 103 (Option B), due **D
 
 ## What the video looks like
 
-- **Mostly archival:** old maps, photos, letters, book covers and court records, with slow zooms and pans, animated maps and on-screen text. This follows the script's visual plan.
+- **Drawn scenes (changed 2026-12-10):** the script's visual plan asks for old maps, photos, letters, book covers and court records. We draw them instead, with characters acting in them, in one style. Animated maps and on-screen text stay.
 - **Plus a few character scenes (5-10 seconds each):** drawn 2D characters in the reference video's style, standing in 3D sets with a moving camera (Rizal, young Pepe, Paciano, Doña Teodora) in four key moments:
   - Rizal boarding the steamer in 1882
   - Paciano talking to ten-year-old Pepe
@@ -42,7 +42,7 @@ Every box ends with an approval gate. Track A runs at the same time as stages 2-
 | **1. Brief and shot list** | Fact-check the script. Split it into shots. Generate the narration and re-time the shots to it. | Fact check, shot list, image list, narration audio | Dec 9 night to Dec 10 morning |
 | **2. Character design** | Draw the 4 characters on one shared puppet. Show front, side and back views. | Character sheets | Dec 10 |
 | **3. Character poses** | Draw the extra poses the scenes need, such as sitting and writing. | Approved characters | Dec 10 |
-| **A. Archival and graphics** | Collect images. Build the zooms, maps, text cards and Act V mock-ups. | Most of the video's picture | Dec 10, in parallel |
+| **A. Drawn scenes and graphics** | Storyboard first. Then the scenes with characters, maps, text cards and Act V mock-ups. | Most of the video's picture | Dec 10, in parallel |
 | **4. 3D animation** | Block, then refine, the 4 character scenes. | Animated 3D scenes | Dec 10 evening |
 | **5. 3D polish** | Lighting, motion blur, details. | Polished 3D scenes | Dec 11, only if time allows |
 | **6. Sound** | Place the sound effects and music. Check every license. | Cue sheet, sound files | Dec 11 |
@@ -65,9 +65,9 @@ Cut in this order:
 
 1. Stage 5 polish.
 2. The optional 3D scenes (Teodora's walk, the Madrid group).
-3. The ★ 3D scenes, replaced by archival shots.
+3. The motion of the ★ scenes, replaced by still poses with a slow camera.
 
-The archival track always ships. It is most of the video.
+Track A always ships. It is most of the video.
 
 ## Still open
 

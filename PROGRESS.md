@@ -1,6 +1,6 @@
 # Progress
 
-**Current stage:** stage 3 (character poses) and track A (archival and graphics). Gate 1b (narration) waits for the voice links.
+**Current stage:** stage 3 (character poses) and track A (drawn scenes and graphics). Waiting for approval of the poses, the cast sheet and the storyboard. Gate 1b (narration) waits for the voice links.
 **Last updated:** 2026-12-10
 
 ## Done
@@ -16,6 +16,7 @@
 - 2026-12-10: **Gate 1a and gate 2 approved.** With the approval, the human director asked for a higher resolution and sharper characters: lines are now bent as vectors instead of through a pixel filter, and everything renders at 4K. Deleted the old Blender character code.
 - 2026-12-10: Stage 3 poses drawn (`renders/characters/poses.png`). Waiting for the gate.
 - 2026-12-10: Track A started: the whole film runs as a timeline with captions (`Film`), and the drawn graphics of all acts are in. Photos, maps and the four character scenes still show a placeholder card.
+- 2026-12-10: The human director asked to replace the blank photo shots with drawn characters and animations, storyboard first. Drew a supporting cast of 26 (`renders/characters/cast.png`), drawn sets, hand-drawn maps and a scene for every shot. The storyboard of all 52 shots is in `renders/storyboard/`. Waiting for the gate. The ★ scenes are still pictures until the poses are approved.
 
 ## Schedule (deadline 2026-12-11, hard)
 
@@ -25,7 +26,7 @@
 | Dec 10 | Narration (gate 1b). Stages 2-3: characters. Track A: archival scenes. Stage 4: 3D scenes. |
 | Dec 11 | Stage 5 (if time allows). Stage 6: sound. Stage 7: edit, render, export. |
 
-If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track A always ships.
+If we fall behind, simplify the motion of the ★ scenes first. Track A always ships.
 
 ## Smoke test (passed 2026-12-10)
 
@@ -53,6 +54,7 @@ If we fall behind, cut 3D scenes first: optional scenes, then ★ scenes. Track 
 - [ ] Create the Google Drive folder `frame-director-media` and share it with the team.
 - [x] Update the Blender MCP add-on to match the server (`lessons.md`, 2026-12-10). Done 2026-12-10: add-on 2.3, protocol 19.
 - [ ] Public-domain photos of Pepe (as a boy) and Paciano, if the team has any.
+- [ ] The team checks the storyboard for historical mistakes: uniforms, the Katipunan flag and the rooms are simplified drawings, not copies of sources.
 - [x] 2D or 3D characters: 2D drawings in 3D scenes (2026-12-10).
 - [ ] Fact flags 1, 2 and 3 in `docs/pilot/factcheck.md`: the team decides before the voices are recorded.
 - [ ] Section name for the title card.

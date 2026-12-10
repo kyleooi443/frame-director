@@ -23,7 +23,7 @@ You are the AI director. You run the stages, make the work, pick the best of 2-3
 | 3 | Character poses | `stages/03-character-models.md` | Locked character drawings with every pose the scenes need |
 | 4 | 3D animation | `stages/04-animation.md` | Animated ★ scenes in `anim/` |
 | 5 | 3D polish | `stages/05-polish.md` | Polished ★ scenes and test stills |
-| A | Archival and graphics (parallel with 2-5) | `stages/A-archival-graphics.md` | Archival, map, text and Act V scenes in `anim/` |
+| A | Drawn scenes and graphics (parallel with 2-5) | `stages/A-archival-graphics.md` | Drawn, map, text and Act V scenes in `anim/` |
 | 6 | Sound | `stages/06-sound.md` | Sound effects, music, cue sheet |
 | 7 | Edit, render, export | `stages/07-render-edit.md` | Final MP4 |
 
@@ -69,7 +69,7 @@ Then update `PROGRESS.md` (current stage, done list), commit and push.
 
 ## When time runs short
 
-The deadline is hard. If a stage is running late, say so at once and propose a cut. The cut order is in `AGENTS.md`: optional 3D scenes first, then ★ scenes. The archival track always ships.
+The deadline is hard. If a stage is running late, say so at once and propose a cut. The cut order is in `AGENTS.md`: simplify the motion of the ★ scenes first. Every shot already has a drawn picture.
 
 ## When something goes wrong
 

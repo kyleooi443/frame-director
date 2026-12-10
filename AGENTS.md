@@ -17,9 +17,9 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 |------|----------|
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
 | Format | 4K master: 3840x2160, 30 fps, MP4 (decided 2026-12-10). Plus a 1920x1080 copy made from it, because the script asks for 1080p or 720p. Scenes are laid out at 1920x1080; `anim/remotion.config.ts` doubles it. |
-| Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
-| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
-| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). Anyone else is a silhouette or a simple drawn figure. |
+| Main visuals | Drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. |
+| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). ★ = the four scenes with the closest acting, 5-10 seconds each. See the scene table below. |
+| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). The supporting cast (Gomez, Burgos, Zamora, del Pilar, López Jaena, Ventura, Terrero, Payo, Despujol, Bonifacio, Valenzuela, guards, students and others) is in `People.tsx`, on the same puppet (added 2026-12-10). People with no usable portrait are drawn as types, not as real persons. Do not show two real people meeting unless a source says they met: put one of them on a card. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
@@ -27,8 +27,8 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 | Music | One human-made CC0 or CC-BY track per script music cue. No AI music. |
 | Sound effects | Real recordings only, from the Freesound website, downloaded by hand. |
 | Captions | Narration text burned into the video, made in Remotion. |
-| Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; our own or CC0/CC-BY classroom footage. |
-| Maps | Natural Earth (public domain), drawn and animated in Remotion |
+| Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; a drawn classroom (footage only if the team records some). |
+| Maps | Drawn by hand from longitude and latitude points (`anim/src/film/maps.tsx`), labeled "Simplified map" (changed 2026-12-10, was Natural Earth) |
 | Edit and render | Remotion with `@remotion/three` |
 
 ### 3D character scenes
@@ -37,13 +37,11 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 |-----|-------|------------|------|
 | Opening | Rizal boards the steamer, 1882 | Rizal | ★ |
 | I | Paciano sits ten-year-old Pepe down | Paciano, Pepe | ★ |
-| I | Doña Teodora's walk to Santa Cruz, along the red map line | Teodora | if time allows |
-| II | Rizal pushes the Madrid group to organize | Rizal, silhouettes | if time allows |
 | III | Rizal writing the Noli in Berlin, broke, by candlelight | Rizal | ★ |
 | IV | Rizal in Dapitan, teaching or operating | Rizal, silhouettes | ★ |
 | V | none | none | none |
 
-If the schedule slips, cut the 3D scenes first, starting with the optional ones. The archival track always ships.
+If the schedule slips, simplify the motion of the ★ scenes first. Every shot already has a drawn picture.
 
 ## 3. Pipeline
 
@@ -57,7 +55,7 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 6. **Sound:** sound effects and music.
 7. **Edit, render, export:** everything assembled in Remotion.
 
-**Track A, archival and graphics,** runs in parallel with stages 2-5, after stage 1 is approved. Teammates collect public-domain images. The AI builds the Remotion scenes: zooms, maps, text, Act V mock-ups.
+**Track A, drawn scenes and graphics,** runs in parallel with stages 2-5, after stage 1 is approved. The AI builds the Remotion scenes: the former photo shots, maps, documents, text, Act V mock-ups. The human director approves the cast sheet and the storyboard first, then the motion.
 
 **Chain rule:** the approved output of a stage is the input of the next. Stage 7 needs stages 5 and 6 and track A approved.
 
