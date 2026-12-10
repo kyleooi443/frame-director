@@ -6,6 +6,7 @@ Format: `- YYYY-MM-DD [stage] Rule. (What happened.)`
 
 ## Rules
 
+- 2026-12-10 [puppet] A front-view arm raised overhead ends behind the big head and reads as a hand on the head: avoid overhead gestures on the drawn puppet, or check a still first. (Bonifacio's raised arm in A4-5 looked like he was scratching his head.)
 - 2026-12-10 [render] When a preloaded promise resolves, mark it `{status: 'fulfilled', value}` so React's `use()` returns at once. After every full render, run the flicker check. (`use()` suspends once on a promise it has not tracked, even a resolved one, so the first 3D shot of each render tab captured 1-3 black frames at 0:04.)
 - 2026-12-10 [render] In a scene that waits for preloaded models, call React's `use(promise)` on every render, never inside an `if`. (A conditional `use(ready)` changed the hook order when React replayed the component, so some render tabs failed with React error #520 wrapping #467, "rendered more hooks".)
 - 2026-12-10 [maps] Smooth every animated map route with a spline and check it with `check_route()` in `scripts/build_maps.py` before rendering. (Straight segments between towns sent Teodora's walk across Laguna de Bay, and a Catmull-Rom tangent bulged the voyage line onto Sri Lanka.)
