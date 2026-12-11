@@ -29,6 +29,7 @@
 - 2026-12-10: The final render took 69 minutes: 12,174 frames, 6 minutes 46 seconds. Checked: frame count, no gaps, black and silence only where planned, loudness -16.6 LUFS with a peak of -2.6 dBFS, no sound in the 52 shot files, and the same picture as the approved preview.
 - 2026-12-10: The human director gave the section name, BSCS 1103. Drew the first two shots again and rebuilt the final files.
 - 2026-12-11: The human director asked for the single shots again, as picture only: no captions, names, title, labels or cards. Added the `Clips` composition. The film itself did not change: the same frame is identical before and after.
+- 2026-12-11: The 52 clean clips are done and checked: 4K, no sound, 12,174 frames in all, the same lengths as in the film. They replace the earlier silent clips in `renders/final/scenes/` and in the zip. Smaller 1080p copies, one zip per act, are in `renders/final/phone/`.
 
 ## Schedule (deadline 2026-12-11, hard)
 
