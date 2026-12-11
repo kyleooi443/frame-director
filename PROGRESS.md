@@ -1,7 +1,7 @@
 # Progress
 
 **Current stage:** finished. The human director approved stage 7 on 2026-12-10: the film in `renders/final/` is the final version, and the AI disclosure goes in the team's end card (`docs/pilot/end_card.md`). What is left is for the team: the end card, the upload and the open items below.
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 
 ## Done
 
@@ -30,6 +30,7 @@
 - 2026-12-10: The human director gave the section name, BSCS 1103. Drew the first two shots again and rebuilt the final files.
 - 2026-12-11: The human director asked for the single shots again, as picture only: no captions, names, title, labels or cards. Added the `Clips` composition. The film itself did not change: the same frame is identical before and after.
 - 2026-12-11: The 52 clean clips are done and checked: 4K, no sound, 12,174 frames in all, the same lengths as in the film. They replace the earlier silent clips in `renders/final/scenes/` and in the zip. Smaller 1080p copies, one zip per act, are in `renders/final/phone/`.
+- 2026-12-11: Merged `kyle-branch` into `main`, on the human director's request. The approved film is in `anim/`. PrinceJorick's draft film, which was in `anim/` on `main`, moved to `anim-pj/` unchanged, with its own scripts and notes.
 
 ## Schedule (deadline 2026-12-11, hard)
 
