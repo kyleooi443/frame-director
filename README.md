@@ -1,6 +1,6 @@
 # frame-director
 
-An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). The script's archival visuals come first, with cartoon 3D characters added in a few scenes. Blender, driven through MCP, makes the characters and props. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
+An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history video about José Rizal (GEd 103, Option B). Drawn 2D characters act in drawn 3D scenes, between drawn maps, documents and on-screen text. The characters are drawn in code. Blender, driven through MCP, makes solid props when needed. three.js and Remotion animate, edit and render. An AI director skill runs the stages, and a human approves each gate.
 
 ## Where things are
 
@@ -20,19 +20,19 @@ An AI-assisted pipeline for "The Accidental Radical", a 7:30 narrative history v
 | `.claude/skills/frame-director/stages/` | One runbook per stage. |
 | `scripts/` | Helper scripts (stubs for now). |
 | `anim/` | The Remotion and three.js project. |
-| `media/`, `renders/` | Large files. Kept out of git, shared through Google Drive. |
+| `media/`, `renders/` | Large files. Kept out of git, shared through Google Drive. The film needs the images in `media/props/` (`licenses.csv`). On a new machine, make the wood and paper surfaces with `sh scripts/textures.sh`. |
 
 ## Stages
 
 1. Brief and shot list: fact check, then narration
 2. Character blockout (front, side, back)
-3. Character models: jointed cartoon characters, `.glb` export
+3. Character poses: the extra drawings each scene needs
 4. 3D animation in three.js, blocking first
 5. 3D polish
 6. Sound: real sound effects, human-made music
 7. Edit, render, export in Remotion
 
-Track A (archival images, maps, text) runs in parallel with stages 2-5.
+Track A (drawn scenes, maps, text) runs in parallel with stages 2-5. To see the storyboard, run `sh scripts/storyboard.sh` and open `renders/storyboard/`.
 
 ## Status
 

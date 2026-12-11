@@ -4,31 +4,31 @@ Every AI agent working in this repo reads this file first. Then it reads `PROGRE
 
 ## 1. Goal
 
-Make "The Accidental Radical", a 7:30 narrative history video about José Rizal for GEd 103 (Life and Works of Rizal), Option B. **Blender makes the elements. three.js and Remotion animate, edit and render.**
+Make "The Accidental Radical", a 7:30 narrative history video about José Rizal for GEd 103 (Life and Works of Rizal), Option B. **The characters are 2D drawings made in code, standing in 3D scenes. Blender makes solid props and sets when a scene needs them. three.js and Remotion animate, edit and render.**
 
 - **Script:** `script/GEd 103 Semestral Project Script - Option B.pdf`. Follow it in full. It is the team's final text: agents flag problems, never rewrite it.
 - **Quality bar:** "The Gulf Wars [No AI]" by the Historically channel: https://www.youtube.com/watch?v=W-ESFApYxvA. Agents cannot watch it. On 2026-12-10 the AI director saw four frames of it; the character style taken from them is in `docs/characters/prompts.md`. The team may send notes on what to match.
 - **Deadline:** 2026-12-11. Hard.
-- **AI disclosure:** the form is still undecided. It must be decided at the stage 7 gate, before export.
+- **AI disclosure:** in the team's end card (approved at the stage 7 gate, 2026-12-10). The text is in `docs/pilot/end_card.md`.
 
 ## 2. The video (decided 2026-12-09)
 
 | Item | Decision |
 |------|----------|
 | Runtime | About 7:30, from the opening to the end of Act V. The script's credits section (7:35-8:05) is not ours: the team makes the end card separately. |
-| Format | 1920x1080, 30 fps, MP4 |
-| Main visuals | The script's archival plan: public-domain images with slow zooms and pans, animated maps, on-screen text |
-| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). Added over the archival plan, 5-10 seconds per scene. ★ = planned; others only if time allows. See the scene table below. |
-| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). Anyone else is a silhouette or a simple drawn figure; the supporting cast from the human director's cast sheet (2026-12-10) is drawn on the same puppet in `anim/src/characters/cast.tsx` and stands beside the archival prints in the 2D shots. |
+| Format | 4K master: 3840x2160, 30 fps, MP4 (decided 2026-12-10). Plus a 1920x1080 copy made from it, because the script asks for 1080p or 720p. Scenes are laid out at 1920x1080; `anim/remotion.config.ts` doubles it. |
+| Main visuals | Drawn characters acting in solid 3D sets, seen by a camera that travels from one place to another in every shot (asked for by the human director on 2026-12-10, with three pages of reference pictures: textured rooms and landscapes, bright windows, sunbeams, dust, blurred distance). No year or place name in the upper corners: the human director removed them on 2026-12-10. The "Illustration" label is in the lower right corner. Papers and maps lie on a real 3D desk. Earlier decision, still valid: drawn characters acting in drawn 3D scenes, plus drawn maps, documents and on-screen text (decided 2026-12-10). The 24 shots that were planned as photos are now drawn scenes. The storyboard (`anim/src/film/board.json`, pages in `renders/storyboard/`) says what each shot shows; once the human director approves it, it replaces the pictures described in `docs/pilot/shotlist.md`. The narration does not change. Real images appear only on props, such as a book cover, a newspaper front page or a framed map: never as a full-frame photo or a portrait card (decided 2026-12-10). |
+| Character scenes | 2D drawings in 3D scenes (decided 2026-12-10). ★ = the four scenes with the closest acting, 5-10 seconds each. See the scene table below. |
+| Characters | Adult Rizal, young Pepe (about 10), Paciano, Doña Teodora. Flat ink-and-airbrush drawings after the reference video (`docs/characters/prompts.md`): big white heads, likeness from hair, mustache and clothes, thick dark outlines. All four share one drawn puppet with joints (`anim/src/characters/Figure.tsx`). The supporting cast (Gomez, Burgos, Zamora, del Pilar, López Jaena, Ventura, Terrero, Payo, Despujol, Bonifacio, Valenzuela, guards, students and others) is in `People.tsx`, on the same puppet (added 2026-12-10). People with no usable portrait are drawn as types, not as real persons. Do not show two real people meeting unless a source says they met: put one of them on a card. |
 | Likeness | Based on public-domain historical photos (Wikimedia Commons), each logged in `licenses.csv`. Recognizable, never a caricature. |
 | Tone | Respectful explainer. No jokes about his suffering or death. |
 | Violence | Never graphic. The execution stays as the script has it: black screen, date text, rifle volley, silence. |
-| Narration | Two AI voices: Narrator 1 and Narrator 2. Voice links pending from the team. |
-| Music | One human-made CC0 or CC-BY track per script music cue. No AI music. |
-| Sound effects | Real recordings only, from the Freesound website, downloaded by hand. |
+| Narration | One AI voice, Manny (ElevenLabs), reads every line. The human director decided this on 2026-12-10, because the two voices did not go well together. The script names two narrators, so the team must accept this change. `shots.json` still says which narrator the script gives each line to. |
+| Music | One human-made CC0, CC-BY or public-domain track per script music cue, from Wikimedia Commons, placed in `sound.json` like the effects. No AI music. |
+| Sound effects | Real recordings only, from Wikimedia Commons (changed 2026-12-10; Freesound by hand is still allowed). `anim/src/film/sound.json` lists the clips and where they play. `scripts/cut_sounds.py` cuts them, and `scripts/cue_sheet.py` lists their licenses. |
 | Captions | Narration text burned into the video, made in Remotion. |
-| Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; our own or CC0/CC-BY classroom footage. |
-| Maps | Natural Earth (public domain), drawn and animated in Remotion |
+| Act V | Our own phone-feed mock-ups with paraphrased hoax claims and no real accounts; a PISA chart we draw from published data, with the source cited; a drawn classroom (footage only if the team records some). |
+| Maps | Ink-style maps (`anim/src/film/maps.tsx`) on Natural Earth coastlines, which are public domain (`coast.json`, made by `scripts/coastlines.py`). The Laguna map is drawn by hand. All are labeled "Simplified map" (changed 2026-12-10). |
 | Edit and render | Remotion with `@remotion/three` |
 
 ### 3D character scenes
@@ -37,27 +37,25 @@ Make "The Accidental Radical", a 7:30 narrative history video about José Rizal 
 |-----|-------|------------|------|
 | Opening | Rizal boards the steamer, 1882 | Rizal | ★ |
 | I | Paciano sits ten-year-old Pepe down | Paciano, Pepe | ★ |
-| I | Doña Teodora's walk to Santa Cruz, along the red map line | Teodora | if time allows |
-| II | Rizal pushes the Madrid group to organize | Rizal, silhouettes | if time allows |
 | III | Rizal writing the Noli in Berlin, broke, by candlelight | Rizal | ★ |
 | IV | Rizal in Dapitan, teaching or operating | Rizal, silhouettes | ★ |
 | V | none | none | none |
 
-If the schedule slips, cut the 3D scenes first, starting with the optional ones. The archival track always ships.
+If the schedule slips, simplify the motion of the ★ scenes first. Every shot already has a drawn picture.
 
 ## 3. Pipeline
 
 The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI director. It runs the stages, picks among options and shows the alternatives at the gate. The human director (the repo owner) is the only one who approves a gate.
 
 1. **Brief and shot list:** script to shot list, fact check, then the narration tracks.
-2. **Character blockout:** base body plus the 4 characters, rough, rendered front, side and back.
-3. **Character models:** finished jointed models (rigid parts that turn at the joints), `.glb` export. No Mixamo (decided 2026-12-10).
+2. **Character design:** the 4 drawn characters, shown front, side and back.
+3. **Character poses:** the extra drawings and poses the scenes need, such as sitting and writing.
 4. **3D animation:** the ★ scenes in three.js, blocking first.
 5. **3D polish:** lighting, motion blur, details on those scenes.
 6. **Sound:** sound effects and music.
 7. **Edit, render, export:** everything assembled in Remotion.
 
-**Track A, archival and graphics,** runs in parallel with stages 2-5, after stage 1 is approved. Teammates collect public-domain images. The AI builds the Remotion scenes: zooms, maps, text, Act V mock-ups.
+**Track A, drawn scenes and graphics,** runs in parallel with stages 2-5, after stage 1 is approved. The AI builds the Remotion scenes: the former photo shots, maps, documents, text, Act V mock-ups. The human director approves the cast sheet and the storyboard first, then the motion.
 
 **Chain rule:** the approved output of a stage is the input of the next. Stage 7 needs stages 5 and 6 and track A approved.
 
@@ -76,23 +74,34 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 7. Stop at every gate. Do not advance without explicit human approval.
 8. When something fails, add a dated rule to `lessons.md`.
 
-## 5. Working with Blender through MCP (stages 2, 3, 5)
+## 5. Working with Blender through MCP (props and sets)
 
-- Blender makes elements only: characters, props, environments.
+- Blender makes solid props and sets only. The characters are drawn in code (section 6).
 - Only one Blender MCP instance can run at a time.
 - Save the `.blend` before running MCP code: it runs arbitrary Python in Blender.
 - The first command after connecting sometimes errors. Retry once. If it fails again, stop and report.
-- It cannot sculpt. Build the low-poly characters from simple shapes.
+- It cannot sculpt. Build props from simple shapes.
 
-## 6. Exporting from Blender to three.js (glTF)
+## 6. Characters and props in three.js
+
+**Characters (drawn)**
+
+- Each character is a file in `anim/src/characters/`. `Figure.tsx` holds the shared joints: head, shoulders, elbows, hips, knees. `ink.tsx` holds the shared lines, shading, face and filters.
+- `Cutout` in `anim/src/look/Drawing.tsx` places a character in a three.js scene. It takes a view (`front`, `side`, `back`) and a `pose`: angles in degrees, computed from the frame number.
+- `World` in `anim/src/look/World.tsx` is one shot: the `path` of the camera (two or three stops), the `sun`, the `bulbs` (lamps and candles), and the light of the sky. It also makes the shadows, sunbeams, depth of field and bloom (`fx.ts`).
+- Sets are in `anim/src/film/sets.tsx` (rooms, harbor, print shop, arcade, city wall, country, shore, plaza, classroom). Furniture, plants and tools are in `anim/src/look/props.tsx`. Painted surfaces such as planks, brick and stone are in `surfaces.ts`. Reuse them before making a new one. `Photo` (3D) and `Pic` (flat) put a real image on a prop.
+- Papers, maps and phones use `Stage` in `anim/src/film/desk.tsx`. It lays a drawing on the 3D desk with the perspective of the same camera, so text stays sharp. Nothing in the set can stand in front of such a drawing.
+- A `Cutout` turns toward the camera by itself. Give it its place in the world: do not put it inside a moved or turned `<group>`.
+- Use `Name` (`papers.tsx`) for a person's label. It follows the person while the camera moves.
+- Never change an approved character file without a new approval.
+
+**Props (Blender, glTF)**
 
 - Export `.glb` files only.
 - Materials: Principled BSDF with flat colors or image textures. Procedural node setups do not survive export: bake them first.
-- Apply scale and rotation before export. Put each character's origin at its feet.
-- No rig, no skinning, no Mixamo. Each body part is a separate object with its origin at its joint, parented in the chain in `docs/characters/prompts.md` section 2. Keep those part names: three.js finds the joints by name.
+- Apply scale and rotation before export. Put each prop's origin where it touches the floor.
 - Motions are code in `anim/`, one named function per motion, such as `walk`, `write`, `idle`.
-- Never change a locked character file.
-- Before approval, check that each `.glb` loads in three.js and every joint turns at the right point.
+- Before approval, check that each `.glb` loads in three.js.
 
 ## 7. Working with three.js and Remotion (stages 4, 5, 7, track A)
 
@@ -103,7 +112,11 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 - Agents see stills, not motion. Review animation with contact sheets (`scripts/contact_sheet.py`).
 - Relight in a separate pass, with geometry and camera animation frozen.
 - three.js has no built-in motion blur. It needs post-processing. Test it before relying on it.
+- To review the camera: `sh scripts/moves.sh` makes one page per act with the start, middle and end of every shot.
 - Shot durations follow the narration tracks, not the script's timestamps.
+- To check only the sound, render the `Soundtrack` composition to a `.wav` file. It takes about one minute.
+- The final render is `python3 scripts/render_final.py`. It makes the 4K film and the 1080p copy in `renders/final/`. To change one shot, delete its file and the next one in `renders/film_parts/` (shots melt into each other), and run it again.
+- The clean clips are `python3 scripts/render_final.py clips`: one silent 4K file per shot in `renders/final/scenes/`, without captions, names or labels. Put everything that is laid over the picture inside `Overlay` (`anim/src/look/Overlay.tsx`), so the clean clips leave it out.
 
 ## 8. Prompt rules
 

@@ -1,25 +1,23 @@
-# Stage 2: Character blockout (Blender)
+# Stage 2: Character design (drawn 2D)
 
-**Trigger:** stage 1 is approved. Exception (2026-12-10): the human director ordered this stage to run in parallel with stage 1.
+**Trigger:** stage 1 is approved. Exception (2026-12-10): the human director ordered this stage to run in parallel with stage 1. The same day the characters changed from Blender models to 2D drawings placed in 3D scenes.
 
 ## Inputs
 
-- The approved shot list: which characters each ★ scene needs. Until it exists, use the scene table in `AGENTS.md`.
-- The style, body plan and prompts in `docs/characters/prompts.md`.
-- Public-domain historical photos of Rizal, Paciano and Doña Teodora from Wikimedia Commons. Check and log each file's license in `licenses.csv`.
+- The approved shot list: which characters each scene needs.
+- The style and prompts in `docs/characters/prompts.md`.
+- Public-domain historical photos. Check and log each file's license in `licenses.csv`.
 
 ## Outputs
 
-- `media/characters/base/base_blockout.blend`: one shared low-poly base body.
-- Per character (`rizal`, `pepe`, `paciano`, `teodora`), in `media/characters/<name>/`:
-  - `<name>_blockout.blend`: the base body adjusted for proportions, hair, clothes and colors.
-  - `blockout_front.png`, `blockout_side.png`, `blockout_back.png`: renders in a neutral A-pose or T-pose on a plain background.
+- `anim/src/characters/`: the shared puppet (`Figure.tsx`, `ink.tsx`) and one file per character.
+- `renders/characters/<name>_2d_sheet.png`: front, side and back views, from the `DrawnSheet` composition.
 
 ## Steps
 
-1. Build the base body from its prompt: separate rigid parts with the shared part names, each origin at its joint.
-2. Make each character from the base body and its prompt. Pepe is a child, about 10. Keep the likeness to the photos: hair, mustache, clothing of the period. Never a caricature.
-3. Render the front, side and back views for each character with the Workbench engine: flat lighting, outlines on. Show Rizal in both head colors.
+1. Draw each character on the shared puppet, so one motion works for all of them. Keep the likeness to the photos. Never a caricature.
+2. Render the sheets: `cd anim && npx remotion still DrawnSheet ../renders/characters/<name>_2d_sheet.png --props='{"name":"<name>"}'`.
+3. Render one still twice and compare the hashes. They must be identical.
 
 ## STOP conditions
 
@@ -27,15 +25,7 @@ Stop and ask the human when:
 
 - A reference photo's source or license is unknown.
 - A character no longer reads as the same style as the others.
-- The MCP's first command fails twice in a row.
-
-## Checklist
-
-- [ ] Save the `.blend` before running any MCP code.
-- [ ] One object at a time.
-- [ ] Describe materials, not effects.
-- [ ] Log each reference photo in `licenses.csv`.
 
 ## Human gate
 
-Show all four characters' front, side and back views side by side. Ask: "Approve stage 2?" On approval, add the renders and `.blend` files to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.
+Show all four sheets side by side and the depth test. Ask: "Approve stage 2?" On approval, add the character files and sheets to `approvals.jsonl`, update `PROGRESS.md`, then commit and push.

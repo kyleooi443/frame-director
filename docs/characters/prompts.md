@@ -157,7 +157,6 @@ The colors are at the top of each character's file. The photos are black and whi
 ```
 cd anim
 npx remotion still DrawnSheet ../renders/characters/rizal_2d_sheet.png --props='{"name":"rizal"}'
-npx remotion render DepthTest ../renders/tests/depth_test.mp4
 ```
 
 The names are `rizal`, `pepe`, `paciano` and `teodora`.

@@ -1,0 +1,98 @@
+import {useId, useState} from 'react';
+import {cancelRender, continueRender, delayRender, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {INK, Line, Part} from '../characters/ink';
+import {Overlay} from '../look/Overlay';
+
+// Building blocks for the archival and graphic shots. Everything is laid out at 1920x1080.
+
+export const SHEET = '#efe3c4';
+export const RED = '#a12a22';
+export const BLUE = '#23689b';
+export const TITLE = 'Baskerville, Georgia, serif';
+export const TYPED = '"American Typewriter", Courier, monospace';
+export const HAND = '"Snell Roundhand", cursive';
+
+/** Seconds since the shot began, and its length in seconds. */
+export const useShot = () => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  return {t: frame / fps, dur: durationInFrames / fps};
+};
+
+/** Goes smoothly from 0 to 1 between two times. */
+export const ramp = (t: number, from: number, to: number) =>
+  interpolate(t, [from, to], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+
+/** Fixed pseudo-random number from 0 to 1. The same `n` always gives the same number. */
+export const pick = (n: number) => {
+  const s = Math.sin(n * 127.1 + 11.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+
+/** A picture file from media/props/ inside a drawing. The render waits until it is loaded. `aged` lays it on like old print. */
+export const Pic: React.FC<{file: string; x: number; y: number; w: number; h: number; aged?: boolean; opacity?: number; blend?: 'multiply' | 'normal'}> = ({file, x, y, w, h, aged = true, opacity = 1, blend = 'normal'}) => {
+  const [handle] = useState(() => delayRender(`Loading ${file}`));
+  return (
+    <image
+      href={staticFile(`props/${file}`)} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" opacity={opacity}
+      style={{filter: aged ? 'sepia(0.45) saturate(0.8) brightness(0.97)' : undefined, mixBlendMode: blend}}
+      onLoad={() => continueRender(handle)} onError={() => cancelRender(new Error(`Missing media/props/${file}. Run scripts/textures.sh for wood.jpg and paper.jpg.`))}
+    />
+  );
+};
+
+/** A sheet of old paper centered on (x, y), with an inked edge and a soft shadow. Children use the sheet's own center as (0, 0). */
+export const Doc: React.FC<{id: string; x: number; y: number; w: number; h: number; turn?: number; fill?: string; children?: React.ReactNode}> = ({
+  id, x, y, w, h, turn = 0, fill = SHEET, children,
+}) => (
+  <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+    {[[26, 34, 0.14], [18, 24, 0.16], [10, 13, 0.22]].map(([dx, dy, o]) => <rect key={dx} x={-w / 2 + dx} y={-h / 2 + dy} width={w} height={h} rx={dx / 2} fill="#12060a" opacity={o} />)}
+    <Part id={id} d={`M${-w / 2} ${-h / 2} H${w / 2} V${h / 2} H${-w / 2} Z`} fill={fill} ink={6} shade={0.14}><Pic file="paper.jpg" x={-w / 2} y={-h / 2} w={w} h={h} aged={false} opacity={0.8} blend="multiply" /></Part>
+    {children}
+  </g>
+);
+
+export const Text: React.FC<{x?: number; y: number; size: number; font?: string; color?: string; anchor?: 'start' | 'middle' | 'end'; weight?: number; spacing?: number; opacity?: number; children: React.ReactNode}> = ({
+  x = 0, y, size, font = TITLE, color = INK, anchor = 'middle', weight = 400, spacing, opacity, children,
+}) => (
+  <text x={x} y={y} fontSize={size} fontFamily={font} fill={color} textAnchor={anchor} fontWeight={weight} letterSpacing={spacing} opacity={opacity}>{children}</text>
+);
+
+/** Handwriting that appears from left to right. `show` goes from 0 to 1. */
+export const Written: React.FC<{id: string; x: number; y: number; size: number; show: number; width: number; children: string}> = ({id, x, y, size, show, width, children}) => {
+  const clip = `${useId()}-${id}`;
+  return (
+    <>
+      <clipPath id={clip}><rect x={x - 20} y={y - size * 1.2} width={(width + 40) * show} height={size * 1.8} /></clipPath>
+      <g clipPath={`url(#${clip})`}><Text x={x} y={y} size={size} font={HAND} color="#2a1c3a" anchor="start" weight={700}>{children}</Text></g>
+    </>
+  );
+};
+
+/** Ink stamp that lands at time `at`. */
+export const Stamp: React.FC<{at: number; x: number; y: number; turn?: number; lines: string[]; size?: number}> = ({at, x, y, turn = -12, lines, size = 1}) => {
+  const {t} = useShot();
+  if (t < at) return null;
+  const drop = interpolate(t, [at, at + 0.12], [1.9, 1], {extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${drop * size})`} opacity={0.82}>
+      <rect x={-210} y={-88} width={420} height={176} rx={20} fill="none" stroke={RED} strokeWidth={13} />
+      <rect x={-190} y={-68} width={380} height={136} rx={10} fill="none" stroke={RED} strokeWidth={4} />
+      {lines.map((l, i) => <Text key={l} y={(i - (lines.length - 1) / 2) * 56 + 16} size={i ? 34 : 52} font={TYPED} color={RED} weight={700} spacing={3}>{l}</Text>)}
+    </g>
+  );
+};
+
+/** Marks a drawn document, so nobody takes it for a real one. */
+export const Illustration: React.FC = () => (
+  <Overlay><div style={{position: 'absolute', bottom: 60, right: 52, padding: '8px 20px', borderRadius: 6, background: 'rgba(23,16,14,0.78)', color: '#f5ead2', font: `26px ${TITLE}`}}>Illustration</div></Overlay>
+);
+
+/** Lines of writing too small to read. */
+export const Scribble: React.FC<{x: number; y: number; w: number; rows: number; gap?: number; seed?: number}> = ({x, y, w, rows, gap = 34, seed = 0}) => (
+  <>
+    {Array.from({length: rows}, (_, i) => (
+      <Line key={i} d={`M${x} ${y + i * gap} H${x + w * (i === rows - 1 ? 0.55 : 0.86 + 0.14 * pick(seed + i))}`} w={4} color="rgba(50,32,24,0.55)" />
+    ))}
+  </>
+);

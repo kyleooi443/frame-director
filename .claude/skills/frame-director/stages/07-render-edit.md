@@ -9,8 +9,8 @@
 
 ## Outputs
 
-- `anim/src/Video.tsx`: the full timeline: title card, Acts I-V, narration, sound effects, music and captions. It ends at the end of Act V (about 7:30). The team's end card is added separately.
-- `renders/final/the-accidental-radical.mp4`: 1920x1080, 30 fps.
+- `anim/src/film/Film.tsx`: the full timeline: title card, Acts I-V, narration, sound effects, music and captions. It ends at the end of Act V (about 7:30). The team's end card is added separately.
+- `renders/final/the-accidental-radical.mp4`: the 4K master, 3840x2160, 30 fps. `renders/final/the-accidental-radical-1080p.mp4`: a smaller copy made from it with ffmpeg. `renders/final/scenes/`: one clean 4K file per shot, without sound, captions, names or labels. `scripts/render_final.py` makes all of them.
 - The `scripts/render_check.py` report.
 
 ## Order of work
