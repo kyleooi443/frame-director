@@ -1,8 +1,8 @@
 # Shot list: "The Accidental Radical" (draft, 2026-12-10)
 
-**Status: draft for gate 1a. Not approved.** Durations follow the espeak-ng **scratch** narration (`scripts/narration.py`); re-time when the real voices arrive. Source of truth for the narration text and shot order: `anim/src/data/shots.json`; timing: `anim/src/data/timing.json`; visuals: `anim/src/shots.tsx`.
+**Status: draft for gate 1a. Not approved.** Durations follow the espeak-ng **scratch** narration (`anim-pj/scripts/narration.py`); re-time when the real voices arrive. Source of truth for the narration text and shot order: `anim-pj/src/data/shots.json`; timing: `anim-pj/src/data/timing.json`; visuals: `anim-pj/src/shots.tsx`.
 
-Total: 45 shots, 7:21. Captions are not burned in: `scripts/captions.py` writes SRT and VTT files.
+Total: 45 shots, 7:21. Captions are not burned in: `anim-pj/scripts/captions.py` writes SRT and VTT files.
 
 ## Look
 

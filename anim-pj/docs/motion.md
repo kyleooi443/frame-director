@@ -1,6 +1,6 @@
 # Motion and design rules (draft, 2026-12-10)
 
-These rules are the motion and design vocabulary of the draft cut. The code is in `anim/src/ui.tsx`. Every 2D shot uses these helpers, so a change made here changes the whole film.
+These rules are the motion and design vocabulary of the draft cut. The code is in `anim-pj/src/ui.tsx`. Every 2D shot uses these helpers, so a change made here changes the whole film.
 
 ## Where the rules come from
 
@@ -44,7 +44,7 @@ What we took:
 - Dark sections for the heavy moments: Berlin, "He was thirty-five", the ranking-model diagram, the museum case.
 - Thin-line maps: a white casing under a coloured route, and pins that drop.
 
-## The helpers (`anim/src/ui.tsx`)
+## The helpers (`anim-pj/src/ui.tsx`)
 
 | Helper | What it does |
 |--------|--------------|
@@ -57,11 +57,11 @@ What we took:
 | `ActCard`, `TitleCard` | Block wipe, rule, ghost numeral, rising title |
 | `Grade` | Film grain on every frame, black fade at the start and end |
 
-## 3D (`anim/src/scenes/Stage3D.tsx`)
+## 3D (`anim-pj/src/scenes/Stage3D.tsx`)
 
 The 3D look follows Kyle's drawn-character test on `kyle-branch` (2D drawings standing in 3D scenes), with our lens and light on top (2026-12-10).
 
-- **Characters:** Kyle's ink-and-airbrush puppets (`anim/src/characters/`), placed with `Cutout` (`anim/src/look/Drawing.tsx`). Each one turns to face the camera, takes the scene's light, and casts a real shadow. Motions come from `anim/src/characters/motions.ts`: walk, talk, write, idle sway, blinks.
+- **Characters:** Kyle's ink-and-airbrush puppets (`anim-pj/src/characters/`), placed with `Cutout` (`anim-pj/src/look/Drawing.tsx`). Each one turns to face the camera, takes the scene's light, and casts a real shadow. Motions come from `anim-pj/src/characters/motions.ts`: walk, talk, write, idle sway, blinks.
 - **Sets:** the Blender props with a dark ink outline (back faces pushed out in screen space, about 2-2.5 px at 1080p). Indoor sets are scaled down to fit the drawn figures' short legs.
 - **Camera:** one slow move over the whole shot, eased in and out (`Easing.inOut(Easing.sin)`).
 - **Light:** a key light (the sun, a window or the candle), a fill, and a soft fill from three.js's built-in studio room.
