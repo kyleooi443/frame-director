@@ -134,7 +134,8 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 | `docs/` | yes | Research, shot list, fact check |
 | `.claude/skills/frame-director/` | yes | Orchestrator and stage runbooks |
 | `scripts/` | yes | Python helpers |
-| `anim/` | yes (code only) | Remotion and three.js project |
+| `anim/` | yes (code only) | The approved film: Remotion and three.js project |
+| `anim-pj/` | yes (code only) | PrinceJorick's draft film, with its own scripts and notes. Not approved. Read its `README.md` first. |
 | `approvals.jsonl` | yes | Approval ledger |
 | `licenses.csv` | yes | Source and license of every file |
 | `media/` | no | `.blend`, `.glb`, images, audio |
