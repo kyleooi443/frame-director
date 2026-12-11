@@ -1,4 +1,5 @@
 import {INK, Line, Part} from '../characters/ink';
+import {Overlay} from '../look/Overlay';
 import coastline from './coast.json';
 import {pick, Pic, RED, Text, TYPED} from './parts';
 
@@ -45,7 +46,7 @@ const MapSheet: React.FC<{sea: string; compass?: P; wet?: boolean; children: Rea
     <path d="M-740 -930 V930 M0 -930 V930 M740 -930 V930 M-1480 0 H1480" stroke="#5a3a1c" strokeWidth={5} opacity={0.14} /><path d="M-734 -930 V930 M6 -930 V930 M746 -930 V930 M-1480 6 H1480" stroke="#fff6dc" strokeWidth={5} opacity={0.22} />
     <path d={`M-1446 -896 H1446 V896 H-1446 Z`} fill="none" stroke={INK} strokeWidth={22} strokeDasharray="120 120" opacity={0.75} />
     <rect x={-1420} y={-870} width={2840} height={1740} fill="none" stroke={INK} strokeWidth={9} />
-    <Text x={1390} y={845} size={44} anchor="end" font={TYPED}>Simplified map</Text>
+    <Overlay><Text x={1390} y={845} size={44} anchor="end" font={TYPED}>Simplified map</Text></Overlay>
   </>
 );
 

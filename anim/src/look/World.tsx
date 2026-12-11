@@ -7,6 +7,7 @@ import {IdPrefix, InkDefs} from '../characters/ink';
 import {waiting} from './Drawing';
 import {Fx, type Look} from './fx';
 import {Dust, LightContext, type Lamp} from './light';
+import {Overlay} from './Overlay';
 import {surface, type SurfaceName} from './surfaces';
 
 // A solid 3D set with real lights and shadows, a camera that travels through it, and a lens.
@@ -181,7 +182,7 @@ export const World: React.FC<{
         </CameraContext.Provider>
       </ThreeCanvas>
       {sheets.length ? <AbsoluteFill style={{perspective: 540 / Math.tan((at.fov * Math.PI) / 360), overflow: 'hidden'}}>{sheets.map((s, i) => <FlatSheet key={i} sheet={s} camera={camera} />)}</AbsoluteFill> : null}
-      {over ? <AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%"><InkDefs /><IdPrefix.Provider value={id}>{typeof over === 'function' ? over(on) : over}</IdPrefix.Provider></svg></AbsoluteFill> : null}
+      {over ? <Overlay><AbsoluteFill><svg viewBox="0 0 1920 1080" width="100%" height="100%"><InkDefs /><IdPrefix.Provider value={id}>{typeof over === 'function' ? over(on) : over}</IdPrefix.Provider></svg></AbsoluteFill></Overlay> : null}
     </AbsoluteFill>
   );
 };

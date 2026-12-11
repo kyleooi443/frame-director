@@ -1,4 +1,5 @@
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {Clean, Overlay} from '../look/Overlay';
 import {PaperGrain} from '../look/PaperGrain';
 import {ClassroomAndChart, HoaxFeed, ManyPhones, OldPapers} from './actv';
 import {Black, ExecutionDate, Ledger, Passport, Petitions, Register, TwoDates, Year1896} from './graphics';
@@ -129,7 +130,7 @@ const Shot: React.FC<{shot: Timed}> = ({shot}) => {
   return (
     <>
       <Visual />
-      {shot.line ? <Sequence from={Math.round(FPS * speaks(shot))} layout="none"><Captions line={shot.line} spoken={VOICE[shot.id]} /></Sequence> : null}
+      {shot.line ? <Sequence from={Math.round(FPS * speaks(shot))} layout="none"><Overlay><Captions line={shot.line} spoken={VOICE[shot.id]} /></Overlay></Sequence> : null}
     </>
   );
 };
@@ -179,6 +180,20 @@ export const Film: React.FC = () => (
     <PaperGrain opacity={0.1} />
   </AbsoluteFill>
 );
+
+/** The picture alone, for editing: no captions, names or labels, no sound, and no melting. Every shot starts at the same frame as in the film, so the clips in order fit the narration. */
+export const Clips: React.FC = () => {
+  const frame = useCurrentFrame();
+  const s = SHOTS.find((x) => frame < x.from + x.frames)!;
+  return (
+    <Clean.Provider value>
+      <AbsoluteFill style={{background: '#000'}}>
+        <Sequence key={s.id} from={s.from} durationInFrames={s.frames + s.tail}><Shot shot={s} /></Sequence>
+        <PaperGrain opacity={0.1} />
+      </AbsoluteFill>
+    </Clean.Provider>
+  );
+};
 
 /** One still with every shot of an act, for review. `at` is the moment shown, as a share of each shot's length. */
 export const FilmSheet: React.FC<{act: string; at: number}> = ({act, at}) => {

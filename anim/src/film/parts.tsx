@@ -1,6 +1,7 @@
 import {useId, useState} from 'react';
 import {cancelRender, continueRender, delayRender, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {INK, Line, Part} from '../characters/ink';
+import {Overlay} from '../look/Overlay';
 
 // Building blocks for the archival and graphic shots. Everything is laid out at 1920x1080.
 
@@ -84,7 +85,7 @@ export const Stamp: React.FC<{at: number; x: number; y: number; turn?: number; l
 
 /** Marks a drawn document, so nobody takes it for a real one. */
 export const Illustration: React.FC = () => (
-  <div style={{position: 'absolute', bottom: 60, right: 52, padding: '8px 20px', borderRadius: 6, background: 'rgba(23,16,14,0.78)', color: '#f5ead2', font: `26px ${TITLE}`}}>Illustration</div>
+  <Overlay><div style={{position: 'absolute', bottom: 60, right: 52, padding: '8px 20px', borderRadius: 6, background: 'rgba(23,16,14,0.78)', color: '#f5ead2', font: `26px ${TITLE}`}}>Illustration</div></Overlay>
 );
 
 /** Lines of writing too small to read. */

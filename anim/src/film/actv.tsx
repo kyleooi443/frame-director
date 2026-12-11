@@ -1,5 +1,6 @@
 import {interpolate} from 'remotion';
 import {INK, Line, Part} from '../characters/ink';
+import {Overlay} from '../look/Overlay';
 import {BLUE, Doc, Illustration, ramp, RED, Scribble, SHEET, Text, TYPED, useShot} from './parts';
 import {Stage} from './desk';
 import {SchoolIcon, ShopIcon} from './icons';
@@ -30,10 +31,12 @@ export const OldPapers: React.FC = () => {
                 </g>
               ) : null}
               {c > 0 ? (
-                <g opacity={c} transform={`translate(${400 + i * 560} 810) scale(${1.2 - 0.2 * c})`}>
-                  <Part id={`l${i}`} d="M-235 -52 H235 V52 H-235 Z" fill={RED} light="#d3655b" ink={8} shade={0.25} />
-                  <Text y={17} size={50} color="#fff3dc" weight={700}>{causes[i]}</Text>
-                </g>
+                <Overlay>
+                  <g opacity={c} transform={`translate(${400 + i * 560} 810) scale(${1.2 - 0.2 * c})`}>
+                    <Part id={`l${i}`} d="M-235 -52 H235 V52 H-235 Z" fill={RED} light="#d3655b" ink={8} shade={0.25} />
+                    <Text y={17} size={50} color="#fff3dc" weight={700}>{causes[i]}</Text>
+                  </g>
+                </Overlay>
               ) : null}
             </g>
           );
@@ -144,7 +147,7 @@ export const HoaxFeed: React.FC = () => {
             {[-1, 0, 1, 2, 3].map((i) => <Post key={i} i={i + 3} y={-165 + (i - scroll) * 370} tag={i >= 0 && i < 3 ? ramp(t, i * step + 0.7, i * step + 0.9) : 0} />)}
           </Phone>
         </g>
-        {POSTS.map((p, i) => <Text key={p.note} x={1340} y={420 + i * 90} size={48} anchor="start" color="#efe3c4" opacity={ramp(t, i * step + 0.5, i * step + 0.9)}>{p.note}</Text>)}
+        <Overlay>{POSTS.map((p, i) => <Text key={p.note} x={1340} y={420 + i * 90} size={48} anchor="start" color="#efe3c4" opacity={ramp(t, i * step + 0.5, i * step + 0.9)}>{p.note}</Text>)}</Overlay>
       </Stage>
       <Illustration />
     </>

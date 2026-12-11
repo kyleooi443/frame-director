@@ -115,7 +115,8 @@ The orchestrator skill (`.claude/skills/frame-director/SKILL.md`) is the AI dire
 - To review the camera: `sh scripts/moves.sh` makes one page per act with the start, middle and end of every shot.
 - Shot durations follow the narration tracks, not the script's timestamps.
 - To check only the sound, render the `Soundtrack` composition to a `.wav` file. It takes about one minute.
-- The final render is `python3 scripts/render_final.py`. It makes the 4K film, the 1080p copy and one silent 4K file per shot, all in `renders/final/`. To change one shot, delete its file and the next one in `renders/final/scenes/` (shots melt into each other), and run it again.
+- The final render is `python3 scripts/render_final.py`. It makes the 4K film and the 1080p copy in `renders/final/`. To change one shot, delete its file and the next one in `renders/film_parts/` (shots melt into each other), and run it again.
+- The clean clips are `python3 scripts/render_final.py clips`: one silent 4K file per shot in `renders/final/scenes/`, without captions, names or labels. Put everything that is laid over the picture inside `Overlay` (`anim/src/look/Overlay.tsx`), so the clean clips leave it out.
 
 ## 8. Prompt rules
 

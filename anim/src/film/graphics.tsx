@@ -1,6 +1,7 @@
 import {AbsoluteFill} from 'remotion';
 import {INK, Line} from '../characters/ink';
 import {Photo} from '../look/Drawing';
+import {Overlay} from '../look/Overlay';
 import {Block} from '../look/World';
 import {Stage} from './desk';
 import {Doc, HAND, Illustration, pick, ramp, RED, Scribble, SHEET, Stamp, Text, TITLE, TYPED, useShot, Written} from './parts';
@@ -175,7 +176,7 @@ export const ExecutionDate: React.FC = () => {
   const {t} = useShot();
   return (
     <AbsoluteFill style={{background: '#000', justifyContent: 'center', alignItems: 'center', color: '#efe3c4', font: `64px ${TITLE}`, letterSpacing: 2}}>
-      <div style={{opacity: ramp(t, 0.5, 1.4)}}>December 30, 1896 • Bagumbayan</div>
+      <Overlay><div style={{opacity: ramp(t, 0.5, 1.4)}}>December 30, 1896 • Bagumbayan</div></Overlay>
     </AbsoluteFill>
   );
 };

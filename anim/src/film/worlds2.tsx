@@ -6,6 +6,7 @@ import {Alcalde, Bonifacio, Burgos, Despujol, Farmer, Friar, Gomez, Guard, Katip
 import {Rizal} from '../characters/Rizal';
 import {STUDENTS} from '../characters/Students';
 import {Cutout, Drawing, Photo} from '../look/Drawing';
+import {Overlay} from '../look/Overlay';
 import {ArmChair, Banner, Barrel, Bench, Blackboard, Bookcase, Books, Candle, Chair, Crate, flicker, Globe, Hills, Hut, Inkwell, paint, Palm, Paper, Picture, Rug, Table, Tree, Tufts} from '../look/props';
 import {Ball, Block, Ground, Round, Sky, World, type V3} from '../look/World';
 import {IslandsMap, ISLANDS, STOPS, TO_BARCELONA_AND_BACK, TO_DAPITAN, WORLD, WorldMap} from './maps';
@@ -336,7 +337,7 @@ export const BroughtBack: React.FC = () => {
     return (
       <Stage zoom={[1.04, 1.16]} focus={[900, 480]} tilt={[-0.6, 0.7]} stand={[shipOnMap(r.end, r.toLeft)]}>
         <g transform="translate(960 540) scale(0.64)"><WorldMap places={[STOPS.manila, STOPS.suez, STOPS.barcelona]} /><RouteLine d={r.d} /></g>
-        <g opacity={ramp(t, dur * 0.3, dur * 0.36)}><Doc id="cuba" x={330} y={800} w={430} h={130} turn={-2}><Text y={20} size={52} weight={700}>Plan: Cuba</Text><Line d={`M-160 4 H${-160 + 320 * ramp(t, dur * 0.48, dur * 0.52)}`} w={12} color={RED} /></Doc></g>
+        <Overlay><g opacity={ramp(t, dur * 0.3, dur * 0.36)}><Doc id="cuba" x={330} y={800} w={430} h={130} turn={-2}><Text y={20} size={52} weight={700}>Plan: Cuba</Text><Line d={`M-160 4 H${-160 + 320 * ramp(t, dur * 0.48, dur * 0.52)}`} w={12} color={RED} /></Doc></g></Overlay>
       </Stage>
     );
   }

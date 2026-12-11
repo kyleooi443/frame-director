@@ -3,6 +3,7 @@ import {Line, Part} from '../characters/ink';
 import {idle, walk} from '../characters/motions';
 import {Burgos, DelPilar, Farmer, Guard, LopezJaena, Student2, Zamora} from '../characters/People';
 import {Teodora} from '../characters/Teodora';
+import {Overlay} from '../look/Overlay';
 import type {OnScreen, V3} from '../look/World';
 import {Stage, type Stand} from './desk';
 import {LAGUNA, LagunaMap, project, STOPS, TO_MADRID, WALK, WORLD, WorldMap, type P, type Projection} from './maps';
@@ -76,7 +77,7 @@ export const LongWalk: React.FC = () => {
       ]}
     >
       <g transform="translate(960 500) scale(0.62)"><LagunaMap /><RouteLine d={r.d} w={20} /></g>
-      <g opacity={ramp(t, dur * 0.2, dur * 0.28)}><Doc id="km" x={1500} y={110} w={420} h={130} turn={3}><Text y={22} size={66} font={TYPED} weight={700} color={RED}>50 km</Text></Doc></g>
+      <Overlay><g opacity={ramp(t, dur * 0.2, dur * 0.28)}><Doc id="km" x={1500} y={110} w={420} h={130} turn={3}><Text y={22} size={66} font={TYPED} weight={700} color={RED}>50 km</Text></Doc></g></Overlay>
     </Stage>
   );
 };
@@ -114,7 +115,7 @@ export const FourDemands: React.FC = () => {
   return (
     <Stage zoom={[1, 1.06]}>
       <g opacity={0.5} transform="translate(960 560) rotate(-7) scale(2.3)"><FrontPage id="under" /></g>
-      <Doc id="head" x={960} y={118} w={1000} h={132} turn={-0.6}><Text y={22} size={60} weight={700}>La Solidaridad: the demands</Text></Doc>
+      <Overlay><Doc id="head" x={960} y={118} w={1000} h={132} turn={-0.6}><Text y={22} size={60} weight={700}>La Solidaridad: the demands</Text></Doc></Overlay>
       {cards.map(([at, label, art], i) => {
         const k = ramp(t, dur * at, dur * at + 0.5);
         return k ? (
