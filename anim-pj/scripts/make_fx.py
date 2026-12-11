@@ -1,7 +1,7 @@
 """Film-grain tiles for the Remotion overlay (own work, fixed seed).
 
 Usage:
-    python3 scripts/make_fx.py    # writes media/fx/grain_0.png ... grain_7.png
+    python3 anim-pj/scripts/make_fx.py    # writes media/fx/grain_0.png ... grain_7.png
 
 Each tile is 512x512 mid-grey noise; Remotion lays one per frame over the picture with
 mix-blend-mode overlay, so 50% grey changes nothing and the noise adds fine grain.

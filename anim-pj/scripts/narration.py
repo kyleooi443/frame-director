@@ -1,9 +1,9 @@
-"""Scratch narration: speak every shot in anim/src/data/shots.json with espeak-ng and write the timing.
+"""Scratch narration: speak every shot in anim-pj/src/data/shots.json with espeak-ng and write the timing.
 
 Usage:
-    python3 scripts/narration.py [--speed 160]
+    python3 anim-pj/scripts/narration.py [--speed 160]
 
-Writes media/narration/<shot>.wav (one file per shot) and anim/src/data/timing.json, which the
+Writes media/narration/<shot>.wav (one file per shot) and anim-pj/src/data/timing.json, which the
 Remotion edit reads: shot start, length and caption times, in frames at 30 fps.
 
 shortcut: espeak-ng is a robotic placeholder voice for timing only. When the team's two voice
@@ -17,8 +17,8 @@ import subprocess
 import wave
 
 FPS = 30
-SHOTS = "anim/src/data/shots.json"
-TIMING = "anim/src/data/timing.json"
+SHOTS = "anim-pj/src/data/shots.json"
+TIMING = "anim-pj/src/data/timing.json"
 OUT = "media/narration"
 VOICES = {1: "en-us+m3", 2: "en-gb-x-rp+f3"}  # Narrator 1, Narrator 2
 LEAD, GAP, TAIL = 0.35, 0.30, 0.45  # seconds of silence before, between and after segments

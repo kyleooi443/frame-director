@@ -1,7 +1,7 @@
 """Turn Natural Earth GeoJSON (public domain) into small SVG path data for the Remotion maps.
 
 Usage:
-    python3 scripts/build_maps.py    # reads media/natural_earth/*.geojson, writes anim/src/maps/data.json
+    python3 anim-pj/scripts/build_maps.py    # reads media/natural_earth/*.geojson, writes anim-pj/src/maps/data.json
 
 Each map is a 1920x1080 frame in a simple equirectangular projection (x scaled by cos(latitude)).
 """
@@ -9,7 +9,7 @@ import json
 import math
 
 NE = "media/natural_earth/"
-OUT = "anim/src/maps/data.json"
+OUT = "anim-pj/src/maps/data.json"
 W, H = 1920, 1080
 
 MAPS = {

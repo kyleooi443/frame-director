@@ -1,7 +1,7 @@
 """Build the four low-poly characters from one shared base body, with named motion clips.
 
 Run headless (no MCP needed):
-    blender -b --factory-startup --python scripts/blender/characters.py
+    blender -b --factory-startup --python anim-pj/scripts/blender/characters.py
 
 Writes, per character in media/characters/<name>/:
     <name>.blend, <name>.glb (mesh + armature + clips), blockout_front/side/back.png
@@ -19,7 +19,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT = os.path.join(ROOT, "media", "characters")
 FPS = 30
 

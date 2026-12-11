@@ -1,7 +1,7 @@
 """Build the four low-poly sets for the 3D scenes and export each as one .glb.
 
 Run headless:
-    blender -b --factory-startup --python scripts/blender/props.py
+    blender -b --factory-startup --python anim-pj/scripts/blender/props.py
 
 Writes media/props/<set>.blend and <set>.glb for: steamer, room, berlin, dapitan.
 Empties named mark_* tell the three.js scene where characters stand or sit.
@@ -16,7 +16,7 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(__file__))
 from characters import ball, box, frustum, mat, reset  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT = os.path.join(ROOT, "media", "props")
 
 WOOD = (0.42, 0.28, 0.17)

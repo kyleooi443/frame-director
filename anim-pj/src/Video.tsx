@@ -8,9 +8,9 @@ import {Grade} from './ui';
 export const TOTAL = timing.reduce((n, s) => n + s.frames, 0);
 
 /**
- * The whole film: every shot in story order and its narration. Timing comes from scripts/narration.py.
+ * The whole film: every shot in story order and its narration. Timing comes from anim-pj/scripts/narration.py.
  * Each shot holds its last frame while the next one arrives over it (see transitions.tsx), so shot timing never moves.
- * No burned-in captions: scripts/captions.py writes .srt and .vtt files for the editing software.
+ * No burned-in captions: anim-pj/scripts/captions.py writes .srt and .vtt files for the editing software.
  */
 export const Video: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: '#000'}}>

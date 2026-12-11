@@ -6,7 +6,7 @@ Usage:
     # every Nth image in a folder of rendered frames
     python3 scripts/contact_sheet.py renders/scenes/steamer/preview --every 4 --cols 6 -o sheet.png
     # one frame per shot of a rendered video, at 55% of each shot (needs ffmpeg)
-    python3 scripts/contact_sheet.py renders/preview/preview.mp4 --shots anim/src/data/timing.json --cols 5 -o sheet.jpg
+    python3 scripts/contact_sheet.py renders/preview/preview.mp4 --shots anim-pj/src/data/timing.json --cols 5 -o sheet.jpg
 
 Needs Pillow (pip install pillow). Runs on Mac, Windows and Linux.
 """

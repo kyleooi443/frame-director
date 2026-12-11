@@ -1,10 +1,10 @@
 """Caption files for video editing software, from the narration timing.
 
 Usage:
-    python3 scripts/captions.py                       # writes renders/final/the-accidental-radical.srt and .vtt
-    python3 scripts/captions.py --out renders/final/name
+    python3 anim-pj/scripts/captions.py                       # writes renders/final/the-accidental-radical.srt and .vtt
+    python3 anim-pj/scripts/captions.py --out renders/final/name
 
-Reads anim/src/data/timing.json (made by scripts/narration.py). Each narration segment becomes one or
+Reads anim-pj/src/data/timing.json (made by anim-pj/scripts/narration.py). Each narration segment becomes one or
 more cues: at most 2 lines of 42 characters, so long sentences are split at commas or spaces and
 their time is shared by character count. Re-run it whenever the narration is re-timed.
 Premiere Pro, DaVinci Resolve, CapCut and Final Cut (via SRT) all import these files.
@@ -60,7 +60,7 @@ def stamp(frame, sep):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--timing", default="anim/src/data/timing.json")
+    ap.add_argument("--timing", default="anim-pj/src/data/timing.json")
     ap.add_argument("--out", default="renders/final/the-accidental-radical")
     a = ap.parse_args()
     cs = cues(json.load(open(a.timing, encoding="utf-8")))

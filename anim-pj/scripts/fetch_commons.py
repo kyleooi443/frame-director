@@ -1,8 +1,8 @@
 """Search and download Wikimedia Commons files, and log each download in licenses.csv.
 
 Usage:
-    python3 scripts/fetch_commons.py search "Teodora Alonso" [--limit 8]
-    python3 scripts/fetch_commons.py get "File:Teodora Alonso.jpg" media/archival/act1/teodora.jpg [--width 2400]
+    python3 anim-pj/scripts/fetch_commons.py search "Teodora Alonso" [--limit 8]
+    python3 anim-pj/scripts/fetch_commons.py get "File:Teodora Alonso.jpg" media/archival/act1/teodora.jpg [--width 2400]
 
 `get` refuses any file whose Commons license is not public domain, CC0 or CC-BY (no SA, NC or ND),
 then appends a row to licenses.csv. Standard library only; runs on Mac, Windows and Linux.
